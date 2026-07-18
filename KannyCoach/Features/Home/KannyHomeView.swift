@@ -118,13 +118,13 @@ private struct HomeHeroColumn: View {
 
             ZStack(alignment: .topLeading) {
                 VStack(alignment: .leading, spacing: layout.isCompact ? 3 : 7) {
-                    Text("KANNYに")
+                    Text("カニーに")
                         .font(.system(size: layout.isCompact ? 20 : 32, weight: .black, design: .rounded))
                         .italic()
                         .foregroundStyle(HomePalette.warmGold)
                         .shadow(color: .black.opacity(0.9), radius: 0, x: 2, y: 3)
 
-                    Text("3Pを打たせろ！")
+                    Text("打たせろ")
                         .font(.system(size: layout.isCompact ? 31 : 53, weight: .black, design: .rounded))
                         .italic()
                         .kerning(layout.isCompact ? -1.4 : -2.3)

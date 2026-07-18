@@ -27,10 +27,11 @@
 ### Home screen
 
 - Source visual truth: `/Users/tomohirok/Downloads/ChatGPT Image Jul 18, 2026, 01_43_23 PM.png`
-- Rendered implementation: `/private/tmp/kannycoach-home-final.png`
-- Full-view comparison evidence: `/private/tmp/kannycoach-home-comparison-final.png`
+- Rendered implementation: `/private/tmp/kannycoach-home-title-final.png`
+- Full-view comparison evidence: `/private/tmp/kannycoach-home-title-comparison-final.png`
 - Focused action-area comparison evidence: `/private/tmp/kannycoach-home-actions-comparison-final.png`
 - State: fresh launch after the tutorial-complete flag is enabled. The profile, original Kanny squad hero, resource bar, two mission cards, gold PLAY CTA, three learning routes, recent-play tile, live tactical-card count, and bottom navigation are visible.
+- Copy override: the home title is intentionally `カニーに打たせろ`, following the user correction; the reference's player name and `3P` title copy are not used.
 
 ## Viewport and validation state
 
