@@ -121,6 +121,25 @@ final class EngineTests: XCTestCase {
         XCTAssertEqual(machine.state.terminalResult, .turnover(.badTacticalFit))
     }
 
+    func testOutcomeFeedbackSeparatesChoiceQualityFromCourtResult() {
+        let evaluation = CardEvaluation(
+            cardID: "pin_down",
+            contextualRank: 1,
+            stars: 5,
+            result: .worsenedSituation("low_man_loaded", "backdoor_lane"),
+            actionDuration: 1,
+            nextSituationID: "backdoor_lane",
+            explanationFactIDs: []
+        )
+
+        let feedback = TacticalOutcomeFeedback(evaluation: evaluation)
+
+        XCTAssertEqual(feedback.choiceLabel, "正解！")
+        XCTAssertEqual(feedback.choiceTone, .positive)
+        XCTAssertEqual(feedback.situationLabel, "局面: 悪化")
+        XCTAssertEqual(feedback.situationTone, .negative)
+    }
+
     func testShotClockExpiresBeforeLateActionCanRelease() throws {
         var machine = try makeMachine(difficulty: .easy)
         try machine.beginCardReveal()

@@ -14,6 +14,88 @@ struct TacticalCardPresentation: Hashable, Identifiable {
     var id: String { cardID.rawValue }
 }
 
+enum TacticalOutcomeTone: Hashable, Sendable {
+    case positive
+    case caution
+    case negative
+}
+
+struct TacticalOutcomeFeedback: Hashable, Sendable {
+    let choiceLabel: String
+    let choiceDetail: String
+    let choiceTone: TacticalOutcomeTone
+    let situationLabel: String
+    let situationDetail: String
+    let situationTone: TacticalOutcomeTone
+    let symbolName: String
+
+    init(evaluation: CardEvaluation) {
+        // The defense can anticipate even the top-ranked card, so the decision and resulting court state stay independent.
+        switch evaluation.contextualRank {
+        case OutcomeRank.best:
+            choiceLabel = "正解！"
+            choiceDetail = "この局面で最も有効な選択です"
+            choiceTone = .positive
+        case OutcomeRank.good:
+            choiceLabel = "良い選択"
+            choiceDetail = "状況に合った選択ができています"
+            choiceTone = .positive
+        case OutcomeRank.caution:
+            choiceLabel = "やや微妙"
+            choiceDetail = "もっと守備を動かせる選択がありました"
+            choiceTone = .caution
+        default:
+            choiceLabel = "微妙な選択"
+            choiceDetail = "守備に読まれやすい選択でした"
+            choiceTone = .negative
+        }
+
+        switch evaluation.result {
+        case .cleanShot:
+            situationLabel = "局面: 3Pチャンス！"
+            situationDetail = "カニーがフリーになる形を作れました"
+            situationTone = .positive
+            symbolName = "sparkles"
+        case .advantage:
+            situationLabel = "局面: 好転"
+            situationDetail = "守備の隙を突いて有利な局面になりました"
+            situationTone = .positive
+            symbolName = "arrow.up.right.circle.fill"
+        case .continuation:
+            situationLabel = "局面: 次のチャンスへ"
+            situationDetail = "プレーをつないで次の読みへ進めます"
+            situationTone = .positive
+            symbolName = "arrow.right.circle.fill"
+        case .reset:
+            situationLabel = "局面: 停滞"
+            situationDetail = "守備を動かせず、組み直しになりました"
+            situationTone = .caution
+            symbolName = "arrow.triangle.2.circlepath"
+        case .worsenedSituation:
+            situationLabel = "局面: 悪化"
+            situationDetail = "守備に読まれ、選択肢が狭まりました"
+            situationTone = .negative
+            symbolName = "arrow.down.right.circle.fill"
+        case .forcedShot:
+            situationLabel = "局面: 苦しいシュート"
+            situationDetail = "守備の圧力が強く、難しい形になりました"
+            situationTone = .caution
+            symbolName = "exclamationmark.triangle.fill"
+        case .catchDenied, .passStolen, .turnover, .shotClockViolation:
+            situationLabel = "局面: 失敗"
+            situationDetail = "このプレーは守備に止められました"
+            situationTone = .negative
+            symbolName = "xmark.octagon.fill"
+        }
+    }
+
+    private enum OutcomeRank {
+        static let best = 1
+        static let good = 2
+        static let caution = 3
+    }
+}
+
 @MainActor
 @Observable
 final class GameStore {
@@ -80,6 +162,16 @@ final class GameStore {
                 revealedStars: evaluation?.stars,
                 isSelected: isSelected
             )
+        }
+    }
+
+    var latestOutcomeFeedback: TacticalOutcomeFeedback? {
+        guard let lastEvaluation else { return nil }
+        switch phase {
+        case .actionResolving, .situationSettling, .situationPreview:
+            return TacticalOutcomeFeedback(evaluation: lastEvaluation)
+        case .revealingCards, .decisionActive, .possessionEnded, .review:
+            return nil
         }
     }
 

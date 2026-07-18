@@ -474,8 +474,8 @@ private struct HomePlayCard: View {
                             .font(.system(size: compact ? 13 : 23, weight: .black, design: .rounded))
                             .foregroundStyle(HomePalette.black)
                         HStack(spacing: compact ? 4 : 7) {
-                            Image(systemName: "play.fill")
-                            Text("今日のオフェンス：PIN DOWN → DHO → FLARE")
+                            Image(systemName: "scope")
+                            Text("開始前チェック：カニーとボールマンを確認")
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.55)
                         }

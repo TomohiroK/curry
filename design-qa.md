@@ -19,10 +19,12 @@
 - Focused hero comparison evidence: `/private/tmp/kanny-defense-focus-v3.png`
 - State: `TOP LOCK` selected. The initial setup, defensive intent, objective/strength/weakness/attack readout, counter-play card, template carousel, coach hint, legend, and practice call-to-action are visible.
 
-### Tutorial
+### Pre-game position check and tutorial
 
-- Rendered implementation: `/private/tmp/kannycoach-tutorial-arena-v3-landscape.png`
-- State: fresh-install Step 1 of 4. The tutorial covers the landscape safe-area margins and presents a clear next/skip path.
+- Kanny-position evidence: `/private/tmp/kannycoach-pregame-kanny-landscape.png`
+- Ball-handler-position evidence: `/private/tmp/kannycoach-pregame-ball-handler-final-landscape.png`
+- Both-players-and-start evidence: `/private/tmp/kannycoach-pregame-final-start-landscape.png`
+- State: PLAY always opens this five-step check before cards are opened: Kanny, ball handler, how the two are connected by cards, how to read the result, then the explicit `ゲーム開始` action. The generic tutorial remains replayable from the game menu.
 
 ### Home screen
 
@@ -36,9 +38,10 @@
 ## Viewport and validation state
 
 - Device: iPhone 17 Pro simulator, landscape-only app. Captures are normalized to `2622 × 1206` physical pixels after the Simulator's raw portrait-oriented screenshot output.
-- Primary paths checked: first launch into the new home screen; PLAY route to the existing game/tutorial path; offense, defense, glossary, and settings route bindings; normal play preview; defense-library render; return path from the defense library; menu entry for replaying the tutorial.
+- Primary paths checked: first launch into the new home screen; PLAY route to Kanny-only, ball-handler-only, and both-player pre-game states; normal play preview; defense-library render; return path from the defense library; menu entry for replaying the generic tutorial.
 - Build validation: `xcodebuild test -project KannyCoach.xcodeproj -scheme KannyCoach -destination 'platform=iOS Simulator,id=9529E58E-851A-428E-B7FB-3016E130E89E' -derivedDataPath /private/tmp/kannycoach-final CODE_SIGNING_ALLOWED=NO -quiet` completed successfully.
 - Home validation: `xcodebuild test -project KannyCoach.xcodeproj -scheme KannyCoach -destination 'platform=iOS Simulator,id=9529E58E-851A-428E-B7FB-3016E130E89E' -derivedDataPath /private/tmp/kannycoach-home CODE_SIGNING_ALLOWED=NO -quiet` completed successfully.
+- Pre-game and outcome validation: `xcodebuild test -project KannyCoach.xcodeproj -scheme KannyCoach -destination 'platform=iOS Simulator,id=9529E58E-851A-428E-B7FB-3016E130E89E' -derivedDataPath /private/tmp/kannycoach-pregame CODE_SIGNING_ALLOWED=NO -quiet` completed successfully. The focused regression test verifies that a best-ranked card can still report an actual worsened court state, so the UI must show both axes.
 
 ## Comparison history
 
@@ -61,6 +64,10 @@
 5. **Home vertical-flow pass** — [P2] the first compact-landscape home capture let the gold PLAY card render beyond its allocated frame, covering the two mission cards and the top of the learning tiles.
    - Fix: calculate the PLAY height from the action column's actual geometry and apply that fixed height before clipping the gold card.
    - Post-fix evidence: `/private/tmp/kannycoach-home-final.png`, `/private/tmp/kannycoach-home-comparison-final.png`, and `/private/tmp/kannycoach-home-actions-comparison-final.png`.
+
+6. **Pre-game visibility and outcome pass** — [P1] the original pre-game overlay was behind the existing tutorial on a fresh route, and its bottom panel covered the highlighted players.
+   - Fix: PLAY now always opens the pre-game check first and integrates the essential operation instructions before its final game-start action. The instructions and controls are anchored above the court, leaving the highlighted Kanny and ball handler unobscured. Each card resolution now separates `選択` quality from the resulting `局面` state with green/yellow/red feedback on the court and beside the hand.
+   - Post-fix evidence: `/private/tmp/kannycoach-pregame-kanny-landscape.png`, `/private/tmp/kannycoach-pregame-ball-handler-final-landscape.png`, and `/private/tmp/kannycoach-pregame-final-start-landscape.png`.
 
 ## Findings
 
@@ -86,12 +93,12 @@
 - [x] Rebuild the main tactical surface in the dark arena direction.
 - [x] Replace generic tactical art with original court, character, defense, and card imagery.
 - [x] Rebuild the defense library around the supplied template-board composition.
-- [x] Add an irreversible-on-first-run tutorial plus a replay entry in the game menu.
+- [x] Add a pre-game player-position check, an explicit game-start action, and a replayable generic tutorial entry in the game menu.
 - [x] Make the reference-aligned home screen the default launch destination.
 - [x] Connect PLAY, offense lab, defense lab, glossary, and settings from the home screen to their existing product paths.
 - [x] Add a safe return-to-home entry in the in-game menu; it stays disabled while the shot clock is running so background game state cannot continue unseen.
 - [x] Generate and validate original arena, squad, and shooting Kanny assets for the new home composition.
-- [x] Verify first launch, normal play, defense-library layout, simulator installation, build, and tests.
+- [x] Verify Kanny-only, ball-handler-only, and both-player start states; normal play; defense-library layout; simulator installation; build; and tests.
 
 ## Final result
 

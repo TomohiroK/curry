@@ -34,6 +34,12 @@ enum CourtBallState: Hashable, Sendable {
     case loose
 }
 
+enum CourtSpotlightTarget: Hashable, Sendable {
+    case kanny
+    case ballHandler
+    case both
+}
+
 struct CourtPlayerPresentation: Hashable, Sendable, Identifiable {
     let id: String
     let displayName: String
@@ -111,19 +117,22 @@ struct CourtSceneState: Hashable, Sendable {
     let movementPaths: [CourtMovementPathPresentation]
     let overlayOptions: TacticalOverlayOptions
     let actionLabel: String?
+    let spotlightTarget: CourtSpotlightTarget?
 
     init(
         players: [CourtPlayerPresentation],
         ball: CourtBallPresentation,
         movementPaths: [CourtMovementPathPresentation] = [],
         overlayOptions: TacticalOverlayOptions = .none,
-        actionLabel: String? = nil
+        actionLabel: String? = nil,
+        spotlightTarget: CourtSpotlightTarget? = nil
     ) {
         self.players = players
         self.ball = ball
         self.movementPaths = movementPaths
         self.overlayOptions = overlayOptions
         self.actionLabel = actionLabel
+        self.spotlightTarget = spotlightTarget
     }
 
     static let preview = CourtSceneState(
@@ -141,4 +150,17 @@ struct CourtSceneState: Hashable, Sendable {
         ],
         ball: CourtBallPresentation(position: .init(x: 0.53, y: 0.28), state: .dribbling, ownerID: "offense-1")
     )
+}
+
+extension CourtSceneState {
+    func highlighting(_ target: CourtSpotlightTarget?) -> CourtSceneState {
+        CourtSceneState(
+            players: players,
+            ball: ball,
+            movementPaths: movementPaths,
+            overlayOptions: overlayOptions,
+            actionLabel: actionLabel,
+            spotlightTarget: target
+        )
+    }
 }

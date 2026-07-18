@@ -59,7 +59,13 @@ final class CourtScene: SKScene {
                 playerNodes[player.id] = node
             }
 
-            node.apply(player, animated: animated, reducedMotion: reducedMotion)
+            node.apply(
+                player,
+                animated: animated,
+                reducedMotion: reducedMotion,
+                isSpotlightTarget: isSpotlightTarget(player, in: state.spotlightTarget),
+                dimsForSpotlight: state.spotlightTarget != nil
+            )
             let target = courtPoint(for: player.position)
             if animated && !reducedMotion {
                 node.run(.move(to: target, duration: 0.28), withKey: "court-position")
@@ -99,6 +105,22 @@ final class CourtScene: SKScene {
             x: court.minX + court.width * point.x,
             y: court.minY + court.height * point.y
         )
+    }
+
+    private func isSpotlightTarget(
+        _ player: CourtPlayerPresentation,
+        in target: CourtSpotlightTarget?
+    ) -> Bool {
+        switch target {
+        case .kanny:
+            player.isKanny
+        case .ballHandler:
+            player.isBallHandler
+        case .both:
+            player.isKanny || player.isBallHandler
+        case nil:
+            false
+        }
     }
 
     private func buildLayersIfNeeded() {
