@@ -2,7 +2,7 @@ import SwiftUI
 
 struct KannyCoachRootView: View {
     @State private var store = GameStore()
-    @State private var destination: RootDestination = .play
+    @State private var destination: RootDestination = .home
     @State private var showsLearningMenu = false
 
     var body: some View {
@@ -14,7 +14,7 @@ struct KannyCoachRootView: View {
                     destinationView
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
 
-                    if destination != .play && destination != .defenseLab {
+                    if destination != .home && destination != .play && destination != .defenseLab {
                         RootTabBar(selection: $destination)
                             .padding(.horizontal, 12)
                             .padding(.bottom, 8)
@@ -34,10 +34,35 @@ struct KannyCoachRootView: View {
     @ViewBuilder
     private var destinationView: some View {
         switch destination {
+        case .home:
+            KannyHomeView(
+                store: store,
+                onStartGame: {
+                    destination = .play
+                },
+                onOpenOffenseLab: {
+                    destination = .offenseLab
+                },
+                onOpenDefenseLab: {
+                    destination = .defenseLab
+                },
+                onOpenGlossary: {
+                    destination = .glossary
+                },
+                onOpenSettings: {
+                    destination = .settings
+                }
+            )
         case .play:
-            KannyMainGameView(store: store) {
-                showsLearningMenu = true
-            }
+            KannyMainGameView(
+                store: store,
+                onShowLearningMenu: {
+                    showsLearningMenu = true
+                },
+                onGoHome: {
+                    destination = .home
+                }
+            )
         case .offenseLab:
             OffenseLabView(concepts: store.offenseLabConcepts) {
                 destination = .play
@@ -80,6 +105,7 @@ struct KannyCoachRootView: View {
 }
 
 private enum RootDestination: String, CaseIterable, Identifiable {
+    case home
     case play
     case offenseLab
     case defenseLab
@@ -91,6 +117,7 @@ private enum RootDestination: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
+        case .home: "ホーム"
         case .play: L10n.play
         case .offenseLab: L10n.offenseLab
         case .defenseLab: L10n.defenseLab
@@ -102,6 +129,7 @@ private enum RootDestination: String, CaseIterable, Identifiable {
 
     var systemImage: String {
         switch self {
+        case .home: "house.fill"
         case .play: "play.fill"
         case .offenseLab: "arrow.triangle.turn.up.right.diamond.fill"
         case .defenseLab: "shield.fill"
@@ -115,7 +143,7 @@ private enum RootDestination: String, CaseIterable, Identifiable {
 private struct RootTabBar: View {
     @Binding var selection: RootDestination
 
-    private let destinations: [RootDestination] = [.play, .offenseLab, .defenseLab, .glossary, .settings]
+    private let destinations: [RootDestination] = [.home, .play, .offenseLab, .defenseLab, .glossary, .settings]
 
     var body: some View {
         HStack(spacing: 3) {

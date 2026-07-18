@@ -24,11 +24,20 @@
 - Rendered implementation: `/private/tmp/kannycoach-tutorial-arena-v3-landscape.png`
 - State: fresh-install Step 1 of 4. The tutorial covers the landscape safe-area margins and presents a clear next/skip path.
 
+### Home screen
+
+- Source visual truth: `/Users/tomohirok/Downloads/ChatGPT Image Jul 18, 2026, 01_43_23 PM.png`
+- Rendered implementation: `/private/tmp/kannycoach-home-final.png`
+- Full-view comparison evidence: `/private/tmp/kannycoach-home-comparison-final.png`
+- Focused action-area comparison evidence: `/private/tmp/kannycoach-home-actions-comparison-final.png`
+- State: fresh launch after the tutorial-complete flag is enabled. The profile, original Kanny squad hero, resource bar, two mission cards, gold PLAY CTA, three learning routes, recent-play tile, live tactical-card count, and bottom navigation are visible.
+
 ## Viewport and validation state
 
 - Device: iPhone 17 Pro simulator, landscape-only app. Captures are normalized to `2622 × 1206` physical pixels after the Simulator's raw portrait-oriented screenshot output.
-- Primary paths checked: first launch into tutorial; tutorial Step 1 layout; normal play preview; defense-library render; return path from the defense library; menu entry for replaying the tutorial.
+- Primary paths checked: first launch into the new home screen; PLAY route to the existing game/tutorial path; offense, defense, glossary, and settings route bindings; normal play preview; defense-library render; return path from the defense library; menu entry for replaying the tutorial.
 - Build validation: `xcodebuild test -project KannyCoach.xcodeproj -scheme KannyCoach -destination 'platform=iOS Simulator,id=9529E58E-851A-428E-B7FB-3016E130E89E' -derivedDataPath /private/tmp/kannycoach-final CODE_SIGNING_ALLOWED=NO -quiet` completed successfully.
+- Home validation: `xcodebuild test -project KannyCoach.xcodeproj -scheme KannyCoach -destination 'platform=iOS Simulator,id=9529E58E-851A-428E-B7FB-3016E130E89E' -derivedDataPath /private/tmp/kannycoach-home CODE_SIGNING_ALLOWED=NO -quiet` completed successfully.
 
 ## Comparison history
 
@@ -48,9 +57,13 @@
    - Fix: made the tutorial backdrop and its root surface ignore the safe area.
    - Post-fix evidence: `/private/tmp/kannycoach-tutorial-arena-v3-landscape.png`.
 
+5. **Home vertical-flow pass** — [P2] the first compact-landscape home capture let the gold PLAY card render beyond its allocated frame, covering the two mission cards and the top of the learning tiles.
+   - Fix: calculate the PLAY height from the action column's actual geometry and apply that fixed height before clipping the gold card.
+   - Post-fix evidence: `/private/tmp/kannycoach-home-final.png`, `/private/tmp/kannycoach-home-comparison-final.png`, and `/private/tmp/kannycoach-home-actions-comparison-final.png`.
+
 ## Findings
 
-- No actionable P0, P1, or P2 differences remain in the checked gameplay, defense-library, or tutorial states.
+- No actionable P0, P1, or P2 differences remain in the checked home, gameplay, defense-library, or tutorial states.
 
 - [P3] The source defense board is a taller 3:2 presentation canvas, while the validated iPhone is an ultrawide landscape canvas. The compact counter panel preserves the rationale heading and core route image, but not the source's full multi-line explanatory paragraph above the carousel.
   - Location: `DefenseCounterCard` on an iPhone-landscape viewport.
@@ -65,6 +78,7 @@
 - **Colors and visual tokens:** Deep navy/black chrome, maple court, yellow selection/CTA, electric-blue opponent accents, red defensive emphasis, and green counter-play treatment reproduce the supplied hierarchy without reusing real team branding.
 - **Image quality and asset fidelity:** The court, players, Kanny portrait, coach, defense diagrams, and five card routes use original generated raster assets. Their crops are sized for their final slots; no target illustration, logo, or character art is copied from the references.
 - **Copy and content:** The tactical labels and Japanese explanations refer only to original Kanny Coach concepts. Real player names, team marks, and licensed logos are not used.
+- **Home-screen hierarchy:** The comparison keeps the source's left hero/right action split, resource strip, dual missions, gold PLAY CTA, three learning cards, activity summary, and bottom navigation. The iPhone capture is wider than the 3:2 source canvas, so the action area uses the extra width without losing the above-the-fold sequence.
 
 ## Implementation checklist
 
@@ -72,6 +86,10 @@
 - [x] Replace generic tactical art with original court, character, defense, and card imagery.
 - [x] Rebuild the defense library around the supplied template-board composition.
 - [x] Add an irreversible-on-first-run tutorial plus a replay entry in the game menu.
+- [x] Make the reference-aligned home screen the default launch destination.
+- [x] Connect PLAY, offense lab, defense lab, glossary, and settings from the home screen to their existing product paths.
+- [x] Add a safe return-to-home entry in the in-game menu; it stays disabled while the shot clock is running so background game state cannot continue unseen.
+- [x] Generate and validate original arena, squad, and shooting Kanny assets for the new home composition.
 - [x] Verify first launch, normal play, defense-library layout, simulator installation, build, and tests.
 
 ## Final result

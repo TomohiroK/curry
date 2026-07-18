@@ -83,6 +83,10 @@ final class GameStore {
         }
     }
 
+    var availableCardCount: Int {
+        content?.cards.count ?? currentCards.count
+    }
+
     var recentActionNames: [String] {
         guard let state else { return [] }
         return state.actionHistory.suffix(3).compactMap { action in

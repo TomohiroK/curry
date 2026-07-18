@@ -3,6 +3,7 @@ import SwiftUI
 struct KannyMainGameView: View {
     let store: GameStore
     let onShowLearningMenu: () -> Void
+    let onGoHome: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
     @AppStorage("kanny.tutorial.completed") private var hasCompletedTutorial = false
@@ -17,6 +18,7 @@ struct KannyMainGameView: View {
                 reducedMotion: accessibilityReduceMotion,
                 size: geometry.size,
                 onShowLearningMenu: onShowLearningMenu,
+                onGoHome: onGoHome,
                 onShowTutorial: { showsTutorial = true },
                 onShowOverlayControls: { showsOverlayControls = true }
             )
@@ -94,6 +96,7 @@ private struct ArenaGameSurface: View {
     let reducedMotion: Bool
     let size: CGSize
     let onShowLearningMenu: () -> Void
+    let onGoHome: () -> Void
     let onShowTutorial: () -> Void
     let onShowOverlayControls: () -> Void
 
@@ -105,6 +108,7 @@ private struct ArenaGameSurface: View {
                 store: store,
                 compact: layout.isCompact,
                 onShowLearningMenu: onShowLearningMenu,
+                onGoHome: onGoHome,
                 onShowTutorial: onShowTutorial
             )
             .frame(height: layout.headerHeight)
@@ -175,6 +179,7 @@ private struct ArenaHUDHeader: View {
     let store: GameStore
     let compact: Bool
     let onShowLearningMenu: () -> Void
+    let onGoHome: () -> Void
     let onShowTutorial: () -> Void
 
     var body: some View {
@@ -246,6 +251,7 @@ private struct ArenaHUDHeader: View {
                 store: store,
                 compact: compact,
                 onShowLearningMenu: onShowLearningMenu,
+                onGoHome: onGoHome,
                 onShowTutorial: onShowTutorial
             )
         }
@@ -325,6 +331,7 @@ private struct ArenaGameMenu: View {
     let store: GameStore
     let compact: Bool
     let onShowLearningMenu: () -> Void
+    let onGoHome: () -> Void
     let onShowTutorial: () -> Void
 
     var body: some View {
@@ -347,6 +354,10 @@ private struct ArenaGameMenu: View {
             Button(action: onShowLearningMenu) {
                 Label(KannyStrings.menu, systemImage: "rectangle.grid.2x2.fill")
             }
+            Button(action: onGoHome) {
+                Label("ホームへ戻る", systemImage: "house.fill")
+            }
+            .disabled(store.isClockRunning)
         } label: {
             Image(systemName: "gearshape.fill")
                 .font(.system(size: compact ? 17 : 23, weight: .black))
