@@ -1,0 +1,667 @@
+{
+  "manifest": {
+    "contentID": "core_first_playable",
+    "schemaVersion": 1,
+    "minimumEngineVersion": "1.0.0",
+    "maximumEngineVersion": "1.0.0",
+    "assetIDs": [],
+    "payloadChecksumSHA256": null
+  },
+  "scenarioID": "core_first_playable",
+  "displayNameJP": "トップロックを外す3手",
+  "displayNameEN": "Three Reads Against a Top Lock",
+  "initialSituationID": "initial",
+  "formations": [
+    {
+      "id": "wide_pin_down",
+      "displayNameJP": "ワイド・ピンダウン",
+      "displayNameEN": "Wide Pin Down",
+      "players": [
+        { "id": "kanny", "role": "kanny", "spot": "rightCorner", "facing": "towardBasket" },
+        { "id": "ball_handler", "role": "primaryBallHandler", "spot": "top", "facing": "right" },
+        { "id": "screener", "role": "screener", "spot": "rightScreenPoint", "facing": "left" },
+        { "id": "wing", "role": "wing", "spot": "leftWing", "facing": "towardBasket" },
+        { "id": "big", "role": "big", "spot": "leftDunker", "facing": "towardBasket" }
+      ]
+    },
+    {
+      "id": "backdoor_lane",
+      "displayNameJP": "バックドア・レーン",
+      "displayNameEN": "Backdoor Lane",
+      "players": [
+        { "id": "kanny", "role": "kanny", "spot": "rim", "facing": "towardBasket" },
+        { "id": "ball_handler", "role": "primaryBallHandler", "spot": "rightSlot", "facing": "left" },
+        { "id": "screener", "role": "screener", "spot": "leftElbow", "facing": "right" },
+        { "id": "wing", "role": "wing", "spot": "leftCorner", "facing": "towardBasket" },
+        { "id": "big", "role": "big", "spot": "rightDunker", "facing": "towardBasket" }
+      ]
+    },
+    {
+      "id": "relocate_window",
+      "displayNameJP": "リロケート・ウィンドウ",
+      "displayNameEN": "Relocate Window",
+      "players": [
+        { "id": "kanny", "role": "kanny", "spot": "leftWing", "facing": "towardBasket" },
+        { "id": "ball_handler", "role": "primaryBallHandler", "spot": "top", "facing": "left" },
+        { "id": "screener", "role": "screener", "spot": "leftScreenPoint", "facing": "right" },
+        { "id": "wing", "role": "wing", "spot": "rightCorner", "facing": "towardBasket" },
+        { "id": "big", "role": "big", "spot": "rightBlock", "facing": "towardBasket" }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "backdoor",
+      "displayNameJP": "バックドア",
+      "displayNameEN": "Backdoor",
+      "category": "backdoor",
+      "purposeTags": ["backdoor"],
+      "legalFormationIDs": ["wide_pin_down"],
+      "requiredStateTags": ["top_lock_pressure"],
+      "forbiddenStateTags": [],
+      "requiredRoles": ["kanny", "primaryBallHandler"],
+      "vulnerableToTags": ["ball_deny"],
+      "predictionPriority": 74,
+      "baseExecutionDuration": 1.0,
+      "movementSequenceID": "backdoor_cut",
+      "glossaryEntryID": "backdoor",
+      "iconAssetID": null
+    },
+    {
+      "id": "pin_down",
+      "displayNameJP": "ピンダウン",
+      "displayNameEN": "Pin Down",
+      "category": "pinDown",
+      "purposeTags": ["pin_down", "front_cut"],
+      "legalFormationIDs": ["wide_pin_down"],
+      "requiredStateTags": ["screen_available"],
+      "forbiddenStateTags": [],
+      "requiredRoles": ["kanny", "screener"],
+      "vulnerableToTags": ["top_lock"],
+      "predictionPriority": 96,
+      "baseExecutionDuration": 1.1,
+      "movementSequenceID": "pin_down_run",
+      "glossaryEntryID": "pin_down",
+      "iconAssetID": null
+    },
+    {
+      "id": "curl",
+      "displayNameJP": "カール",
+      "displayNameEN": "Curl",
+      "category": "curl",
+      "purposeTags": ["curl"],
+      "legalFormationIDs": ["wide_pin_down", "relocate_window"],
+      "requiredStateTags": [],
+      "forbiddenStateTags": [],
+      "requiredRoles": ["kanny", "screener"],
+      "vulnerableToTags": ["basic_chase"],
+      "predictionPriority": 70,
+      "baseExecutionDuration": 1.0,
+      "movementSequenceID": "curl_cut",
+      "glossaryEntryID": "curl",
+      "iconAssetID": null
+    },
+    {
+      "id": "hold",
+      "displayNameJP": "ホールド",
+      "displayNameEN": "Hold",
+      "category": "hold",
+      "purposeTags": ["hold"],
+      "legalFormationIDs": ["wide_pin_down", "backdoor_lane", "relocate_window"],
+      "requiredStateTags": [],
+      "forbiddenStateTags": [],
+      "requiredRoles": ["primaryBallHandler"],
+      "vulnerableToTags": ["clock_pressure"],
+      "predictionPriority": 42,
+      "baseExecutionDuration": 0.8,
+      "movementSequenceID": "hold_ball",
+      "glossaryEntryID": "hold",
+      "iconAssetID": null
+    },
+    {
+      "id": "straight_cut",
+      "displayNameJP": "ストレートカット",
+      "displayNameEN": "Straight Cut",
+      "category": "straightCut",
+      "purposeTags": ["front_cut"],
+      "legalFormationIDs": ["wide_pin_down", "relocate_window"],
+      "requiredStateTags": [],
+      "forbiddenStateTags": [],
+      "requiredRoles": ["kanny", "primaryBallHandler"],
+      "vulnerableToTags": ["top_lock", "ball_deny"],
+      "predictionPriority": 62,
+      "baseExecutionDuration": 0.9,
+      "movementSequenceID": "straight_cut_run",
+      "glossaryEntryID": "straight_cut",
+      "iconAssetID": null
+    },
+    {
+      "id": "relocate",
+      "displayNameJP": "リロケート",
+      "displayNameEN": "Relocate",
+      "category": "relocate",
+      "purposeTags": ["relocate"],
+      "legalFormationIDs": ["backdoor_lane", "relocate_window"],
+      "requiredStateTags": [],
+      "forbiddenStateTags": [],
+      "requiredRoles": ["kanny", "primaryBallHandler"],
+      "vulnerableToTags": ["switch_ready"],
+      "predictionPriority": 82,
+      "baseExecutionDuration": 0.9,
+      "movementSequenceID": "relocate_run",
+      "glossaryEntryID": "relocate",
+      "iconAssetID": null
+    },
+    {
+      "id": "re_screen",
+      "displayNameJP": "リスクリーン",
+      "displayNameEN": "Re-screen",
+      "category": "reScreen",
+      "purposeTags": ["re_screen"],
+      "legalFormationIDs": ["backdoor_lane"],
+      "requiredStateTags": ["screen_available"],
+      "forbiddenStateTags": [],
+      "requiredRoles": ["kanny", "screener"],
+      "vulnerableToTags": ["pre_switch"],
+      "predictionPriority": 78,
+      "baseExecutionDuration": 1.1,
+      "movementSequenceID": "re_screen_arc",
+      "glossaryEntryID": "re_screen",
+      "iconAssetID": null
+    },
+    {
+      "id": "flare",
+      "displayNameJP": "フレア",
+      "displayNameEN": "Flare",
+      "category": "flare",
+      "purposeTags": ["flare"],
+      "legalFormationIDs": ["backdoor_lane", "relocate_window"],
+      "requiredStateTags": [],
+      "forbiddenStateTags": [],
+      "requiredRoles": ["kanny", "screener"],
+      "vulnerableToTags": ["face_guard"],
+      "predictionPriority": 94,
+      "baseExecutionDuration": 1.0,
+      "movementSequenceID": "flare_cut",
+      "glossaryEntryID": "flare",
+      "iconAssetID": null
+    },
+    {
+      "id": "ghost_screen",
+      "displayNameJP": "ゴーストスクリーン",
+      "displayNameEN": "Ghost Screen",
+      "category": "ghostScreen",
+      "purposeTags": ["ghost"],
+      "legalFormationIDs": ["backdoor_lane"],
+      "requiredStateTags": ["screen_available"],
+      "forbiddenStateTags": [],
+      "requiredRoles": ["screener", "primaryBallHandler"],
+      "vulnerableToTags": ["switch_ready"],
+      "predictionPriority": 58,
+      "baseExecutionDuration": 0.9,
+      "movementSequenceID": "ghost_screen_move",
+      "glossaryEntryID": "ghost_screen",
+      "iconAssetID": null
+    }
+  ],
+  "defensivePatterns": [
+    {
+      "id": "flat",
+      "displayNameJP": "フラット",
+      "displayNameEN": "Flat",
+      "family": "flat",
+      "compatibleFormationIDs": ["wide_pin_down", "backdoor_lane", "relocate_window"],
+    "assignments": [
+      { "id": "flat_kanny", "defenderRole": "pointOfAttackDefender", "spot": "leftCorner", "facing": "towardBasket", "responsibilityTags": ["contain"] },
+      { "id": "flat_ball", "defenderRole": "pointOfAttackDefender", "spot": "top", "facing": "awayFromBasket", "responsibilityTags": ["ball"] },
+      { "id": "flat_helper", "defenderRole": "helperDefender", "spot": "leftBlock", "facing": "towardBasket", "responsibilityTags": ["help"] },
+      { "id": "flat_wing", "defenderRole": "helperDefender", "spot": "rightWing", "facing": "left", "responsibilityTags": ["stay_home"] },
+      { "id": "flat_rim", "defenderRole": "rimProtector", "spot": "rim", "facing": "awayFromBasket", "responsibilityTags": ["rim"] }
+    ],
+      "protectedTags": [],
+      "concededTags": ["backdoor", "relocate", "flare"],
+      "predictionResponseRules": [],
+      "glossaryEntryID": "flat",
+      "basePatternID": null,
+      "meaningfulDifference": null,
+      "iconAssetID": null
+    },
+    {
+      "id": "basic_chase",
+      "displayNameJP": "ベーシックチェイス",
+      "displayNameEN": "Basic Chase",
+      "family": "basicChase",
+      "compatibleFormationIDs": ["wide_pin_down", "backdoor_lane", "relocate_window"],
+    "assignments": [
+      { "id": "chase_kanny", "defenderRole": "pointOfAttackDefender", "spot": "leftWing", "facing": "towardBasket", "responsibilityTags": ["chase"] },
+      { "id": "chase_ball", "defenderRole": "pointOfAttackDefender", "spot": "top", "facing": "awayFromBasket", "responsibilityTags": ["ball"] },
+      { "id": "chase_helper", "defenderRole": "helperDefender", "spot": "leftBlock", "facing": "towardBasket", "responsibilityTags": ["tag"] },
+      { "id": "chase_wing", "defenderRole": "helperDefender", "spot": "rightWing", "facing": "left", "responsibilityTags": ["stay_home"] },
+      { "id": "chase_rim", "defenderRole": "rimProtector", "spot": "rim", "facing": "awayFromBasket", "responsibilityTags": ["rim"] }
+    ],
+      "protectedTags": ["curl"],
+      "concededTags": ["backdoor", "relocate"],
+      "predictionResponseRules": [],
+      "glossaryEntryID": "basic_chase",
+      "basePatternID": null,
+      "meaningfulDifference": null,
+      "iconAssetID": null
+    },
+    {
+      "id": "top_lock",
+      "displayNameJP": "トップロック",
+      "displayNameEN": "Top Lock",
+      "family": "topLock",
+      "compatibleFormationIDs": ["wide_pin_down"],
+    "assignments": [
+      { "id": "top_lock_kanny", "defenderRole": "pointOfAttackDefender", "spot": "leftWing", "facing": "towardBasket", "responsibilityTags": ["top_lock", "deny"] },
+      { "id": "top_lock_ball", "defenderRole": "pointOfAttackDefender", "spot": "top", "facing": "awayFromBasket", "responsibilityTags": ["ball"] },
+      { "id": "top_lock_helper", "defenderRole": "helperDefender", "spot": "leftBlock", "facing": "towardBasket", "responsibilityTags": ["low_man"] },
+      { "id": "top_lock_wing", "defenderRole": "helperDefender", "spot": "rightWing", "facing": "left", "responsibilityTags": ["x_out_ready"] },
+      { "id": "top_lock_rim", "defenderRole": "rimProtector", "spot": "rim", "facing": "awayFromBasket", "responsibilityTags": ["rim"] }
+    ],
+      "protectedTags": ["pin_down", "front_cut", "top_lock"],
+      "concededTags": ["backdoor"],
+      "predictionResponseRules": [],
+      "glossaryEntryID": "top_lock",
+      "basePatternID": null,
+      "meaningfulDifference": null,
+      "iconAssetID": null
+    },
+    {
+      "id": "top_lock_low_man",
+      "displayNameJP": "トップロック＋ローマンヘルプ",
+      "displayNameEN": "Top Lock + Low-Man Help",
+      "family": "topLock",
+      "compatibleFormationIDs": ["wide_pin_down"],
+    "assignments": [
+      { "id": "top_low_kanny", "defenderRole": "pointOfAttackDefender", "spot": "leftWing", "facing": "towardBasket", "responsibilityTags": ["top_lock", "deny"] },
+      { "id": "top_low_ball", "defenderRole": "pointOfAttackDefender", "spot": "top", "facing": "awayFromBasket", "responsibilityTags": ["ball"] },
+      { "id": "top_low_helper", "defenderRole": "helperDefender", "spot": "leftDunker", "facing": "towardBasket", "responsibilityTags": ["low_man", "backdoor_help"] },
+      { "id": "top_low_wing", "defenderRole": "helperDefender", "spot": "rightWing", "facing": "left", "responsibilityTags": ["x_out_ready"] },
+      { "id": "top_low_rim", "defenderRole": "rimProtector", "spot": "rim", "facing": "awayFromBasket", "responsibilityTags": ["rim"] }
+    ],
+      "protectedTags": ["pin_down", "front_cut", "low_man"],
+      "concededTags": ["backdoor"],
+      "predictionResponseRules": [],
+      "glossaryEntryID": "top_lock_low_man",
+      "basePatternID": "top_lock",
+      "meaningfulDifference": "A low helper closes the direct cut after the top lock.",
+      "iconAssetID": null
+    },
+    {
+      "id": "low_man_loaded",
+      "displayNameJP": "ローマンヘルプ・ロード",
+      "displayNameEN": "Loaded Low-Man Help",
+      "family": "lowManHelp",
+      "compatibleFormationIDs": ["backdoor_lane"],
+    "assignments": [
+      { "id": "loaded_kanny", "defenderRole": "pointOfAttackDefender", "spot": "leftDunker", "facing": "towardBasket", "responsibilityTags": ["deny", "backdoor"] },
+      { "id": "loaded_ball", "defenderRole": "pointOfAttackDefender", "spot": "top", "facing": "awayFromBasket", "responsibilityTags": ["ball"] },
+      { "id": "loaded_helper", "defenderRole": "helperDefender", "spot": "rim", "facing": "awayFromBasket", "responsibilityTags": ["low_man", "loaded_help"] },
+      { "id": "loaded_wing", "defenderRole": "helperDefender", "spot": "rightWing", "facing": "left", "responsibilityTags": ["x_out_ready"] },
+      { "id": "loaded_big", "defenderRole": "rimProtector", "spot": "rightBlock", "facing": "towardBasket", "responsibilityTags": ["rim"] }
+    ],
+      "protectedTags": ["backdoor", "low_man"],
+      "concededTags": ["relocate", "flare"],
+      "predictionResponseRules": [],
+      "glossaryEntryID": "low_man_loaded",
+      "basePatternID": "top_lock_low_man",
+      "meaningfulDifference": "The helper is already loaded at the rim, so the backdoor finish is removed.",
+      "iconAssetID": null
+    },
+    {
+      "id": "switch_ready",
+      "displayNameJP": "スイッチ準備",
+      "displayNameEN": "Switch Ready",
+      "family": "preSwitch",
+      "compatibleFormationIDs": ["relocate_window"],
+    "assignments": [
+      { "id": "switch_kanny", "defenderRole": "pointOfAttackDefender", "spot": "rightWing", "facing": "towardBasket", "responsibilityTags": ["switch_ready"] },
+      { "id": "switch_ball", "defenderRole": "pointOfAttackDefender", "spot": "top", "facing": "awayFromBasket", "responsibilityTags": ["ball"] },
+      { "id": "switch_helper", "defenderRole": "helperDefender", "spot": "rightSlot", "facing": "left", "responsibilityTags": ["pre_switch"] },
+      { "id": "switch_wing", "defenderRole": "helperDefender", "spot": "leftWing", "facing": "right", "responsibilityTags": ["help"] },
+      { "id": "switch_rim", "defenderRole": "rimProtector", "spot": "rim", "facing": "awayFromBasket", "responsibilityTags": ["rim"] }
+    ],
+      "protectedTags": ["relocate", "switch_ready"],
+      "concededTags": ["flare"],
+      "predictionResponseRules": [],
+      "glossaryEntryID": "switch_ready",
+      "basePatternID": null,
+      "meaningfulDifference": null,
+      "iconAssetID": null
+    },
+    {
+      "id": "face_guard",
+      "displayNameJP": "フェイスガード",
+      "displayNameEN": "Face Guard",
+      "family": "faceGuard",
+      "compatibleFormationIDs": ["backdoor_lane"],
+    "assignments": [
+      { "id": "face_kanny", "defenderRole": "pointOfAttackDefender", "spot": "leftBlock", "facing": "towardBasket", "responsibilityTags": ["face_guard", "deny"] },
+      { "id": "face_ball", "defenderRole": "pointOfAttackDefender", "spot": "top", "facing": "awayFromBasket", "responsibilityTags": ["ball"] },
+      { "id": "face_helper", "defenderRole": "helperDefender", "spot": "leftDunker", "facing": "towardBasket", "responsibilityTags": ["help"] },
+      { "id": "face_wing", "defenderRole": "helperDefender", "spot": "rightWing", "facing": "left", "responsibilityTags": ["stay_home"] },
+      { "id": "face_rim", "defenderRole": "rimProtector", "spot": "rim", "facing": "awayFromBasket", "responsibilityTags": ["rim"] }
+    ],
+      "protectedTags": ["catch", "face_guard"],
+      "concededTags": ["relocate"],
+      "predictionResponseRules": [],
+      "glossaryEntryID": "face_guard",
+      "basePatternID": null,
+      "meaningfulDifference": null,
+      "iconAssetID": null
+    },
+    {
+      "id": "double_team",
+      "displayNameJP": "ダブルチーム",
+      "displayNameEN": "Double Team",
+      "family": "doubleTeam",
+      "compatibleFormationIDs": ["relocate_window"],
+    "assignments": [
+      { "id": "double_kanny", "defenderRole": "pointOfAttackDefender", "spot": "rightWing", "facing": "towardBasket", "responsibilityTags": ["face_guard", "deny"] },
+      { "id": "double_helper", "defenderRole": "helperDefender", "spot": "rightSlot", "facing": "left", "responsibilityTags": ["double_team"] },
+      { "id": "double_ball", "defenderRole": "pointOfAttackDefender", "spot": "top", "facing": "awayFromBasket", "responsibilityTags": ["ball"] },
+      { "id": "double_wing", "defenderRole": "helperDefender", "spot": "leftWing", "facing": "right", "responsibilityTags": ["x_out_ready"] },
+      { "id": "double_rim", "defenderRole": "rimProtector", "spot": "rim", "facing": "awayFromBasket", "responsibilityTags": ["rim"] }
+    ],
+      "protectedTags": ["catch", "ball_deny"],
+      "concededTags": ["flare"],
+      "predictionResponseRules": [],
+      "glossaryEntryID": "double_team",
+      "basePatternID": null,
+      "meaningfulDifference": null,
+      "iconAssetID": null
+    }
+  ],
+  "situations": [
+    {
+      "id": "initial",
+      "displayNameJP": "初期セット",
+      "displayNameEN": "Initial Set",
+      "formationID": "wide_pin_down",
+      "kannySpot": "rightCorner",
+      "ballHandlerRole": "primaryBallHandler",
+      "availableRoles": ["kanny", "primaryBallHandler", "screener", "wing", "big"],
+      "stateTags": ["top_lock_pressure", "screen_available"],
+      "startingDefensivePatterns": [
+        { "difficulty": "easy", "defensivePatternID": "flat" },
+        { "difficulty": "normal", "defensivePatternID": "basic_chase" },
+        { "difficulty": "hard", "defensivePatternID": "top_lock_low_man" }
+      ],
+      "choiceSet": {
+        "situationID": "initial",
+        "cardIDs": ["backdoor", "pin_down", "curl", "hold", "straight_cut"],
+        "displayOrderSeed": 1201
+      },
+      "cardRules": [
+        {
+          "cardID": "backdoor",
+          "contextualRank": 1,
+          "stars": 5,
+          "baseResult": { "kind": "continuation", "nextSituationID": "backdoor_lane" },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [],
+          "explanationFactIDs": ["backdoor_counter"]
+        },
+        {
+          "cardID": "pin_down",
+          "contextualRank": 2,
+          "stars": 4,
+          "baseResult": { "kind": "continuation", "nextSituationID": "backdoor_lane" },
+          "predictionMatchOverrides": [
+            { "difficulty": "normal", "result": { "kind": "worsenedSituation", "defensivePatternID": "low_man_loaded", "nextSituationID": "backdoor_lane" }, "explanationFactIDs": ["normal_prediction_escalation"] },
+            { "difficulty": "hard", "result": { "kind": "catchDenied" }, "explanationFactIDs": ["hard_prediction_denial"] }
+          ],
+          "incompatiblePatternOverrides": [
+            { "difficulty": "normal", "result": { "kind": "worsenedSituation", "defensivePatternID": "low_man_loaded", "nextSituationID": "backdoor_lane" }, "explanationFactIDs": ["top_lock_mismatch"] },
+            { "difficulty": "hard", "result": { "kind": "catchDenied" }, "explanationFactIDs": ["top_lock_mismatch"] }
+          ],
+          "explanationFactIDs": ["pin_down_read"]
+        },
+        {
+          "cardID": "curl",
+          "contextualRank": 3,
+          "stars": 3,
+          "baseResult": { "kind": "continuation", "nextSituationID": "backdoor_lane" },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [
+            { "difficulty": "normal", "result": { "kind": "worsenedSituation", "defensivePatternID": "low_man_loaded", "nextSituationID": "backdoor_lane" }, "explanationFactIDs": ["chase_closes_curl"] },
+            { "difficulty": "hard", "result": { "kind": "passStolen" }, "explanationFactIDs": ["hard_prediction_denial"] }
+          ],
+          "explanationFactIDs": ["curl_is_secondary"]
+        },
+        {
+          "cardID": "hold",
+          "contextualRank": 4,
+          "stars": 2,
+          "baseResult": { "kind": "reset", "nextSituationID": "backdoor_lane" },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [],
+          "explanationFactIDs": ["clock_cost"]
+        },
+        {
+          "cardID": "straight_cut",
+          "contextualRank": 5,
+          "stars": 1,
+          "baseResult": { "kind": "continuation", "nextSituationID": "backdoor_lane" },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [
+            { "difficulty": "normal", "result": { "kind": "worsenedSituation", "defensivePatternID": "low_man_loaded", "nextSituationID": "backdoor_lane" }, "explanationFactIDs": ["top_lock_mismatch"] },
+            { "difficulty": "hard", "result": { "kind": "catchDenied" }, "explanationFactIDs": ["hard_prediction_denial"] }
+          ],
+          "explanationFactIDs": ["straight_cut_denied"]
+        }
+      ],
+      "startingShotClock": 14.0,
+      "summaryFactIDs": ["initial_read"]
+    },
+    {
+      "id": "backdoor_lane",
+      "displayNameJP": "バックドア後",
+      "displayNameEN": "After the Backdoor",
+      "formationID": "backdoor_lane",
+      "kannySpot": "rim",
+      "ballHandlerRole": "primaryBallHandler",
+      "availableRoles": ["kanny", "primaryBallHandler", "screener", "wing", "big"],
+      "stateTags": ["backdoor_completed", "screen_available", "weak_side_space"],
+      "startingDefensivePatterns": [
+        { "difficulty": "easy", "defensivePatternID": "flat" },
+        { "difficulty": "normal", "defensivePatternID": "low_man_loaded" },
+        { "difficulty": "hard", "defensivePatternID": "face_guard" }
+      ],
+      "choiceSet": {
+        "situationID": "backdoor_lane",
+        "cardIDs": ["relocate", "re_screen", "flare", "hold", "ghost_screen"],
+        "displayOrderSeed": 1202
+      },
+      "cardRules": [
+        {
+          "cardID": "relocate",
+          "contextualRank": 1,
+          "stars": 5,
+          "baseResult": { "kind": "continuation", "nextSituationID": "relocate_window" },
+          "predictionMatchOverrides": [
+            { "difficulty": "normal", "result": { "kind": "worsenedSituation", "defensivePatternID": "switch_ready", "nextSituationID": "relocate_window" }, "explanationFactIDs": ["normal_prediction_escalation"] },
+            { "difficulty": "hard", "result": { "kind": "catchDenied" }, "explanationFactIDs": ["hard_prediction_denial"] }
+          ],
+          "incompatiblePatternOverrides": [],
+          "explanationFactIDs": ["relocate_opens_window"]
+        },
+        {
+          "cardID": "re_screen",
+          "contextualRank": 2,
+          "stars": 4,
+          "baseResult": { "kind": "continuation", "nextSituationID": "relocate_window" },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [
+            { "difficulty": "hard", "result": { "kind": "passStolen" }, "explanationFactIDs": ["pre_switch_read"] }
+          ],
+          "explanationFactIDs": ["re_screen_secondary"]
+        },
+        {
+          "cardID": "flare",
+          "contextualRank": 3,
+          "stars": 3,
+          "baseResult": { "kind": "continuation", "nextSituationID": "relocate_window" },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [],
+          "explanationFactIDs": ["flare_early"]
+        },
+        {
+          "cardID": "hold",
+          "contextualRank": 4,
+          "stars": 2,
+          "baseResult": { "kind": "reset", "nextSituationID": "relocate_window" },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [],
+          "explanationFactIDs": ["clock_cost"]
+        },
+        {
+          "cardID": "ghost_screen",
+          "contextualRank": 5,
+          "stars": 1,
+          "baseResult": { "kind": "continuation", "nextSituationID": "relocate_window" },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [
+            { "difficulty": "hard", "result": { "kind": "passStolen" }, "explanationFactIDs": ["pre_switch_read"] }
+          ],
+          "explanationFactIDs": ["ghost_is_trap"]
+        }
+      ],
+      "startingShotClock": null,
+      "summaryFactIDs": ["backdoor_counter"]
+    },
+    {
+      "id": "relocate_window",
+      "displayNameJP": "リロケート後",
+      "displayNameEN": "After the Relocate",
+      "formationID": "relocate_window",
+      "kannySpot": "leftWing",
+      "ballHandlerRole": "primaryBallHandler",
+      "availableRoles": ["kanny", "primaryBallHandler", "screener", "wing", "big"],
+      "stateTags": ["relocate_complete", "screen_available", "shot_window"],
+      "startingDefensivePatterns": [
+        { "difficulty": "easy", "defensivePatternID": "basic_chase" },
+        { "difficulty": "normal", "defensivePatternID": "switch_ready" },
+        { "difficulty": "hard", "defensivePatternID": "double_team" }
+      ],
+      "choiceSet": {
+        "situationID": "relocate_window",
+        "cardIDs": ["flare", "curl", "relocate", "hold", "straight_cut"],
+        "displayOrderSeed": 1203
+      },
+      "cardRules": [
+        {
+          "cardID": "flare",
+          "contextualRank": 1,
+          "stars": 5,
+          "baseResult": { "kind": "cleanShot", "shotType": "threePoint", "shotQuality": "open" },
+          "predictionMatchOverrides": [
+            { "difficulty": "normal", "result": { "kind": "forcedShot", "shotType": "threePoint", "shotQuality": "lightlyContested" }, "explanationFactIDs": ["normal_prediction_escalation"] },
+            { "difficulty": "hard", "result": { "kind": "forcedShot", "shotType": "threePoint", "shotQuality": "heavilyContested" }, "explanationFactIDs": ["hard_prediction_denial"] }
+          ],
+          "incompatiblePatternOverrides": [],
+          "explanationFactIDs": ["kanny_shot_window"]
+        },
+        {
+          "cardID": "curl",
+          "contextualRank": 2,
+          "stars": 4,
+          "baseResult": { "kind": "forcedShot", "shotType": "midRange", "shotQuality": "lightlyContested" },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [],
+          "explanationFactIDs": ["curl_is_secondary"]
+        },
+        {
+          "cardID": "relocate",
+          "contextualRank": 3,
+          "stars": 3,
+          "baseResult": { "kind": "forcedShot", "shotType": "threePoint", "shotQuality": "heavilyContested" },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [
+            { "difficulty": "normal", "result": { "kind": "forcedShot", "shotType": "threePoint", "shotQuality": "heavilyContested" }, "explanationFactIDs": ["switch_waits"] },
+            { "difficulty": "hard", "result": { "kind": "passStolen" }, "explanationFactIDs": ["hard_prediction_denial"] }
+          ],
+          "explanationFactIDs": ["relocate_repeated"]
+        },
+        {
+          "cardID": "hold",
+          "contextualRank": 4,
+          "stars": 2,
+          "baseResult": { "kind": "forcedShot", "shotType": "midRange", "shotQuality": "heavilyContested" },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [],
+          "explanationFactIDs": ["clock_cost"]
+        },
+        {
+          "cardID": "straight_cut",
+          "contextualRank": 5,
+          "stars": 1,
+          "baseResult": { "kind": "turnover", "turnoverReason": "deniedPassingLane" },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [
+            { "difficulty": "normal", "result": { "kind": "turnover", "turnoverReason": "deniedPassingLane" }, "explanationFactIDs": ["switch_waits"] },
+            { "difficulty": "hard", "result": { "kind": "passStolen" }, "explanationFactIDs": ["hard_prediction_denial"] }
+          ],
+          "explanationFactIDs": ["straight_cut_denied"]
+        }
+      ],
+      "startingShotClock": null,
+      "summaryFactIDs": ["relocate_opens_window"]
+    }
+  ],
+  "timelines": [
+    { "id": "backdoor_cut", "duration": 1.0, "events": [] },
+    { "id": "pin_down_run", "duration": 1.1, "events": [] },
+    { "id": "curl_cut", "duration": 1.0, "events": [] },
+    { "id": "hold_ball", "duration": 0.8, "events": [] },
+    { "id": "straight_cut_run", "duration": 0.9, "events": [] },
+    { "id": "relocate_run", "duration": 0.9, "events": [] },
+    { "id": "re_screen_arc", "duration": 1.1, "events": [] },
+    { "id": "flare_cut", "duration": 1.0, "events": [] },
+    { "id": "ghost_screen_move", "duration": 0.9, "events": [] }
+  ],
+  "glossaryEntries": [
+    { "id": "backdoor", "displayNameJP": "バックドア", "displayNameEN": "Backdoor", "category": "cut", "shortDefinitionJP": "守備者の背後へ切り込む動き。", "detailedDefinitionJP": "トップロックで正面の受け渡しが閉じたとき、背後の空間を使うカット。", "relatedEntryIDs": [], "linkedOffenseCardIDs": ["backdoor"], "linkedDefensePatternIDs": [], "animationID": "backdoor_cut" },
+    { "id": "pin_down", "displayNameJP": "ピンダウン", "displayNameEN": "Pin Down", "category": "screen", "shortDefinitionJP": "下から上がるシューターを支えるスクリーン。", "detailedDefinitionJP": "守備が追走する前提で、Kannyをウイングへ上げる基本のスクリーン。", "relatedEntryIDs": [], "linkedOffenseCardIDs": ["pin_down"], "linkedDefensePatternIDs": [], "animationID": "pin_down_run" },
+    { "id": "curl", "displayNameJP": "カール", "displayNameEN": "Curl", "category": "cut", "shortDefinitionJP": "スクリーンに沿ってゴール方向へ巻く。", "detailedDefinitionJP": "追走の角度を利用して内側へ巻くカット。", "relatedEntryIDs": [], "linkedOffenseCardIDs": ["curl"], "linkedDefensePatternIDs": [], "animationID": "curl_cut" },
+    { "id": "hold", "displayNameJP": "ホールド", "displayNameEN": "Hold", "category": "offense", "shortDefinitionJP": "ボールを保持して次の動きを待つ。", "detailedDefinitionJP": "安全だがショットクロックを消費するため、明確な理由が必要。", "relatedEntryIDs": [], "linkedOffenseCardIDs": ["hold"], "linkedDefensePatternIDs": [], "animationID": "hold_ball" },
+    { "id": "straight_cut", "displayNameJP": "ストレートカット", "displayNameEN": "Straight Cut", "category": "cut", "shortDefinitionJP": "正面へ直接走るカット。", "detailedDefinitionJP": "トップロックが正面ルートを守る場面では適さない。", "relatedEntryIDs": [], "linkedOffenseCardIDs": ["straight_cut"], "linkedDefensePatternIDs": [], "animationID": "straight_cut_run" },
+    { "id": "relocate", "displayNameJP": "リロケート", "displayNameEN": "Relocate", "category": "offense", "shortDefinitionJP": "パス後に空いた射程へ動き直す。", "detailedDefinitionJP": "最初のカットで生じた守備の回収遅れを、次の受け位置に変える。", "relatedEntryIDs": [], "linkedOffenseCardIDs": ["relocate"], "linkedDefensePatternIDs": [], "animationID": "relocate_run" },
+    { "id": "re_screen", "displayNameJP": "リスクリーン", "displayNameEN": "Re-screen", "category": "screen", "shortDefinitionJP": "角度を変えてもう一度スクリーンをかける。", "detailedDefinitionJP": "最初の守備対応で得た情報を使い、スクリーンの方向を変える。", "relatedEntryIDs": [], "linkedOffenseCardIDs": ["re_screen"], "linkedDefensePatternIDs": [], "animationID": "re_screen_arc" },
+    { "id": "flare", "displayNameJP": "フレア", "displayNameEN": "Flare", "category": "cut", "shortDefinitionJP": "外側へ逃げてパス角度を作るカット。", "detailedDefinitionJP": "ヘルプが内側へ寄ったあと、外側の射程へ逃げる。", "relatedEntryIDs": [], "linkedOffenseCardIDs": ["flare"], "linkedDefensePatternIDs": [], "animationID": "flare_cut" },
+    { "id": "ghost_screen", "displayNameJP": "ゴーストスクリーン", "displayNameEN": "Ghost Screen", "category": "screen", "shortDefinitionJP": "接触せずにスクリーンを見せて外れる。", "detailedDefinitionJP": "スイッチを誘いながら、本来の受け位置をずらすフェイク。", "relatedEntryIDs": [], "linkedOffenseCardIDs": ["ghost_screen"], "linkedDefensePatternIDs": [], "animationID": "ghost_screen_move" },
+    { "id": "flat", "displayNameJP": "フラット", "displayNameEN": "Flat", "category": "defense", "shortDefinitionJP": "基本位置を保つ守備。", "detailedDefinitionJP": "過度な先読みをせず、基本の間合いを維持する。", "relatedEntryIDs": [], "linkedOffenseCardIDs": [], "linkedDefensePatternIDs": ["flat"], "animationID": null },
+    { "id": "basic_chase", "displayNameJP": "ベーシックチェイス", "displayNameEN": "Basic Chase", "category": "defense", "shortDefinitionJP": "シューターを追走する守備。", "detailedDefinitionJP": "スクリーンを越えてKannyを追う基本対応。", "relatedEntryIDs": [], "linkedOffenseCardIDs": [], "linkedDefensePatternIDs": ["basic_chase"], "animationID": null },
+    { "id": "top_lock", "displayNameJP": "トップロック", "displayNameEN": "Top Lock", "category": "defense", "shortDefinitionJP": "スクリーン上側への受けを先回りして消す。", "detailedDefinitionJP": "Kannyの正面ルートを切り、背後のバックドアを誘う。", "relatedEntryIDs": [], "linkedOffenseCardIDs": [], "linkedDefensePatternIDs": ["top_lock"], "animationID": null },
+    { "id": "top_lock_low_man", "displayNameJP": "トップロック＋ローマンヘルプ", "displayNameEN": "Top Lock + Low-Man Help", "category": "help", "shortDefinitionJP": "トップロックに低い位置のヘルプを重ねる。", "detailedDefinitionJP": "正面を消しつつ、バックドアのフィニッシュまで助ける複合守備。", "relatedEntryIDs": [], "linkedOffenseCardIDs": [], "linkedDefensePatternIDs": ["top_lock_low_man"], "animationID": null },
+    { "id": "low_man_loaded", "displayNameJP": "ローマンヘルプ・ロード", "displayNameEN": "Loaded Low-Man Help", "category": "help", "shortDefinitionJP": "低い位置のヘルパーを先置きする。", "detailedDefinitionJP": "バックドアを通された後でも、リムでのフィニッシュを守る。", "relatedEntryIDs": [], "linkedOffenseCardIDs": [], "linkedDefensePatternIDs": ["low_man_loaded"], "animationID": null },
+    { "id": "switch_ready", "displayNameJP": "スイッチ準備", "displayNameEN": "Switch Ready", "category": "defense", "shortDefinitionJP": "次のスクリーンで即座に受け渡す準備。", "detailedDefinitionJP": "同じリロケートを続ける攻撃に対し、守備の追走を交換する。", "relatedEntryIDs": [], "linkedOffenseCardIDs": [], "linkedDefensePatternIDs": ["switch_ready"], "animationID": null },
+    { "id": "face_guard", "displayNameJP": "フェイスガード", "displayNameEN": "Face Guard", "category": "defense", "shortDefinitionJP": "ボールを見ずにシューターへ張り付く。", "detailedDefinitionJP": "Kannyへのキャッチを最優先で消す強い否定守備。", "relatedEntryIDs": [], "linkedOffenseCardIDs": [], "linkedDefensePatternIDs": ["face_guard"], "animationID": null },
+    { "id": "double_team", "displayNameJP": "ダブルチーム", "displayNameEN": "Double Team", "category": "defense", "shortDefinitionJP": "二人でボールまたは受け手を囲む。", "detailedDefinitionJP": "残り時間が少ないときに、決まった受け渡しを強く止める。", "relatedEntryIDs": [], "linkedOffenseCardIDs": [], "linkedDefensePatternIDs": ["double_team"], "animationID": null }
+  ],
+  "explanationFacts": [
+    { "id": "initial_read", "textJP": "トップロックは正面の受けを消すため、背後のルートを読む。", "textEN": "A top lock removes the front route, so read the route behind it." },
+    { "id": "backdoor_counter", "textJP": "バックドアはトップロックの背後を使い、守備をリム方向へ動かした。", "textEN": "The backdoor used the space behind the top lock and moved the defense to the rim." },
+    { "id": "pin_down_read", "textJP": "ピンダウンは基本だが、この守備は最初からその受けを予測している。", "textEN": "The pin down is standard, but this defense is already expecting it." },
+    { "id": "normal_prediction_escalation", "textJP": "守備は選択を読んだため、次の局面でヘルプを強めた。", "textEN": "The defense read the action and escalated help in the next situation." },
+    { "id": "hard_prediction_denial", "textJP": "ハードでは予測一致がキャッチ否定またはスティールまで発展する。", "textEN": "On hard, a matched prediction can become a catch denial or steal." },
+    { "id": "top_lock_mismatch", "textJP": "正面のカットはトップロックが守るルートと重なっている。", "textEN": "The front cut overlaps the route protected by the top lock." },
+    { "id": "chase_closes_curl", "textJP": "チェイス守備はカールの内側ルートを追い詰めた。", "textEN": "The chase defense closed the curl's inside route." },
+    { "id": "curl_is_secondary", "textJP": "カールは次善策であり、最初の空間を最大化しない。", "textEN": "The curl is a secondary option and does not maximize the first opening." },
+    { "id": "clock_cost", "textJP": "ホールドは安全でも、ショットクロックを取り戻せない。", "textEN": "Holding may be safe, but it does not recover shot-clock time." },
+    { "id": "straight_cut_denied", "textJP": "直接の受けは守備者の否定ラインに入っている。", "textEN": "The direct catch enters the defender's denial line." },
+    { "id": "relocate_opens_window", "textJP": "リロケートはヘルプの回収方向と逆の射程を作る。", "textEN": "The relocate creates range opposite the helper's recovery." },
+    { "id": "re_screen_secondary", "textJP": "リスクリーンは使えるが、今はリロケートより時間を使う。", "textEN": "The re-screen is viable, but costs more time than the relocate here." },
+    { "id": "pre_switch_read", "textJP": "守備はスクリーン前に受け渡しを準備している。", "textEN": "The defense has prepared the switch before the screen arrives." },
+    { "id": "flare_early", "textJP": "フレアはまだヘルプを十分に動かせていない。", "textEN": "The flare is early before help has moved enough." },
+    { "id": "ghost_is_trap", "textJP": "ゴーストは見せ場としては自然でも、この局面では守備の準備を崩せない。", "textEN": "The ghost looks plausible, but does not disrupt this prepared defense." },
+    { "id": "kanny_shot_window", "textJP": "連続した切り替えでKannyの外側の射程が開いた。", "textEN": "The chained reads opened Kanny's perimeter shooting window." },
+    { "id": "switch_waits", "textJP": "同じリロケートを繰り返すと、スイッチ準備が待ち構える。", "textEN": "Repeating the relocate lets the switch-ready defense wait for it." },
+    { "id": "relocate_repeated", "textJP": "二度目のリロケートは守備の回収に重なり、優位を作れない。", "textEN": "The second relocate overlaps the defense's recovery and creates no advantage." },
+    { "id": "shot_clock_expired", "textJP": "有効なショットリリース前にショットクロックが切れた。", "textEN": "The shot clock expired before a valid shot release." },
+    { "id": "hard_low_rank_denied", "textJP": "ハードでは3番手以下の継続ルートが有利に転ぶことはない。", "textEN": "On hard, third-ranked or lower continuation routes cannot become advantageous." }
+  ],
+  "overrides": []
+}
