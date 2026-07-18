@@ -19,7 +19,10 @@ struct KannyMainGameView: View {
                 reducedMotion: accessibilityReduceMotion,
                 size: geometry.size,
                 onShowLearningMenu: onShowLearningMenu,
-                onGoHome: onGoHome,
+                onGoHome: {
+                    store.cancelAutomaticAdvance()
+                    onGoHome()
+                },
                 onShowTutorial: { showsTutorial = true },
                 onShowOverlayControls: { showsOverlayControls = true }
             )
@@ -46,6 +49,7 @@ struct KannyMainGameView: View {
                     beginGame()
                 },
                 onGoHome: {
+                    store.cancelAutomaticAdvance()
                     showsPreGameSpotlight = false
                     onGoHome()
                 }
@@ -59,10 +63,12 @@ struct KannyMainGameView: View {
                 onContinue: {
                     showsReview = false
                     store.reset()
+                    store.openCards()
                 },
                 onRetry: {
                     showsReview = false
                     store.reset()
+                    store.openCards()
                 }
             )
         }
@@ -135,57 +141,55 @@ private struct ArenaGameSurface: View {
     private var layout: ArenaLayout { ArenaLayout(size: size) }
 
     var body: some View {
-        VStack(spacing: layout.gap) {
-            ArenaHUDHeader(
+        ZStack {
+            ArenaCourtBoard(
                 store: store,
-                compact: layout.isCompact,
-                onShowLearningMenu: onShowLearningMenu,
-                onGoHome: onGoHome,
-                onShowTutorial: onShowTutorial
+                reducedMotion: reducedMotion,
+                compact: layout.isCompact
             )
-            .frame(height: layout.headerHeight)
+            .padding(layout.padding)
 
-            HStack(spacing: layout.gap) {
-                ArenaSituationRail(
+            VStack(spacing: 0) {
+                HStack(alignment: .top, spacing: layout.gap) {
+                    ArenaSituationContext(store: store, compact: layout.isCompact)
+                    Spacer(minLength: 0)
+                    ArenaGameMenu(
+                        store: store,
+                        compact: layout.isCompact,
+                        onShowLearningMenu: onShowLearningMenu,
+                        onGoHome: exitToHome,
+                        onShowTutorial: onShowTutorial,
+                        onShowOverlayControls: onShowOverlayControls
+                    )
+                }
+                .padding(layout.padding * 2)
+                Spacer(minLength: 0)
+            }
+
+            if store.phase == .revealingCards || store.phase == .decisionActive {
+                ArenaTacticalSelectionPopup(
                     store: store,
                     compact: layout.isCompact,
+                    onShowLearningMenu: onShowLearningMenu,
+                    onGoHome: exitToHome,
+                    onShowTutorial: onShowTutorial,
                     onShowOverlayControls: onShowOverlayControls
                 )
-                .frame(width: layout.leftRailWidth)
-
-                ArenaCourtBoard(
-                    store: store,
-                    reducedMotion: reducedMotion,
-                    compact: layout.isCompact
-                )
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-
-                ArenaKannyRail(store: store, compact: layout.isCompact)
-                    .frame(width: layout.rightRailWidth)
+                .transition(.opacity.combined(with: .scale(scale: 0.96)))
             }
-            .frame(height: layout.courtHeight)
-
-            ArenaActionDeck(
-                store: store,
-                compact: layout.isCompact,
-                onShowOverlayControls: onShowOverlayControls
-            )
-            .frame(height: layout.deckHeight)
         }
-        .padding(layout.padding)
         .frame(width: size.width, height: size.height)
         .background(ArenaPalette.black)
-        .overlay(alignment: .top) {
-            Rectangle()
-                .fill(ArenaPalette.navy.opacity(0.30))
-                .frame(height: max(54, size.height * 0.12))
-                .allowsHitTesting(false)
-        }
         .overlay {
             Rectangle()
                 .stroke(ArenaPalette.navyBright.opacity(0.24), lineWidth: 1)
                 .allowsHitTesting(false)
         }
+    }
+
+    private func exitToHome() {
+        store.reset()
+        onGoHome()
     }
 }
 
@@ -205,6 +209,41 @@ private struct ArenaLayout {
     }
     var leftRailWidth: CGFloat { min(max(size.width * 0.16, isCompact ? 120 : 148), isCompact ? 150 : 184) }
     var rightRailWidth: CGFloat { min(max(size.width * 0.15, isCompact ? 115 : 142), isCompact ? 145 : 174) }
+}
+
+private struct ArenaSituationContext: View {
+    let store: GameStore
+    let compact: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: compact ? 2 : 4) {
+            Text("現在の局面")
+                .font(.system(size: compact ? 9 : 12, weight: .black, design: .rounded))
+                .tracking(compact ? 0.7 : 1)
+                .foregroundStyle(ArenaPalette.yellow)
+
+            Text(store.situationTitle)
+                .font(.system(size: compact ? 16 : 23, weight: .black, design: .rounded))
+                .foregroundStyle(ArenaPalette.white)
+                .lineLimit(1)
+                .minimumScaleFactor(0.66)
+
+            Text("VS  \(store.defenseTitle)")
+                .font(.system(size: compact ? 10 : 13, weight: .black, design: .rounded))
+                .foregroundStyle(ArenaPalette.alert)
+                .lineLimit(1)
+                .minimumScaleFactor(0.66)
+        }
+        .padding(.horizontal, compact ? 10 : 14)
+        .padding(.vertical, compact ? 8 : 11)
+        .background(ArenaPalette.black.opacity(0.80), in: RoundedRectangle(cornerRadius: compact ? 10 : 14, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: compact ? 10 : 14, style: .continuous)
+                .stroke(ArenaPalette.chromeLine, lineWidth: 1)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("現在の局面は\(store.situationTitle)。守備は\(store.defenseTitle)。")
+    }
 }
 
 private struct ArenaHUDHeader: View {
@@ -284,7 +323,8 @@ private struct ArenaHUDHeader: View {
                 compact: compact,
                 onShowLearningMenu: onShowLearningMenu,
                 onGoHome: onGoHome,
-                onShowTutorial: onShowTutorial
+                onShowTutorial: onShowTutorial,
+                onShowOverlayControls: {}
             )
         }
         .padding(.horizontal, compact ? 9 : 14)
@@ -365,6 +405,11 @@ private struct ArenaGameMenu: View {
     let onShowLearningMenu: () -> Void
     let onGoHome: () -> Void
     let onShowTutorial: () -> Void
+    let onShowOverlayControls: () -> Void
+
+    private var isNavigationLocked: Bool {
+        store.isClockRunning || store.isAutomaticCardRevealPending || store.phase == .revealingCards
+    }
 
     var body: some View {
         Menu {
@@ -372,6 +417,7 @@ private struct ArenaGameMenu: View {
                 ForEach(Difficulty.allCases, id: \.rawValue) { difficulty in
                     Button {
                         store.restart(with: difficulty)
+                        store.openCards()
                     } label: {
                         Label(
                             difficultyDisplayName(difficulty),
@@ -380,16 +426,22 @@ private struct ArenaGameMenu: View {
                     }
                 }
             }
+            .disabled(isNavigationLocked)
             Button(action: onShowTutorial) {
                 Label("チュートリアル", systemImage: "questionmark.circle.fill")
             }
+            .disabled(isNavigationLocked)
+            Button(action: onShowOverlayControls) {
+                Label("配置を確認", systemImage: "magnifyingglass")
+            }
+            .disabled(isNavigationLocked)
             Button(action: onShowLearningMenu) {
                 Label(KannyStrings.menu, systemImage: "rectangle.grid.2x2.fill")
             }
+            .disabled(isNavigationLocked)
             Button(action: onGoHome) {
                 Label("ホームへ戻る", systemImage: "house.fill")
             }
-            .disabled(store.isClockRunning)
         } label: {
             Image(systemName: "gearshape.fill")
                 .font(.system(size: compact ? 17 : 23, weight: .black))
@@ -410,6 +462,227 @@ private struct ArenaGameMenu: View {
         case .normal: L10n.string("difficulty.normal", fallback: "ノーマル")
         case .hard: L10n.string("difficulty.hard", fallback: "ハード")
         }
+    }
+}
+
+private enum ArenaTacticalPopupLayout {
+    static let compactWidthRatio: CGFloat = 0.96
+    static let regularWidthRatio: CGFloat = 0.90
+    static let compactHeightRatio: CGFloat = 0.86
+    static let regularHeightRatio: CGFloat = 0.80
+}
+
+private struct ArenaTacticalSelectionPopup: View {
+    let store: GameStore
+    let compact: Bool
+    let onShowLearningMenu: () -> Void
+    let onGoHome: () -> Void
+    let onShowTutorial: () -> Void
+    let onShowOverlayControls: () -> Void
+
+    private var showsNextActionPrompt: Bool { store.isNextActionPromptVisible }
+    private var isHandReady: Bool { store.phase == .decisionActive }
+
+    var body: some View {
+        GeometryReader { geometry in
+            ZStack {
+                Color.black.opacity(0.64)
+                    .ignoresSafeArea()
+
+                VStack(spacing: compact ? 11 : 17) {
+                    HStack(alignment: .top, spacing: compact ? 8 : 12) {
+                        VStack(alignment: .leading, spacing: compact ? 3 : 5) {
+                            Text(
+                                showsNextActionPrompt
+                                    ? "NEXT ACTION"
+                                    : isHandReady ? "TACTICAL CHOICE" : "PREPARING HAND"
+                            )
+                                .font(.system(size: compact ? 10 : 13, weight: .black, design: .rounded))
+                                .tracking(compact ? 1 : 1.4)
+                                .foregroundStyle(ArenaPalette.yellow)
+
+                            Text(
+                                showsNextActionPrompt
+                                    ? "次のアクションを\n選択してください。"
+                                    : isHandReady ? "戦術を選択" : "戦術を準備中…"
+                            )
+                                .font(
+                                    .system(
+                                        size: showsNextActionPrompt
+                                            ? (compact ? 40 : 64)
+                                            : (compact ? 29 : 43),
+                                        weight: .black,
+                                        design: .rounded
+                                    )
+                                )
+                                .foregroundStyle(ArenaPalette.white)
+                                .multilineTextAlignment(.leading)
+                                .lineSpacing(compact ? 1 : 3)
+                                .lineLimit(2)
+                                .minimumScaleFactor(0.58)
+                        }
+
+                        Spacer(minLength: 0)
+
+                        ArenaGameMenu(
+                            store: store,
+                            compact: compact,
+                            onShowLearningMenu: onShowLearningMenu,
+                            onGoHome: onGoHome,
+                            onShowTutorial: onShowTutorial,
+                            onShowOverlayControls: onShowOverlayControls
+                        )
+                    }
+
+                    HStack(spacing: compact ? 5 : 8) {
+                        Image(systemName: "eye.fill")
+                            .font(.system(size: compact ? 11 : 15, weight: .black))
+                            .foregroundStyle(ArenaPalette.electricBlue)
+                        Text("現在の局面: \(store.situationTitle)  /  VS \(store.defenseTitle)")
+                            .font(.system(size: compact ? 11 : 15, weight: .black, design: .rounded))
+                            .foregroundStyle(ArenaPalette.white)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.66)
+                        Spacer(minLength: 0)
+                    }
+                    .padding(.horizontal, compact ? 10 : 14)
+                    .padding(.vertical, compact ? 7 : 10)
+                    .background(ArenaPalette.black.opacity(0.52), in: RoundedRectangle(cornerRadius: compact ? 9 : 12, style: .continuous))
+
+                    Group {
+                        if isHandReady {
+                            GeometryReader { cardGeometry in
+                                let spacing = compact ? 6.0 : 11.0
+                                let cardWidth = max(compact ? 92 : 124, (cardGeometry.size.width - (spacing * 4)) / 5)
+
+                                HStack(spacing: spacing) {
+                                    ForEach(store.visibleCards) { card in
+                                        Button {
+                                            store.selectCard(card)
+                                        } label: {
+                                            ArenaTacticalChoiceCard(card: card, compact: compact)
+                                        }
+                                        .buttonStyle(.plain)
+                                        .disabled(!store.canSelectCards)
+                                        .opacity(store.canSelectCards ? 1 : 0.55)
+                                        .accessibilityHint(
+                                            card.revealedRank == nil
+                                                ? L10n.string("game.cardHiddenRating", fallback: "選択後に評価が表示されます。")
+                                                : ""
+                                        )
+                                        .frame(width: cardWidth)
+                                    }
+                                }
+                                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+                            }
+                        } else {
+                            VStack(spacing: compact ? 10 : 15) {
+                                ProgressView()
+                                    .controlSize(compact ? .regular : .large)
+                                    .tint(ArenaPalette.yellow)
+                                Text("手札を展開しています")
+                                    .font(.system(size: compact ? 16 : 23, weight: .black, design: .rounded))
+                                    .foregroundStyle(ArenaPalette.white)
+                            }
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .background(ArenaPalette.black.opacity(0.36), in: RoundedRectangle(cornerRadius: compact ? 12 : 17, style: .continuous))
+                        }
+                    }
+
+                    if !showsNextActionPrompt {
+                        Text(isHandReady ? "カードを1枚タップすると、コート上の状況が変わります" : "戦術の候補を読み込んでいます")
+                            .font(.system(size: compact ? 10 : 14, weight: .bold, design: .rounded))
+                            .foregroundStyle(ArenaPalette.muted)
+                            .multilineTextAlignment(.center)
+                    }
+                }
+                .padding(compact ? 16 : 26)
+                .frame(
+                    width: geometry.size.width * (compact ? ArenaTacticalPopupLayout.compactWidthRatio : ArenaTacticalPopupLayout.regularWidthRatio),
+                    height: geometry.size.height * (compact ? ArenaTacticalPopupLayout.compactHeightRatio : ArenaTacticalPopupLayout.regularHeightRatio)
+                )
+                .background {
+                    RoundedRectangle(cornerRadius: compact ? 19 : 28, style: .continuous)
+                        .fill(ArenaPalette.surface)
+                        .overlay {
+                            RoundedRectangle(cornerRadius: compact ? 19 : 28, style: .continuous)
+                                .fill(
+                                    LinearGradient(
+                                        colors: [
+                                            ArenaPalette.navyBright.opacity(0.52),
+                                            ArenaPalette.black.opacity(0.72)
+                                        ],
+                                        startPoint: .topLeading,
+                                        endPoint: .bottomTrailing
+                                    )
+                                )
+                        }
+                }
+                .overlay {
+                    RoundedRectangle(cornerRadius: compact ? 19 : 28, style: .continuous)
+                        .stroke(ArenaPalette.electricBlue.opacity(0.82), lineWidth: compact ? 2 : 3)
+                        .shadow(color: ArenaPalette.electricBlue.opacity(0.34), radius: compact ? 12 : 20)
+                }
+                .shadow(color: ArenaPalette.black.opacity(0.86), radius: compact ? 18 : 30, y: 10)
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("戦術を選択")
+    }
+}
+
+private struct ArenaTacticalChoiceCard: View {
+    let card: TacticalCardPresentation
+    let compact: Bool
+
+    private var accent: Color { cardAccent(for: card.category) }
+
+    var body: some View {
+        VStack(spacing: compact ? 5 : 8) {
+            Rectangle()
+                .fill(accent)
+                .frame(height: compact ? 5 : 8)
+
+            ArenaArtworkImage(candidates: cardArtworkCandidates(for: card.category), contentMode: .fill)
+                .frame(maxWidth: .infinity)
+                .frame(height: compact ? 62 : 98)
+                .clipped()
+                .padding(.horizontal, compact ? 7 : 10)
+
+            Text(card.displayNameEN.uppercased())
+                .font(.system(size: compact ? 11 : 17, weight: .black, design: .rounded))
+                .foregroundStyle(ArenaPalette.white)
+                .lineLimit(1)
+                .minimumScaleFactor(0.54)
+
+            Text(card.displayNameJP)
+                .font(.system(size: compact ? 9 : 13, weight: .bold, design: .rounded))
+                .foregroundStyle(accent)
+                .lineLimit(1)
+                .minimumScaleFactor(0.60)
+
+            Spacer(minLength: 0)
+
+            Text(String(format: "%.1f秒", card.executionDuration))
+                .font(.system(size: compact ? 10 : 14, weight: .black, design: .monospaced))
+                .foregroundStyle(ArenaPalette.muted)
+
+            Text("この戦術を選ぶ")
+                .font(.system(size: compact ? 9 : 12, weight: .black, design: .rounded))
+                .foregroundStyle(ArenaPalette.black)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, compact ? 7 : 10)
+                .background(accent, in: RoundedRectangle(cornerRadius: compact ? 8 : 11, style: .continuous))
+        }
+        .padding(.bottom, compact ? 8 : 11)
+        .background(ArenaPalette.black.opacity(0.86), in: RoundedRectangle(cornerRadius: compact ? 12 : 17, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: compact ? 12 : 17, style: .continuous)
+                .stroke(ArenaPalette.chromeLine, lineWidth: 1)
+        }
+        .contentShape(RoundedRectangle(cornerRadius: compact ? 12 : 17, style: .continuous))
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(card.displayNameJP)。\(String(format: "%.1f秒", card.executionDuration))。この戦術を選ぶ")
     }
 }
 
@@ -529,37 +802,23 @@ private struct ArenaCourtBoard: View {
     let compact: Bool
 
     var body: some View {
-        ZStack(alignment: .topLeading) {
+        ZStack {
             CourtSceneView(state: store.courtState, reducedMotion: reducedMotion)
                 .clipShape(RoundedRectangle(cornerRadius: compact ? 8 : 11, style: .continuous))
-
-            HStack(spacing: 7) {
-                Image(systemName: "eye.fill")
-                    .font(.system(size: compact ? 10 : 12, weight: .black))
-                    .foregroundStyle(ArenaPalette.yellow)
-                Text("COURT READ")
-                    .font(.system(size: compact ? 8 : 10, weight: .black))
-                    .tracking(0.8)
-                    .foregroundStyle(ArenaPalette.white)
-                Spacer(minLength: 0)
-                Text(store.defenseTitle.uppercased())
-                    .font(.system(size: compact ? 8 : 10, weight: .black))
-                    .foregroundStyle(ArenaPalette.alert)
-                    .lineLimit(1)
-            }
-            .padding(.horizontal, compact ? 8 : 11)
-            .padding(.vertical, compact ? 6 : 8)
-            .background(ArenaPalette.black.opacity(0.76), in: RoundedRectangle(cornerRadius: compact ? 7 : 9, style: .continuous))
-            .padding(compact ? 8 : 11)
-            .allowsHitTesting(false)
         }
         .background(ArenaPalette.black, in: RoundedRectangle(cornerRadius: compact ? 8 : 11, style: .continuous))
-        .overlay(alignment: .bottom) {
-            if let feedback = store.latestOutcomeFeedback {
-                ArenaCourtOutcomeBanner(feedback: feedback, compact: compact)
-                    .padding(compact ? 8 : 12)
-                    .allowsHitTesting(false)
+        .overlay {
+            GeometryReader { geometry in
+                if let feedback = store.outcomeHeroFeedback {
+                    ArenaOutcomeHero(feedback: feedback, compact: compact)
+                        .frame(
+                            width: geometry.size.width * (compact ? ArenaMomentLayout.compactWidthRatio : ArenaMomentLayout.regularWidthRatio),
+                            height: geometry.size.height * (compact ? ArenaMomentLayout.compactHeightRatio : ArenaMomentLayout.regularHeightRatio)
+                        )
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
             }
+            .allowsHitTesting(false)
         }
         .overlay {
             RoundedRectangle(cornerRadius: compact ? 8 : 11, style: .continuous)
@@ -628,11 +887,15 @@ private struct ArenaActionDeck: View {
         Group {
             switch store.phase {
             case .situationPreview:
-                ArenaPreviewDeck(
-                    store: store,
-                    compact: compact,
-                    onShowOverlayControls: onShowOverlayControls
-                )
+                if store.isAutomaticCardRevealPending {
+                    ArenaDeckMessage(message: "次の手札を準備中…", compact: compact)
+                } else {
+                    ArenaPreviewDeck(
+                        store: store,
+                        compact: compact,
+                        onShowOverlayControls: onShowOverlayControls
+                    )
+                }
             case .revealingCards, .situationSettling, .possessionEnded, .review:
                 ArenaDeckMessage(message: store.phasePrompt, compact: compact)
             case .decisionActive, .actionResolving:
@@ -729,10 +992,16 @@ private struct ArenaDecisionDeck: View {
                 }
             }
 
-            if let feedback = store.latestOutcomeFeedback,
-               store.phase == .actionResolving {
-                ArenaOutcomePanel(feedback: feedback, compact: compact)
-                    .frame(width: compact ? 112 : 164)
+            if store.phase == .actionResolving {
+                ArenaDeckCTA(
+                    title: "プレー中",
+                    detail: "コート中央の\n判定を確認",
+                    enabled: false,
+                    action: {},
+                    compact: compact
+                )
+                .frame(width: compact ? 112 : 164)
+                .opacity(0.83)
             } else {
                 ArenaDeckCTA(
                     title: "1枚選ぶ",
@@ -746,6 +1015,98 @@ private struct ArenaDecisionDeck: View {
             }
         }
         .arenaDeckSurface(compact: compact)
+    }
+}
+
+private enum ArenaMomentLayout {
+    static let compactWidthRatio: CGFloat = 0.74
+    static let regularWidthRatio: CGFloat = 0.60
+    static let compactHeightRatio: CGFloat = 0.64
+    static let regularHeightRatio: CGFloat = 0.48
+}
+
+private struct ArenaOutcomeHero: View {
+    let feedback: TacticalOutcomeFeedback
+    let compact: Bool
+
+    var body: some View {
+        VStack(spacing: compact ? 8 : 13) {
+            HStack(spacing: compact ? 6 : 9) {
+                Image(systemName: "scope")
+                    .font(.system(size: compact ? 13 : 18, weight: .black))
+                Text("DECISION RESULT")
+                    .font(.system(size: compact ? 9 : 12, weight: .black, design: .rounded))
+                    .tracking(compact ? 1 : 1.5)
+                Spacer(minLength: 0)
+                Image(systemName: feedback.symbolName)
+                    .font(.system(size: compact ? 15 : 21, weight: .black))
+            }
+            .foregroundStyle(ArenaPalette.white.opacity(0.88))
+
+            VStack(spacing: compact ? 2 : 4) {
+                Text("選択の判定")
+                    .font(.system(size: compact ? 11 : 15, weight: .black, design: .rounded))
+                    .foregroundStyle(ArenaPalette.white.opacity(0.72))
+
+                Text(feedback.choiceLabel)
+                    .font(.system(size: compact ? 40 : 64, weight: .black, design: .rounded))
+                    .foregroundStyle(feedback.choiceTone.arenaColor)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.52)
+                    .shadow(color: feedback.choiceTone.arenaColor.opacity(0.50), radius: compact ? 8 : 14)
+            }
+
+            Rectangle()
+                .fill(ArenaPalette.white.opacity(0.18))
+                .frame(height: compact ? 1 : 2)
+
+            VStack(spacing: compact ? 3 : 5) {
+                Text("コートの状況")
+                    .font(.system(size: compact ? 11 : 15, weight: .black, design: .rounded))
+                    .foregroundStyle(ArenaPalette.white.opacity(0.72))
+
+                Text(feedback.situationLabel)
+                    .font(.system(size: compact ? 22 : 34, weight: .black, design: .rounded))
+                    .foregroundStyle(feedback.situationTone.arenaColor)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.58)
+
+                Text(feedback.situationDetail)
+                    .font(.system(size: compact ? 10 : 14, weight: .bold, design: .rounded))
+                    .foregroundStyle(ArenaPalette.white.opacity(0.92))
+                    .multilineTextAlignment(.center)
+                    .lineLimit(compact ? 2 : 1)
+                    .minimumScaleFactor(0.68)
+            }
+        }
+        .padding(compact ? 16 : 25)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background {
+            RoundedRectangle(cornerRadius: compact ? 18 : 26, style: .continuous)
+                .fill(ArenaPalette.black.opacity(0.95))
+                .overlay {
+                    RoundedRectangle(cornerRadius: compact ? 18 : 26, style: .continuous)
+                        .fill(
+                            LinearGradient(
+                                colors: [
+                                    feedback.choiceTone.arenaColor.opacity(0.27),
+                                    ArenaPalette.navy.opacity(0.68),
+                                    feedback.situationTone.arenaColor.opacity(0.23)
+                                ],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
+                        )
+                }
+        }
+        .overlay {
+            RoundedRectangle(cornerRadius: compact ? 18 : 26, style: .continuous)
+                .stroke(feedback.situationTone.arenaColor, lineWidth: compact ? 2 : 3)
+                .shadow(color: feedback.choiceTone.arenaColor.opacity(0.55), radius: compact ? 12 : 20)
+        }
+        .shadow(color: ArenaPalette.black.opacity(0.72), radius: compact ? 10 : 18, y: 7)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("選択の判定は\(feedback.choiceLabel)。コートの状況は\(feedback.situationLabel)。\(feedback.situationDetail)")
     }
 }
 

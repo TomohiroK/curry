@@ -4,12 +4,11 @@
 
 ### Main tactical game
 
-- Source visual truth: `/Users/tomohirok/Downloads/0063782d-a936-432e-896d-c4446dfa54d2.png`
-- Supporting warm chibi art-direction reference: `/Users/tomohirok/Downloads/d1559a48-ce40-48c0-87d7-b0be32582c30.png`
-- Rendered implementation: `/private/tmp/kannycoach-main-final-v5.png`
-- Full-view comparison evidence: `/private/tmp/kanny-main-qa-comparison-v3.png`
-- Focused card-deck comparison evidence: `/private/tmp/kanny-main-cards-focus-v3.png`
-- State: first possession, before opening the hand. The five preview cards, side rails, gold call-to-action, selected Kanny ring, and dark scoreboard are visible.
+- Current product direction: the live game is limited to the court situation and a large tactical-choice popup. Persistent HUD, rails, action history, replay controls, character panels, and the bottom card deck are intentionally excluded.
+- Popup evidence: `/private/tmp/kannycoach-minimal-popup-landscape.png`
+- Result evidence: `/private/tmp/kannycoach-minimal-outcome-landscape.png`
+- Next-action prompt evidence: `/private/tmp/kannycoach-minimal-next-action-final-landscape.png`
+- State: the court is full-frame with only a compact current-situation label and a safety menu. Five tactics appear together in a 90% width popup; choosing one returns attention to a central, large two-axis result (`選択の判定` and `コートの状況`).
 
 ### Defense template library
 
@@ -38,8 +37,8 @@
 ## Viewport and validation state
 
 - Device: iPhone 17 Pro simulator, landscape-only app. Captures are normalized to `2622 × 1206` physical pixels after the Simulator's raw portrait-oriented screenshot output.
-- Primary paths checked: first launch into the new home screen; PLAY route to Kanny-only, ball-handler-only, and both-player pre-game states; normal play preview; defense-library render; return path from the defense library; menu entry for replaying the generic tutorial.
-- Build validation: `xcodebuild test -project KannyCoach.xcodeproj -scheme KannyCoach -destination 'platform=iOS Simulator,id=9529E58E-851A-428E-B7FB-3016E130E89E' -derivedDataPath /private/tmp/kannycoach-final CODE_SIGNING_ALLOWED=NO -quiet` completed successfully.
+- Primary paths checked: first launch into the new home screen; PLAY route to Kanny-only, ball-handler-only, and both-player pre-game states; large tactical popup; large action result; defense-library render; return path from the defense library; menu entry for replaying the generic tutorial.
+- Build validation: `xcodebuild test -project KannyCoach.xcodeproj -scheme KannyCoach -destination 'platform=iOS Simulator,id=9529E58E-851A-428E-B7FB-3016E130E89E' -derivedDataPath /private/tmp/kannycoach-minimal-play CODE_SIGNING_ALLOWED=NO -quiet` completed successfully.
 - Home validation: `xcodebuild test -project KannyCoach.xcodeproj -scheme KannyCoach -destination 'platform=iOS Simulator,id=9529E58E-851A-428E-B7FB-3016E130E89E' -derivedDataPath /private/tmp/kannycoach-home CODE_SIGNING_ALLOWED=NO -quiet` completed successfully.
 - Pre-game and outcome validation: `xcodebuild test -project KannyCoach.xcodeproj -scheme KannyCoach -destination 'platform=iOS Simulator,id=9529E58E-851A-428E-B7FB-3016E130E89E' -derivedDataPath /private/tmp/kannycoach-pregame CODE_SIGNING_ALLOWED=NO -quiet` completed successfully. The focused regression test verifies that a best-ranked card can still report an actual worsened court state, so the UI must show both axes.
 
@@ -66,8 +65,12 @@
    - Post-fix evidence: `/private/tmp/kannycoach-home-final.png`, `/private/tmp/kannycoach-home-comparison-final.png`, and `/private/tmp/kannycoach-home-actions-comparison-final.png`.
 
 6. **Pre-game visibility and outcome pass** — [P1] the original pre-game overlay was behind the existing tutorial on a fresh route, and its bottom panel covered the highlighted players.
-   - Fix: PLAY now always opens the pre-game check first and integrates the essential operation instructions before its final game-start action. The instructions and controls are anchored above the court, leaving the highlighted Kanny and ball handler unobscured. Each card resolution now separates `選択` quality from the resulting `局面` state with green/yellow/red feedback on the court and beside the hand.
+   - Fix: PLAY now always opens the pre-game check first and integrates the essential operation instructions before its final game-start action. The instructions and controls are anchored above the court, leaving the highlighted Kanny and ball handler unobscured. Each card resolution now separates `選択` quality from the resulting `局面` state with green/yellow/red feedback.
    - Post-fix evidence: `/private/tmp/kannycoach-pregame-kanny-landscape.png`, `/private/tmp/kannycoach-pregame-ball-handler-final-landscape.png`, and `/private/tmp/kannycoach-pregame-final-start-landscape.png`.
+
+7. **Focused play-surface pass** — [P1] the first arena redesign kept too many supporting panels visible while the player should be reading the court and choosing a tactic.
+   - Fix: removed the persistent HUD, side rails, character rail, history/replay controls, and bottom deck from the live surface. The court now fills the screen, and all five tactic choices open in a large modal. The next hand opens automatically after a non-terminal result; its modal uses the large `次のアクションを選択してください。` heading. The result itself is a large central panel, not a small banner.
+   - Post-fix evidence: `/private/tmp/kannycoach-minimal-popup-landscape.png`, `/private/tmp/kannycoach-minimal-outcome-landscape.png`, and `/private/tmp/kannycoach-minimal-next-action-final-landscape.png`.
 
 ## Findings
 
@@ -82,7 +85,7 @@
 ## Fidelity surfaces
 
 - **Fonts and typography:** Dense heavy display type is reserved for team names, timer, defense template names, tactic titles, and CTAs. Compact Japanese labels have controlled line limits and scale factors so no essential labels truncate.
-- **Spacing and layout rhythm:** The game follows the reference sequence of HUD → court/rails → card deck; the library follows header → three-column brief → template carousel → coach/legend/CTA. The final compact-library rebalance keeps all major regions above the fold.
+- **Spacing and layout rhythm:** The live game uses court → large tactical popup → central result, with no persistent competition for attention. The library follows header → three-column brief → template carousel → coach/legend/CTA. The final compact-library rebalance keeps all major regions above the fold.
 - **Colors and visual tokens:** Deep navy/black chrome, maple court, yellow selection/CTA, electric-blue opponent accents, red defensive emphasis, and green counter-play treatment reproduce the supplied hierarchy without reusing real team branding.
 - **Image quality and asset fidelity:** The court, players, Kanny portrait, coach, defense diagrams, and five card routes use original generated raster assets. Their crops are sized for their final slots; no target illustration, logo, or character art is copied from the references.
 - **Copy and content:** The tactical labels and Japanese explanations refer only to original Kanny Coach concepts. Real player names, team marks, and licensed logos are not used.
@@ -96,9 +99,11 @@
 - [x] Add a pre-game player-position check, an explicit game-start action, and a replayable generic tutorial entry in the game menu.
 - [x] Make the reference-aligned home screen the default launch destination.
 - [x] Connect PLAY, offense lab, defense lab, glossary, and settings from the home screen to their existing product paths.
-- [x] Add a safe return-to-home entry in the in-game menu; it stays disabled while the shot clock is running so background game state cannot continue unseen.
+- [x] Add a safe return-to-home entry in the in-game menu; it resets the live state before leaving so the large card popup never traps the player or leaves a clock running unseen.
 - [x] Generate and validate original arena, squad, and shooting Kanny assets for the new home composition.
 - [x] Verify Kanny-only, ball-handler-only, and both-player start states; normal play; defense-library layout; simulator installation; build; and tests.
+- [x] Reduce the live game to the court situation plus a large tactical-choice popup, with automatic next-hand reveal and a large next-action prompt.
+- [x] Add `AGENTS.md` guardrails preventing persistent auxiliary game chrome from returning.
 
 ## Final result
 

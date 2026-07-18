@@ -220,7 +220,7 @@ private struct PreGameSpotlightStep: Identifiable {
             target: .both,
             eyebrow: "CONNECT THE TWO",
             title: "カードで2人をつなぐ",
-            detail: "ゲーム開始後に「カードを開く」で手札を表示し、1枚を選ぶとボールマンからカニーへの道が変わります。",
+            detail: "ゲーム開始後に手札が大きく自動表示されます。1枚を選ぶと、ボールマンからカニーへの道が変わります。",
             symbol: "rectangle.stack.fill",
             accent: Color(red: 1.0, green: 0.77, blue: 0.08)
         ),

@@ -195,9 +195,9 @@ private struct KannyTutorialStep {
         ),
         KannyTutorialStep(
             eyebrow: "STEP 2 / HAND",
-            title: "手札を開く",
-            detail: "下の「カードを開く」を押すと、今の局面で選べる5つの戦術カードが並びます。カードの評価はまだ見えません。",
-            actionHint: "下部のカードを開くをタップ",
+            title: "大きく開く手札を見る",
+            detail: "ゲーム開始後と各プレーの後に、今の局面で選べる5つの戦術カードが大きく自動表示されます。カードの評価はまだ見えません。",
+            actionHint: "ポップアップのカードを確認",
             actionIcon: "rectangle.stack.fill",
             artwork: .cards
         ),

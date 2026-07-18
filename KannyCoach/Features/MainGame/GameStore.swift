@@ -20,6 +20,11 @@ enum TacticalOutcomeTone: Hashable, Sendable {
     case negative
 }
 
+private enum TacticalPresentationTiming {
+    static let cardRevealDelay: UInt64 = 260_000_000
+    static let outcomeDwell: UInt64 = 850_000_000
+}
+
 struct TacticalOutcomeFeedback: Hashable, Sendable {
     let choiceLabel: String
     let choiceDetail: String
@@ -33,7 +38,7 @@ struct TacticalOutcomeFeedback: Hashable, Sendable {
         // The defense can anticipate even the top-ranked card, so the decision and resulting court state stay independent.
         switch evaluation.contextualRank {
         case OutcomeRank.best:
-            choiceLabel = "正解！"
+            choiceLabel = "絶妙！"
             choiceDetail = "この局面で最も有効な選択です"
             choiceTone = .positive
         case OutcomeRank.good:
@@ -103,6 +108,7 @@ final class GameStore {
     @ObservationIgnored private var content: ScenarioContent?
     @ObservationIgnored private var clockTimer: Timer?
     @ObservationIgnored private var revealTask: Task<Void, Never>?
+    @ObservationIgnored private var automaticCardRevealTask: Task<Void, Never>?
 
     private(set) var state: GameState?
     private(set) var currentCards: [TacticalCardDefinition] = []
@@ -110,6 +116,8 @@ final class GameStore {
     private(set) var currentDefensePattern: DefensivePatternDefinition?
     private(set) var lastEvaluation: CardEvaluation?
     private(set) var errorMessage: String?
+    private(set) var isAutomaticCardRevealPending = false
+    private(set) var isNextActionPromptVisible = false
     var overlayOptions: TacticalOverlayOptions = .none
     var replayNonce = 0
 
@@ -173,6 +181,11 @@ final class GameStore {
         case .revealingCards, .decisionActive, .possessionEnded, .review:
             return nil
         }
+    }
+
+    var outcomeHeroFeedback: TacticalOutcomeFeedback? {
+        guard phase == .actionResolving || isAutomaticCardRevealPending else { return nil }
+        return latestOutcomeFeedback
     }
 
     var availableCardCount: Int {
@@ -324,12 +337,15 @@ final class GameStore {
     func openCards() {
         guard var machine else { return }
         do {
+            automaticCardRevealTask?.cancel()
+            isAutomaticCardRevealPending = false
+            dismissNextActionPrompt()
             try machine.beginCardReveal()
             self.machine = machine
             synchronize()
             revealTask?.cancel()
             revealTask = Task { @MainActor [weak self] in
-                try? await Task.sleep(nanoseconds: 260_000_000)
+                try? await Task.sleep(nanoseconds: TacticalPresentationTiming.cardRevealDelay)
                 guard !Task.isCancelled else { return }
                 self?.activateCards()
             }
@@ -341,6 +357,7 @@ final class GameStore {
     func selectCard(_ card: TacticalCardPresentation) {
         guard var machine else { return }
         do {
+            dismissNextActionPrompt()
             let evaluation = try machine.selectCard(card.cardID, at: ProcessInfo.processInfo.systemUptime)
             lastEvaluation = evaluation
             self.machine = machine
@@ -365,6 +382,7 @@ final class GameStore {
         guard var machine else { return }
         do {
             revealTask?.cancel()
+            cancelAutomaticAdvance()
             try machine.reset()
             lastEvaluation = nil
             replayNonce = 0
@@ -377,6 +395,15 @@ final class GameStore {
 
     func restart(with difficulty: Difficulty) {
         loadCoreScenario(difficulty: difficulty)
+    }
+
+    func cancelAutomaticAdvance() {
+        revealTask?.cancel()
+        revealTask = nil
+        automaticCardRevealTask?.cancel()
+        automaticCardRevealTask = nil
+        isAutomaticCardRevealPending = false
+        dismissNextActionPrompt()
     }
 
     func toggleOverlay(_ keyPath: WritableKeyPath<TacticalOverlayOptions, Bool>) {
@@ -420,6 +447,7 @@ final class GameStore {
     private func loadCoreScenario(difficulty: Difficulty) {
         stopClockUpdates()
         revealTask?.cancel()
+        cancelAutomaticAdvance()
         do {
             let loadedContent = try ContentLoader().loadBundledCore()
             let machine = try GameStateMachine(content: loadedContent, difficulty: difficulty)
@@ -446,6 +474,9 @@ final class GameStore {
             try machine.activateCards(at: ProcessInfo.processInfo.systemUptime)
             self.machine = machine
             synchronize()
+            if !recentActionNames.isEmpty {
+                presentNextActionPrompt()
+            }
         } catch {
             handle(error)
         }
@@ -463,6 +494,7 @@ final class GameStore {
 
     private func synchronize() {
         guard let machine else { return }
+        let previousPhase = state?.phase
         state = machine.state
         currentCards = machine.currentCards
         currentSituation = machine.currentSituation
@@ -470,7 +502,35 @@ final class GameStore {
         if let evaluation = machine.state.pendingResolution?.evaluation {
             lastEvaluation = evaluation
         }
+        if previousPhase == .actionResolving, phase == .situationPreview {
+            scheduleAutomaticCardReveal()
+        }
         updateClockTimerIfNeeded()
+    }
+
+    private func scheduleAutomaticCardReveal() {
+        guard phase == .situationPreview, !isAutomaticCardRevealPending else { return }
+        automaticCardRevealTask?.cancel()
+        isAutomaticCardRevealPending = true
+        automaticCardRevealTask = Task { @MainActor [weak self] in
+            try? await Task.sleep(nanoseconds: TacticalPresentationTiming.outcomeDwell)
+            guard let self,
+                  !Task.isCancelled,
+                  self.phase == .situationPreview,
+                  self.isAutomaticCardRevealPending else {
+                return
+            }
+            self.isAutomaticCardRevealPending = false
+            self.openCards()
+        }
+    }
+
+    private func presentNextActionPrompt() {
+        isNextActionPromptVisible = true
+    }
+
+    private func dismissNextActionPrompt() {
+        isNextActionPromptVisible = false
     }
 
     private func updateClockTimerIfNeeded() {

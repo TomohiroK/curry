@@ -134,7 +134,7 @@ final class EngineTests: XCTestCase {
 
         let feedback = TacticalOutcomeFeedback(evaluation: evaluation)
 
-        XCTAssertEqual(feedback.choiceLabel, "正解！")
+        XCTAssertEqual(feedback.choiceLabel, "絶妙！")
         XCTAssertEqual(feedback.choiceTone, .positive)
         XCTAssertEqual(feedback.situationLabel, "局面: 悪化")
         XCTAssertEqual(feedback.situationTone, .negative)
