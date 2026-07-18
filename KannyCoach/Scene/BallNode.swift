@@ -18,6 +18,7 @@ final class BallNode: SKNode {
     }
 
     func apply(_ presentation: CourtBallPresentation, animated: Bool, reducedMotion: Bool) {
+        isHidden = presentation.state == .attached || presentation.state == .dribbling
         let targetScale: CGFloat = presentation.state == .shooting ? 0.82 : 1
         if animated && !reducedMotion {
             run(.group([

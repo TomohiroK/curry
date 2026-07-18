@@ -128,99 +128,32 @@ final class CourtScene: SKScene {
     private func drawCourt() {
         courtLayer.removeAllChildren()
         let court = playableCourtRect
-        let wood = SKShapeNode(rect: court, cornerRadius: 24)
-        wood.fillColor = UIColor(red: 0.91, green: 0.68, blue: 0.41, alpha: 1)
-        wood.strokeColor = UIColor(red: 0.99, green: 0.89, blue: 0.67, alpha: 1)
-        wood.lineWidth = 3
-        courtLayer.addChild(wood)
-
-        let grain = SKShapeNode()
-        let grainPath = UIBezierPath()
-        let lineCount = 14
-        for index in 1..<lineCount {
-            let y = court.minY + court.height * CGFloat(index) / CGFloat(lineCount)
-            grainPath.move(to: CGPoint(x: court.minX + 4, y: y))
-            grainPath.addLine(to: CGPoint(x: court.maxX - 4, y: y + (index.isMultiple(of: 2) ? 2 : -2)))
+        guard let texture = KannyArtwork.texture(named: "court-topdown-warm-v1") else {
+            return
         }
-        grain.path = grainPath.cgPath
-        grain.strokeColor = UIColor.white.withAlphaComponent(0.13)
-        grain.lineWidth = 1
-        courtLayer.addChild(grain)
 
-        let lineColor = UIColor(red: 0.97, green: 0.95, blue: 0.86, alpha: 0.94)
-        let basketX = court.midX
-        let baselineY = court.maxY - court.height * 0.06
-        let rimY = baselineY - court.height * 0.055
-        let keyWidth = court.width * 0.25
-        let keyHeight = court.height * 0.27
+        let textureSize = texture.size()
+        let scale = max(
+            court.width / max(textureSize.width, 1),
+            court.height / max(textureSize.height, 1)
+        )
+        let imageNode = SKSpriteNode(texture: texture)
+        imageNode.size = CGSize(width: textureSize.width * scale, height: textureSize.height * scale)
+        imageNode.position = CGPoint(x: court.midX, y: court.midY)
 
-        let paint = SKShapeNode(rect: CGRect(x: basketX - keyWidth / 2, y: baselineY - keyHeight, width: keyWidth, height: keyHeight))
-        paint.fillColor = UIColor(red: 0.95, green: 0.84, blue: 0.63, alpha: 0.35)
-        paint.strokeColor = lineColor
-        paint.lineWidth = 3
-        courtLayer.addChild(paint)
+        let cropNode = SKCropNode()
+        let mask = SKShapeNode(rect: court, cornerRadius: 24)
+        mask.fillColor = .white
+        mask.strokeColor = .clear
+        cropNode.maskNode = mask
+        cropNode.addChild(imageNode)
+        courtLayer.addChild(cropNode)
 
-        let freeThrowCircle = SKShapeNode(circleOfRadius: keyWidth / 2)
-        freeThrowCircle.position = CGPoint(x: basketX, y: baselineY - keyHeight)
-        freeThrowCircle.strokeColor = lineColor
-        freeThrowCircle.lineWidth = 3
-        freeThrowCircle.fillColor = .clear
-        courtLayer.addChild(freeThrowCircle)
-
-        let threePointPath = UIBezierPath()
-        let arcCenter = CGPoint(x: basketX, y: rimY)
-        let radius = min(court.width * 0.42, court.height * 0.64)
-        let start = CGFloat.pi * 1.18
-        let end = CGFloat.pi * 1.82
-        threePointPath.addArc(withCenter: arcCenter, radius: radius, startAngle: start, endAngle: end, clockwise: false)
-        let leftArcEnd = threePointPath.currentPoint
-        threePointPath.addLine(to: CGPoint(x: court.minX + court.width * 0.04, y: baselineY))
-        let threePoint = SKShapeNode(path: threePointPath.cgPath)
-        threePoint.strokeColor = lineColor
-        threePoint.lineWidth = 3
-        courtLayer.addChild(threePoint)
-
-        let rightPath = UIBezierPath()
-        rightPath.move(to: CGPoint(x: court.maxX - court.width * 0.04, y: baselineY))
-        rightPath.addLine(to: CGPoint(x: court.maxX - court.width * 0.04, y: leftArcEnd.y))
-        let rightLine = SKShapeNode(path: rightPath.cgPath)
-        rightLine.strokeColor = lineColor
-        rightLine.lineWidth = 3
-        courtLayer.addChild(rightLine)
-
-        let backboard = SKShapeNode(rectOf: CGSize(width: court.width * 0.14, height: 5), cornerRadius: 2)
-        backboard.position = CGPoint(x: basketX, y: baselineY - 8)
-        backboard.fillColor = UIColor.white.withAlphaComponent(0.93)
-        backboard.strokeColor = UIColor(red: 0.15, green: 0.24, blue: 0.28, alpha: 1)
-        backboard.lineWidth = 1
-        courtLayer.addChild(backboard)
-
-        let rim = SKShapeNode(ellipseOf: CGSize(width: 26, height: 10))
-        rim.position = CGPoint(x: basketX, y: rimY)
-        rim.strokeColor = UIColor(red: 0.90, green: 0.26, blue: 0.11, alpha: 1)
-        rim.lineWidth = 3
-        rim.fillColor = .clear
-        courtLayer.addChild(rim)
-
-        let net = SKShapeNode()
-        let netPath = UIBezierPath()
-        netPath.move(to: CGPoint(x: basketX - 11, y: rimY - 4))
-        netPath.addLine(to: CGPoint(x: basketX - 5, y: rimY - 23))
-        netPath.addLine(to: CGPoint(x: basketX + 5, y: rimY - 23))
-        netPath.addLine(to: CGPoint(x: basketX + 11, y: rimY - 4))
-        net.path = netPath.cgPath
-        net.strokeColor = UIColor.white.withAlphaComponent(0.80)
-        net.lineWidth = 2
-        courtLayer.addChild(net)
-
-        let baseline = SKShapeNode()
-        let baselinePath = UIBezierPath()
-        baselinePath.move(to: CGPoint(x: court.minX, y: baselineY))
-        baselinePath.addLine(to: CGPoint(x: court.maxX, y: baselineY))
-        baseline.path = baselinePath.cgPath
-        baseline.strokeColor = lineColor
-        baseline.lineWidth = 3
-        courtLayer.addChild(baseline)
+        let border = SKShapeNode(rect: court, cornerRadius: 24)
+        border.fillColor = .clear
+        border.strokeColor = UIColor.white.withAlphaComponent(0.32)
+        border.lineWidth = 2
+        courtLayer.addChild(border)
 
         actionLabel.position = CGPoint(x: size.width * 0.5, y: court.minY + 16)
     }

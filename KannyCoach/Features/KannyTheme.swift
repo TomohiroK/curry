@@ -2,12 +2,17 @@ import SwiftUI
 
 enum KannyPalette {
     static let ink = Color(red: 0.05, green: 0.17, blue: 0.25)
+    static let midnight = Color(red: 0.02, green: 0.07, blue: 0.12)
+    static let navyPanel = Color(red: 0.03, green: 0.11, blue: 0.19)
+    static let navyLift = Color(red: 0.06, green: 0.19, blue: 0.30)
     static let teal = Color(red: 0.05, green: 0.52, blue: 0.61)
     static let tealSoft = Color(red: 0.86, green: 0.96, blue: 0.95)
     static let coral = Color(red: 0.90, green: 0.30, blue: 0.24)
     static let coralSoft = Color(red: 1.00, green: 0.91, blue: 0.88)
     static let gold = Color(red: 0.94, green: 0.67, blue: 0.12)
+    static let warmGold = Color(red: 1.00, green: 0.79, blue: 0.29)
     static let paper = Color(red: 1.00, green: 0.98, blue: 0.93)
+    static let boardPaper = Color(red: 0.96, green: 0.93, blue: 0.86)
     static let wood = Color(red: 0.96, green: 0.84, blue: 0.65)
     static let line = Color(red: 0.13, green: 0.25, blue: 0.31).opacity(0.14)
 }
