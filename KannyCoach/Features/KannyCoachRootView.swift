@@ -14,7 +14,7 @@ struct KannyCoachRootView: View {
                     destinationView
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
 
-                    if destination != .play {
+                    if destination != .play && destination != .defenseLab {
                         RootTabBar(selection: $destination)
                             .padding(.horizontal, 12)
                             .padding(.bottom, 8)
@@ -44,10 +44,15 @@ struct KannyCoachRootView: View {
             }
             .safeAreaPadding(.bottom, 58)
         case .defenseLab:
-            DefenseLabView(concepts: store.defenseLabConcepts) {
-                destination = .play
-            }
-            .safeAreaPadding(.bottom, 58)
+            DefenseLabView(
+                concepts: store.defenseLabConcepts,
+                onStartPractice: {
+                    destination = .play
+                },
+                onBack: {
+                    destination = .play
+                }
+            )
         case .glossary:
             GlossaryView(concepts: store.glossaryConcepts, recentlyEncounteredIDs: store.encounteredGlossaryIDs) {
                 destination = .play

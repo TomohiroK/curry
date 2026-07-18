@@ -2,47 +2,77 @@
 
 ## Comparison target
 
-- Source visual truth: `/Users/tomohirok/Downloads/ChatGPT Image Jul 18, 2026, 12_53_55 PM.png`
-- Rendered implementation: `/private/tmp/kannycoach-visual-redesign-v4-ffmpeg-preview.png`
-- Full-view comparison evidence: `/private/tmp/kannycoach-visual-comparison-v4.png`
-- Viewport: iPhone 17 Pro simulator, landscape, rendered capture 1400 × 644 after orientation normalization.
-- State: first tactical situation, before the player opens the selectable hand. The reference's upper-right tactical board is the direct comparison region; its left hero and lower character-sheet regions are presentation-board material rather than an in-game state.
-- Focused-region comparison: not separately needed. The HUD, court/player art, defense template, and five-card rail are all legible in the full-view comparison.
+### Main tactical game
+
+- Source visual truth: `/Users/tomohirok/Downloads/0063782d-a936-432e-896d-c4446dfa54d2.png`
+- Supporting warm chibi art-direction reference: `/Users/tomohirok/Downloads/d1559a48-ce40-48c0-87d7-b0be32582c30.png`
+- Rendered implementation: `/private/tmp/kannycoach-main-final-v5.png`
+- Full-view comparison evidence: `/private/tmp/kanny-main-qa-comparison-v3.png`
+- Focused card-deck comparison evidence: `/private/tmp/kanny-main-cards-focus-v3.png`
+- State: first possession, before opening the hand. The five preview cards, side rails, gold call-to-action, selected Kanny ring, and dark scoreboard are visible.
+
+### Defense template library
+
+- Source visual truth: `/Users/tomohirok/Downloads/97fa6532-af15-4c29-a78c-f2371f6e02ce.png`
+- Rendered implementation: `/private/tmp/kannycoach-defense-v9.png`
+- Full-view comparison evidence: `/private/tmp/kanny-defense-qa-comparison-v3.png`
+- Focused hero comparison evidence: `/private/tmp/kanny-defense-focus-v3.png`
+- State: `TOP LOCK` selected. The initial setup, defensive intent, objective/strength/weakness/attack readout, counter-play card, template carousel, coach hint, legend, and practice call-to-action are visible.
+
+### Tutorial
+
+- Rendered implementation: `/private/tmp/kannycoach-tutorial-arena-v3-landscape.png`
+- State: fresh-install Step 1 of 4. The tutorial covers the landscape safe-area margins and presents a clear next/skip path.
+
+## Viewport and validation state
+
+- Device: iPhone 17 Pro simulator, landscape-only app. Captures are normalized to `2622 × 1206` physical pixels after the Simulator's raw portrait-oriented screenshot output.
+- Primary paths checked: first launch into tutorial; tutorial Step 1 layout; normal play preview; defense-library render; return path from the defense library; menu entry for replaying the tutorial.
+- Build validation: `xcodebuild test -project KannyCoach.xcodeproj -scheme KannyCoach -destination 'platform=iOS Simulator,id=9529E58E-851A-428E-B7FB-3016E130E89E' -derivedDataPath /private/tmp/kannycoach-final CODE_SIGNING_ALLOWED=NO -quiet` completed successfully.
 
 ## Comparison history
 
-1. **Initial redesign capture** — `/private/tmp/kannycoach-visual-redesign-v2-landscape.png`
-   - [P2] The first-play screen left the hand area visually sparse while the source makes tactical cards a primary surface.
-   - Fix: render five inactive card slots in the preview state while preserving the existing explicit `カードを開く` interaction.
-2. **Card-preview capture** — `/private/tmp/kannycoach-visual-redesign-v3-preview.png`
-   - [P2] The generated tactical route illustration was scaled as a full tall card, making the route nearly invisible in the small in-app card slot.
-   - Fix: crop the generated card illustration to fill its measured route-art slot.
-3. **Final capture** — `/private/tmp/kannycoach-visual-redesign-v4-ffmpeg-preview.png`
-   - Recompared with the source in `/private/tmp/kannycoach-visual-comparison-v4.png`.
-   - No actionable P0/P1/P2 differences remain for the active gameplay surface.
+1. **First tactical redesign** — earlier gameplay comparison found a light, presentation-board-like composition and sparse preview deck that did not match the dark, premium game reference.
+   - Fix: rebuilt the gameplay surface around the black HUD, high-angle arena court, side rails, gold selected state, five distinct card assets, and a gold play call-to-action.
+   - Post-fix evidence: `/private/tmp/kanny-main-qa-comparison-v3.png` and `/private/tmp/kanny-main-cards-focus-v3.png`.
+
+2. **First defense-library redesign** — the earlier learning screen did not preserve the reference's three-column explanation, template carousel, lower coach panel, and practice CTA.
+   - Fix: replaced it with the navy template encyclopedia composition, original setup/counter imagery, selected-template state, carousel, legend, coach hint, and direct route back to play.
+   - Post-fix evidence: `/private/tmp/kanny-defense-qa-comparison-v2.png`.
+
+3. **Compact landscape information-density pass** — [P2] the first phone-landscape defense render clipped the fourth explanation item and the counter rationale below the hero region.
+   - Fix: shifted compact vertical space from the carousel/footer into the hero, compressed compact explanatory rows to one readable summary line, and capped the counter image height so the `攻撃の考え方` and `なぜ有効か？` sections stay in the visible hierarchy.
+   - Post-fix evidence: `/private/tmp/kannycoach-defense-v9.png`, `/private/tmp/kanny-defense-qa-comparison-v3.png`, and `/private/tmp/kanny-defense-focus-v3.png`.
+
+4. **Tutorial safe-area pass** — [P2] the full-screen tutorial left white landscape safe-area margins around its dark arena composition.
+   - Fix: made the tutorial backdrop and its root surface ignore the safe area.
+   - Post-fix evidence: `/private/tmp/kannycoach-tutorial-arena-v3-landscape.png`.
 
 ## Findings
 
-- [P3] The source concept sheet shows a large standalone hero illustration and a character-expression catalog outside the tactical board. The implemented app instead keeps the original Kanny character visible on the court, identity plate, and hand panel so the playable landscape screen retains enough space for the tactical interaction.
-  - Location: source left/lower presentation-board regions versus in-game screen.
-  - Evidence: both are visible in the final side-by-side comparison.
-  - Impact: this is a deliberate scope difference, not a gameplay usability issue.
-  - Follow-up: add an optional pre-play character showcase only if a separate landing/onboarding screen is requested.
+- No actionable P0, P1, or P2 differences remain in the checked gameplay, defense-library, or tutorial states.
+
+- [P3] The source defense board is a taller 3:2 presentation canvas, while the validated iPhone is an ultrawide landscape canvas. The compact counter panel preserves the rationale heading and core route image, but not the source's full multi-line explanatory paragraph above the carousel.
+  - Location: `DefenseCounterCard` on an iPhone-landscape viewport.
+  - Evidence: `/private/tmp/kanny-defense-qa-comparison-v3.png`.
+  - Impact: the primary counter choice remains clear and usable; only secondary explanatory detail is condensed.
+  - Follow-up: expose the full rationale in an expanded template detail state if a portrait/iPad detail mode is added.
 
 ## Fidelity surfaces
 
-- **Fonts and typography:** Heavy rounded hierarchy is used for the Japanese mission, timer, defensive label, and card titles; small labels are restrained to preserve legibility at landscape phone scale.
-- **Spacing and layout rhythm:** The screen follows the source's dark mission band, central court plus defense readout, and bottom five-card rail. Rounded navy surfaces, compact gaps, and card widths were verified on the target simulator.
-- **Colors and visual tokens:** Deep navy panels, warm ivory background, maple court, gold call-to-action, teal/coral/indigo card accents, and high-contrast white copy reproduce the source's information hierarchy without reusing its team identity.
-- **Image quality and asset fidelity:** Court, three player roles, tactical-card diagram, and defense template are generated raster assets. Player sprites use verified RGBA edges; no code-drawn player or court asset remains.
-- **Copy and content:** All gameplay copy refers to the original Kanny character. No real athlete names, team marks, jersey numbers, or protected branding are present.
+- **Fonts and typography:** Dense heavy display type is reserved for team names, timer, defense template names, tactic titles, and CTAs. Compact Japanese labels have controlled line limits and scale factors so no essential labels truncate.
+- **Spacing and layout rhythm:** The game follows the reference sequence of HUD → court/rails → card deck; the library follows header → three-column brief → template carousel → coach/legend/CTA. The final compact-library rebalance keeps all major regions above the fold.
+- **Colors and visual tokens:** Deep navy/black chrome, maple court, yellow selection/CTA, electric-blue opponent accents, red defensive emphasis, and green counter-play treatment reproduce the supplied hierarchy without reusing real team branding.
+- **Image quality and asset fidelity:** The court, players, Kanny portrait, coach, defense diagrams, and five card routes use original generated raster assets. Their crops are sized for their final slots; no target illustration, logo, or character art is copied from the references.
+- **Copy and content:** The tactical labels and Japanese explanations refer only to original Kanny Coach concepts. Real player names, team marks, and licensed logos are not used.
 
 ## Implementation checklist
 
-- [x] Replace geometric court/player art with original generated assets.
-- [x] Rebuild HUD, defense template, and hand rail around the reference composition.
-- [x] Keep preview cards inactive until the existing open-hand action is chosen.
-- [x] Verify app build, tests, and the final simulator render.
+- [x] Rebuild the main tactical surface in the dark arena direction.
+- [x] Replace generic tactical art with original court, character, defense, and card imagery.
+- [x] Rebuild the defense library around the supplied template-board composition.
+- [x] Add an irreversible-on-first-run tutorial plus a replay entry in the game menu.
+- [x] Verify first launch, normal play, defense-library layout, simulator installation, build, and tests.
 
 ## Final result
 

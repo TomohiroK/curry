@@ -3,6 +3,7 @@ import UIKit
 
 @MainActor
 final class PlayerNode: SKNode {
+    private let selectionNode = SKShapeNode(ellipseOf: CGSize(width: 58, height: 20))
     private let spriteNode = SKSpriteNode()
     private let nameNode = SKLabelNode(fontNamed: "AvenirNext-DemiBold")
     private let roleNode = SKLabelNode(fontNamed: "AvenirNext-Medium")
@@ -46,18 +47,25 @@ final class PlayerNode: SKNode {
             : .white
         nameNode.fontSize = presentation.isKanny ? 11 : 9
 
-        roleNode.text = presentation.roleLabel
-        roleNode.isHidden = presentation.roleLabel.isEmpty || presentation.team == .defense
+        nameNode.isHidden = true
+        roleNode.isHidden = true
+        selectionNode.isHidden = !presentation.isKanny
     }
 
     private func buildNode() {
+        selectionNode.strokeColor = UIColor(red: 1.0, green: 0.74, blue: 0.07, alpha: 1)
+        selectionNode.fillColor = UIColor(red: 1.0, green: 0.74, blue: 0.07, alpha: 0.16)
+        selectionNode.lineWidth = 3
+        selectionNode.zPosition = 1
+        addChild(selectionNode)
+
         spriteNode.anchorPoint = CGPoint(x: 0.5, y: 0.12)
         spriteNode.zPosition = 2
         addChild(spriteNode)
 
         nameNode.horizontalAlignmentMode = .center
         nameNode.verticalAlignmentMode = .center
-        nameNode.position = CGPoint(x: 0, y: -31)
+        nameNode.position = CGPoint(x: 0, y: -25)
         nameNode.zPosition = 4
         addChild(nameNode)
 
@@ -75,7 +83,8 @@ final class PlayerNode: SKNode {
 
         let sourceSize = texture.size()
         let aspectRatio = max(sourceSize.width / max(sourceSize.height, 1), 0.2)
-        let targetHeight: CGFloat = presentation.isKanny ? 82 : presentation.team == .offense ? 68 : 64
+        // The arena court is viewed from farther back, so smaller sprites keep every matchup legible.
+        let targetHeight: CGFloat = presentation.isKanny ? 68 : presentation.team == .offense ? 56 : 52
         spriteNode.size = CGSize(width: targetHeight * aspectRatio, height: targetHeight)
     }
 

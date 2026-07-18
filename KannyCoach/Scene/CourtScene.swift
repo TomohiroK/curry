@@ -13,7 +13,7 @@ final class CourtScene: SKScene {
     private var playerNodes: [String: PlayerNode] = [:]
     private var currentState = CourtSceneState.preview
 
-    private let courtInsets = UIEdgeInsets(top: 24, left: 36, bottom: 20, right: 36)
+    private let courtInsets = UIEdgeInsets(top: 28, left: 36, bottom: 42, right: 36)
 
     override init() {
         super.init(size: CGSize(width: 1_200, height: 760))
@@ -128,7 +128,9 @@ final class CourtScene: SKScene {
     private func drawCourt() {
         courtLayer.removeAllChildren()
         let court = playableCourtRect
-        guard let texture = KannyArtwork.texture(named: "court-topdown-warm-v1") else {
+        let texture = KannyArtwork.texture(named: "court-topdown-arena-v2")
+            ?? KannyArtwork.texture(named: "court-topdown-warm-v1")
+        guard let texture else {
             return
         }
 
