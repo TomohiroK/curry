@@ -1,9 +1,18 @@
+import Foundation
 import SwiftUI
 
 struct KannyCoachRootView: View {
-    @State private var store = GameStore()
+    @State private var store: GameStore
     @State private var destination: RootDestination = .home
     @State private var showsLearningMenu = false
+    @State private var playSessionID = UUID()
+
+    init() {
+        _store = State(initialValue: GameStore(
+            difficulty: KannyLaunchConfiguration.initialDifficulty,
+            defenseStageStartIndexPicker: KannyLaunchConfiguration.defenseStageStartIndexPicker
+        ))
+    }
 
     var body: some View {
         GeometryReader { geometry in
@@ -38,6 +47,10 @@ struct KannyCoachRootView: View {
             KannyHomeView(
                 store: store,
                 onStartGame: {
+                    store.startNewGame()
+                    // The pre-game spotlight owns local presentation state. Give every Home -> Play
+                    // transition a new identity so a dismissed cover cannot be reused as a blank court.
+                    playSessionID = UUID()
                     destination = .play
                 },
                 onOpenOffenseLab: {
@@ -63,6 +76,7 @@ struct KannyCoachRootView: View {
                     destination = .home
                 }
             )
+            .id(playSessionID)
         case .offenseLab:
             OffenseLabView(concepts: store.offenseLabConcepts) {
                 destination = .play
@@ -71,6 +85,7 @@ struct KannyCoachRootView: View {
         case .defenseLab:
             DefenseLabView(
                 concepts: store.defenseLabConcepts,
+                content: store.defenseLabContent,
                 onStartPractice: {
                     destination = .play
                 },
@@ -101,6 +116,57 @@ struct KannyCoachRootView: View {
             }
             .safeAreaPadding(.bottom, 58)
         }
+    }
+}
+
+private enum KannyLaunchConfiguration {
+    private static let difficultyArgument = "-KannyUITestDifficulty"
+    private static let stageStartIndexArgument = "-KannyUITestStageStartIndex"
+    private static let stageStartIndicesArgument = "-KannyUITestStageStartIndices"
+
+    static var initialDifficulty: Difficulty {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard let argumentIndex = arguments.firstIndex(of: difficultyArgument),
+              arguments.indices.contains(argumentIndex + 1),
+              let difficulty = Difficulty(rawValue: arguments[argumentIndex + 1]) else {
+            return .normal
+        }
+        return difficulty
+    }
+
+    /// UI tests pin only the random draw index. Production has no launch value and
+    /// therefore uses GameStore's independent random draw on every stage start.
+    static var defenseStageStartIndexPicker: (Int) -> Int {
+        let arguments = ProcessInfo.processInfo.arguments
+        if let argumentIndex = arguments.firstIndex(of: stageStartIndicesArgument),
+           arguments.indices.contains(argumentIndex + 1) {
+            let values = arguments[argumentIndex + 1]
+                .split(separator: ",")
+                .compactMap { Int($0) }
+            if !values.isEmpty {
+                let sequence = LaunchStageStartIndexSequence(values)
+                return { upperBound in sequence.next(upperBound) }
+            }
+        }
+        guard let argumentIndex = arguments.firstIndex(of: stageStartIndexArgument),
+              arguments.indices.contains(argumentIndex + 1),
+              let fixedIndex = Int(arguments[argumentIndex + 1]) else {
+            return { upperBound in Int.random(in: 0..<upperBound) }
+        }
+        return { _ in fixedIndex }
+    }
+}
+
+private final class LaunchStageStartIndexSequence {
+    private var values: [Int]
+
+    init(_ values: [Int]) {
+        self.values = values
+    }
+
+    func next(_ upperBound: Int) -> Int {
+        guard !values.isEmpty else { return 0 }
+        return min(max(0, values.removeFirst()), upperBound - 1)
     }
 }
 

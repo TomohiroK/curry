@@ -11,6 +11,7 @@ struct KannyMainGameView: View {
     @State private var showsTutorial = false
     @State private var showsPreGameSpotlight = false
     @State private var hasStartedPreGame = false
+    @State private var startsNewSituationAfterReview = false
 
     var body: some View {
         GeometryReader { geometry in
@@ -20,15 +21,30 @@ struct KannyMainGameView: View {
                 size: geometry.size,
                 onShowLearningMenu: onShowLearningMenu,
                 onGoHome: {
-                    store.cancelAutomaticAdvance()
+                    store.cancelPresentationFlow()
                     onGoHome()
                 },
                 onShowTutorial: { showsTutorial = true },
                 onShowOverlayControls: { showsOverlayControls = true }
             )
         }
-        .onChange(of: store.phase) { _, phase in
-            guard phase == .possessionEnded else { return }
+        .overlay {
+            if store.isSituationBriefVisible {
+                KannySituationBriefView(
+                    brief: store.situationBrief,
+                    courtState: store.situationBriefCourtState,
+                    remainingClock: store.remainingClock,
+                    onContinue: store.continueFromSituationBriefing,
+                    onGoHome: {
+                        store.cancelPresentationFlow()
+                        onGoHome()
+                    }
+                )
+                .zIndex(1)
+            }
+        }
+        .onChange(of: store.presentationStage) { _, stage in
+            guard stage == .readyForReview, !showsReview else { return }
             store.enterReview()
             showsReview = true
         }
@@ -49,26 +65,18 @@ struct KannyMainGameView: View {
                     beginGame()
                 },
                 onGoHome: {
-                    store.cancelAutomaticAdvance()
+                    store.cancelPresentationFlow()
                     showsPreGameSpotlight = false
                     onGoHome()
                 }
             )
         }
-        .sheet(isPresented: $showsReview) {
+        .fullScreenCover(isPresented: $showsReview, onDismiss: beginNextSituationAfterReviewDismissal) {
             PossessionReviewView(
                 decisions: store.reviewDecisions,
-                outcomeTitle: store.reviewOutcomeTitle,
-                outcomeDetail: store.reviewOutcomeDetail,
+                outcomeClock: store.reviewOutcomeClock,
                 onContinue: {
-                    showsReview = false
-                    store.reset()
-                    store.openCards()
-                },
-                onRetry: {
-                    showsReview = false
-                    store.reset()
-                    store.openCards()
+                    closeReviewAndBeginNextSituation()
                 }
             )
         }
@@ -106,10 +114,22 @@ struct KannyMainGameView: View {
     }
 
     private func beginGame() {
-        guard store.canOpenCards else { return }
-        store.openCards()
+        guard store.canBeginSituationBriefing else { return }
         hasStartedPreGame = true
         showsPreGameSpotlight = false
+        store.beginSituationBriefing()
+    }
+
+    private func closeReviewAndBeginNextSituation() {
+        startsNewSituationAfterReview = true
+        showsReview = false
+    }
+
+    private func beginNextSituationAfterReviewDismissal() {
+        guard startsNewSituationAfterReview else { return }
+        startsNewSituationAfterReview = false
+        store.advanceToNextDefenseStage()
+        store.beginSituationBriefing()
     }
 }
 
@@ -166,7 +186,7 @@ private struct ArenaGameSurface: View {
                 Spacer(minLength: 0)
             }
 
-            if store.phase == .revealingCards || store.phase == .decisionActive {
+            if store.presentationStage == .revealingOptions || store.presentationStage == .choosingOption {
                 ArenaTacticalSelectionPopup(
                     store: store,
                     compact: layout.isCompact,
@@ -175,6 +195,7 @@ private struct ArenaGameSurface: View {
                     onShowTutorial: onShowTutorial,
                     onShowOverlayControls: onShowOverlayControls
                 )
+                .allowsHitTesting(store.presentationStage == .revealingOptions || store.presentationStage == .choosingOption)
                 .transition(.opacity.combined(with: .scale(scale: 0.96)))
             }
         }
@@ -188,6 +209,7 @@ private struct ArenaGameSurface: View {
     }
 
     private func exitToHome() {
+        store.cancelPresentationFlow()
         store.reset()
         onGoHome()
     }
@@ -222,13 +244,13 @@ private struct ArenaSituationContext: View {
                 .tracking(compact ? 0.7 : 1)
                 .foregroundStyle(ArenaPalette.yellow)
 
-            Text(store.situationTitle)
+            Text(store.displayedSituationTitle)
                 .font(.system(size: compact ? 16 : 23, weight: .black, design: .rounded))
                 .foregroundStyle(ArenaPalette.white)
                 .lineLimit(1)
                 .minimumScaleFactor(0.66)
 
-            Text("VS  \(store.defenseTitle)")
+            Text("VS  \(store.displayedDefenseTitle)")
                 .font(.system(size: compact ? 10 : 13, weight: .black, design: .rounded))
                 .foregroundStyle(ArenaPalette.alert)
                 .lineLimit(1)
@@ -242,7 +264,7 @@ private struct ArenaSituationContext: View {
                 .stroke(ArenaPalette.chromeLine, lineWidth: 1)
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("現在の局面は\(store.situationTitle)。守備は\(store.defenseTitle)。")
+        .accessibilityLabel("現在の局面は\(store.displayedSituationTitle)。守備は\(store.displayedDefenseTitle)。")
     }
 }
 
@@ -408,7 +430,7 @@ private struct ArenaGameMenu: View {
     let onShowOverlayControls: () -> Void
 
     private var isNavigationLocked: Bool {
-        store.isClockRunning || store.isAutomaticCardRevealPending || store.phase == .revealingCards
+        store.isClockRunning || store.isPresentationTransitionLocked || store.phase == .revealingCards
     }
 
     var body: some View {
@@ -417,7 +439,7 @@ private struct ArenaGameMenu: View {
                 ForEach(Difficulty.allCases, id: \.rawValue) { difficulty in
                     Button {
                         store.restart(with: difficulty)
-                        store.openCards()
+                        store.beginSituationBriefing()
                     } label: {
                         Label(
                             difficultyDisplayName(difficulty),
@@ -520,18 +542,27 @@ private struct ArenaTacticalSelectionPopup: View {
                                 .lineSpacing(compact ? 1 : 3)
                                 .lineLimit(2)
                                 .minimumScaleFactor(0.58)
+                                .accessibilityIdentifier(showsNextActionPrompt ? "game.next-action.prompt" : "game.tactical.heading")
                         }
 
                         Spacer(minLength: 0)
 
-                        ArenaGameMenu(
-                            store: store,
-                            compact: compact,
-                            onShowLearningMenu: onShowLearningMenu,
-                            onGoHome: onGoHome,
-                            onShowTutorial: onShowTutorial,
-                            onShowOverlayControls: onShowOverlayControls
-                        )
+                        HStack(alignment: .top, spacing: compact ? 7 : 12) {
+                            ArenaTacticalShotClock(
+                                remainingClock: store.remainingClock,
+                                isRunning: store.isClockRunning,
+                                compact: compact
+                            )
+
+                            ArenaGameMenu(
+                                store: store,
+                                compact: compact,
+                                onShowLearningMenu: onShowLearningMenu,
+                                onGoHome: onGoHome,
+                                onShowTutorial: onShowTutorial,
+                                onShowOverlayControls: onShowOverlayControls
+                            )
+                        }
                     }
 
                     HStack(spacing: compact ? 5 : 8) {
@@ -551,30 +582,31 @@ private struct ArenaTacticalSelectionPopup: View {
 
                     Group {
                         if isHandReady {
-                            GeometryReader { cardGeometry in
-                                let spacing = compact ? 6.0 : 11.0
-                                let cardWidth = max(compact ? 92 : 124, (cardGeometry.size.width - (spacing * 4)) / 5)
-
-                                HStack(spacing: spacing) {
-                                    ForEach(store.visibleCards) { card in
-                                        Button {
-                                            store.selectCard(card)
-                                        } label: {
-                                            ArenaTacticalChoiceCard(card: card, compact: compact)
-                                        }
-                                        .buttonStyle(.plain)
-                                        .disabled(!store.canSelectCards)
-                                        .opacity(store.canSelectCards ? 1 : 0.55)
-                                        .accessibilityHint(
-                                            card.revealedRank == nil
-                                                ? L10n.string("game.cardHiddenRating", fallback: "選択後に評価が表示されます。")
-                                                : ""
+                            let spacing = compact ? 6.0 : 11.0
+                            HStack(spacing: spacing) {
+                                ForEach(store.visibleCards) { card in
+                                    Button {
+                                        store.selectCard(card.cardID)
+                                    } label: {
+                                        ArenaTacticalChoiceCard(
+                                            card: card,
+                                            remainingClock: store.remainingClock,
+                                            compact: compact
                                         )
-                                        .frame(width: cardWidth)
                                     }
+                                    .buttonStyle(.plain)
+                                    .disabled(!store.canSelectCards)
+                                    .opacity(store.canSelectCards ? 1 : 0.55)
+                                    .accessibilityHint(
+                                        card.revealedRank == nil
+                                            ? L10n.string("game.cardHiddenRating", fallback: "選択後に評価が表示されます。")
+                                            : ""
+                                    )
+                                    .accessibilityIdentifier("game.tactical.card.\(card.cardID.rawValue)")
+                                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                                 }
-                                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
                             }
+                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
                         } else {
                             VStack(spacing: compact ? 10 : 15) {
                                 ProgressView()
@@ -628,14 +660,57 @@ private struct ArenaTacticalSelectionPopup: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel("戦術を選択")
+        .accessibilityIdentifier("game.tactical.popup")
+    }
+}
+
+private struct ArenaTacticalShotClock: View {
+    let remainingClock: TimeInterval
+    let isRunning: Bool
+    let compact: Bool
+
+    private var isUrgent: Bool { isRunning && remainingClock <= 5 }
+    private var color: Color { isUrgent ? ArenaPalette.alert : ArenaPalette.yellow }
+    private var clockText: String {
+        String(format: remainingClock < 10 ? "%.1f" : "%.0f", remainingClock)
+    }
+
+    var body: some View {
+        VStack(alignment: .trailing, spacing: compact ? 1 : 2) {
+            Text("SHOT CLOCK")
+                .font(.system(size: compact ? 8 : 11, weight: .black, design: .rounded))
+                .tracking(compact ? 0.7 : 1)
+                .foregroundStyle(color)
+                .accessibilityIdentifier("game.tactical.shot-clock")
+            Text(clockText)
+                .font(.system(size: compact ? 26 : 40, weight: .black, design: .monospaced))
+                .monospacedDigit()
+                .foregroundStyle(color)
+                .lineLimit(1)
+                .minimumScaleFactor(0.72)
+            Text(isRunning ? "残り時間" : "戦術選択で開始")
+                .font(.system(size: compact ? 7 : 9, weight: .bold, design: .rounded))
+                .foregroundStyle(ArenaPalette.muted)
+        }
+        .frame(minWidth: compact ? 89 : 132, alignment: .trailing)
+        .padding(.horizontal, compact ? 8 : 12)
+        .padding(.vertical, compact ? 6 : 8)
+        .background(ArenaPalette.black.opacity(0.78), in: RoundedRectangle(cornerRadius: compact ? 9 : 13, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: compact ? 9 : 13, style: .continuous)
+                .stroke(color.opacity(isUrgent ? 0.92 : 0.58), lineWidth: compact ? 1.5 : 2)
+        }
+        .accessibilityElement(children: .contain)
     }
 }
 
 private struct ArenaTacticalChoiceCard: View {
     let card: TacticalCardPresentation
+    let remainingClock: TimeInterval
     let compact: Bool
 
     private var accent: Color { cardAccent(for: card.category) }
+    private var hasEnoughTime: Bool { remainingClock >= card.executionDuration }
 
     var body: some View {
         VStack(spacing: compact ? 5 : 8) {
@@ -663,9 +738,17 @@ private struct ArenaTacticalChoiceCard: View {
 
             Spacer(minLength: 0)
 
-            Text(String(format: "%.1f秒", card.executionDuration))
+            Text("実行 " + String(format: "%.1f秒", card.executionDuration))
                 .font(.system(size: compact ? 10 : 14, weight: .black, design: .monospaced))
                 .foregroundStyle(ArenaPalette.muted)
+
+            if !hasEnoughTime {
+                Text("残り時間不足")
+                    .font(.system(size: compact ? 8 : 10, weight: .black, design: .rounded))
+                    .foregroundStyle(ArenaPalette.alert)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.72)
+            }
 
             Text("この戦術を選ぶ")
                 .font(.system(size: compact ? 9 : 12, weight: .black, design: .rounded))
@@ -682,7 +765,7 @@ private struct ArenaTacticalChoiceCard: View {
         }
         .contentShape(RoundedRectangle(cornerRadius: compact ? 12 : 17, style: .continuous))
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(card.displayNameJP)。\(String(format: "%.1f秒", card.executionDuration))。この戦術を選ぶ")
+        .accessibilityLabel("\(card.displayNameJP)。実行\(String(format: "%.1f秒", card.executionDuration))。\(hasEnoughTime ? "残り時間内に実行できます" : "残り時間が不足しています")。この戦術を選ぶ")
     }
 }
 
@@ -803,14 +886,26 @@ private struct ArenaCourtBoard: View {
 
     var body: some View {
         ZStack {
-            CourtSceneView(state: store.courtState, reducedMotion: reducedMotion)
+            CourtSceneView(state: store.presentedCourtState, reducedMotion: reducedMotion)
                 .clipShape(RoundedRectangle(cornerRadius: compact ? 8 : 11, style: .continuous))
+                .accessibilityIdentifier("game.court")
+
+            if store.isMadeThreeCelebrationVisible {
+                MadeThreeCelebrationAccessibilityStatus()
+            }
         }
         .background(ArenaPalette.black, in: RoundedRectangle(cornerRadius: compact ? 8 : 11, style: .continuous))
         .overlay {
             GeometryReader { geometry in
                 if let feedback = store.outcomeHeroFeedback {
-                    ArenaOutcomeHero(feedback: feedback, compact: compact)
+                    ArenaOutcomeHero(
+                        feedback: feedback,
+                        remainingClock: store.remainingClock,
+                        compact: compact,
+                        showsNextSituationAction: store.isNextSituationConfirmationVisible,
+                        onContinueToNextSituation: store.continueToNextSituation
+                    )
+                        .accessibilityValue(store.lastEvaluation?.cardID.rawValue ?? "")
                         .frame(
                             width: geometry.size.width * (compact ? ArenaMomentLayout.compactWidthRatio : ArenaMomentLayout.regularWidthRatio),
                             height: geometry.size.height * (compact ? ArenaMomentLayout.compactHeightRatio : ArenaMomentLayout.regularHeightRatio)
@@ -818,12 +913,25 @@ private struct ArenaCourtBoard: View {
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
             }
-            .allowsHitTesting(false)
+            .allowsHitTesting(store.isNextSituationConfirmationVisible)
         }
         .overlay {
             RoundedRectangle(cornerRadius: compact ? 8 : 11, style: .continuous)
                 .stroke(ArenaPalette.chromeLine, lineWidth: 1)
         }
+    }
+}
+
+/// Announces the live SpriteKit sequence without placing a second visual on top of it.
+/// The visible release, ball flight, and goal effect remain owned by `CourtScene`.
+private struct MadeThreeCelebrationAccessibilityStatus: View {
+    var body: some View {
+        Text("カニーの3P成功演出中")
+            .font(.system(size: 1))
+            .foregroundStyle(ArenaPalette.white.opacity(0.01))
+            .accessibilityIdentifier("game.made-three.celebration")
+            .accessibilityLabel("カニーの3P成功演出中")
+            .allowsHitTesting(false)
     }
 }
 
@@ -887,8 +995,8 @@ private struct ArenaActionDeck: View {
         Group {
             switch store.phase {
             case .situationPreview:
-                if store.isAutomaticCardRevealPending {
-                    ArenaDeckMessage(message: "次の手札を準備中…", compact: compact)
+                if store.presentationStage == .showingOutcome || store.presentationStage == .awaitingNextSituation {
+                    ArenaDeckMessage(message: "次の局面を確認中…", compact: compact)
                 } else {
                     ArenaPreviewDeck(
                         store: store,
@@ -941,8 +1049,8 @@ private struct ArenaPreviewDeck: View {
             ArenaDeckCTA(
                 title: "カードを開く",
                 detail: "状況を確認して\n手札を選ぼう",
-                enabled: store.canOpenCards,
-                action: store.openCards,
+                enabled: store.canBeginSituationBriefing,
+                action: store.beginSituationBriefing,
                 compact: compact
             )
             .frame(width: compact ? 112 : 164)
@@ -969,7 +1077,7 @@ private struct ArenaDecisionDeck: View {
             ArenaCardRow(compact: compact) {
                 ForEach(store.visibleCards) { card in
                     Button {
-                        store.selectCard(card)
+                        store.selectCard(card.cardID)
                     } label: {
                         ArenaCardFace(
                             title: card.displayNameEN.uppercased(),
@@ -1027,14 +1135,17 @@ private enum ArenaMomentLayout {
 
 private struct ArenaOutcomeHero: View {
     let feedback: TacticalOutcomeFeedback
+    let remainingClock: TimeInterval
     let compact: Bool
+    let showsNextSituationAction: Bool
+    let onContinueToNextSituation: () -> Void
 
     var body: some View {
         VStack(spacing: compact ? 8 : 13) {
             HStack(spacing: compact ? 6 : 9) {
                 Image(systemName: "scope")
                     .font(.system(size: compact ? 13 : 18, weight: .black))
-                Text("DECISION RESULT")
+                Text(feedback.isShotClockViolation ? "SHOT CLOCK" : "DECISION RESULT")
                     .font(.system(size: compact ? 9 : 12, weight: .black, design: .rounded))
                     .tracking(compact ? 1 : 1.5)
                 Spacer(minLength: 0)
@@ -1044,7 +1155,7 @@ private struct ArenaOutcomeHero: View {
             .foregroundStyle(ArenaPalette.white.opacity(0.88))
 
             VStack(spacing: compact ? 2 : 4) {
-                Text("選択の判定")
+                Text(feedback.isShotClockViolation ? "ポゼッション終了" : "選択の判定")
                     .font(.system(size: compact ? 11 : 15, weight: .black, design: .rounded))
                     .foregroundStyle(ArenaPalette.white.opacity(0.72))
 
@@ -1054,6 +1165,16 @@ private struct ArenaOutcomeHero: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.52)
                     .shadow(color: feedback.choiceTone.arenaColor.opacity(0.50), radius: compact ? 8 : 14)
+            }
+
+            if feedback.isShotClockViolation {
+                Text(String(format: "%.1f", max(0, remainingClock)))
+                    .font(.system(size: compact ? 54 : 84, weight: .black, design: .monospaced))
+                    .monospacedDigit()
+                    .foregroundStyle(ArenaPalette.alert)
+                    .lineLimit(1)
+                    .shadow(color: ArenaPalette.alert.opacity(0.48), radius: compact ? 9 : 15)
+                    .accessibilityIdentifier("game.outcome.shot-clock")
             }
 
             Rectangle()
@@ -1077,6 +1198,19 @@ private struct ArenaOutcomeHero: View {
                     .multilineTextAlignment(.center)
                     .lineLimit(compact ? 2 : 1)
                     .minimumScaleFactor(0.68)
+            }
+
+            if showsNextSituationAction {
+                Button(action: onContinueToNextSituation) {
+                    Label("次のシチュエーションを確認", systemImage: "arrow.right.circle.fill")
+                        .font(.system(size: compact ? 12 : 17, weight: .black, design: .rounded))
+                        .foregroundStyle(.black)
+                        .padding(.horizontal, compact ? 15 : 22)
+                        .padding(.vertical, compact ? 10 : 14)
+                        .background(ArenaPalette.yellow, in: RoundedRectangle(cornerRadius: compact ? 11 : 15, style: .continuous))
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("game.outcome.next-situation")
             }
         }
         .padding(compact ? 16 : 25)
@@ -1105,8 +1239,9 @@ private struct ArenaOutcomeHero: View {
                 .shadow(color: feedback.choiceTone.arenaColor.opacity(0.55), radius: compact ? 12 : 20)
         }
         .shadow(color: ArenaPalette.black.opacity(0.72), radius: compact ? 10 : 18, y: 7)
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("選択の判定は\(feedback.choiceLabel)。コートの状況は\(feedback.situationLabel)。\(feedback.situationDetail)")
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("\(feedback.isShotClockViolation ? "ショットクロックが" : "選択の判定は")\(feedback.choiceLabel)。コートの状況は\(feedback.situationLabel)。\(feedback.situationDetail)")
+        .accessibilityIdentifier("game.outcome.hero")
     }
 }
 
@@ -1864,7 +1999,7 @@ private struct HandPreviewPanel: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
             }
 
-            Button(action: store.openCards) {
+            Button(action: store.beginSituationBriefing) {
                 VStack(spacing: 2) {
                     Image(systemName: "rectangle.stack.fill")
                         .font(.system(size: compact ? 16 : 20, weight: .black))
@@ -1876,8 +2011,8 @@ private struct HandPreviewPanel: View {
                 .background(KannyPalette.warmGold, in: RoundedRectangle(cornerRadius: compact ? 13 : 17, style: .continuous))
             }
             .buttonStyle(.plain)
-            .disabled(!store.canOpenCards)
-            .opacity(store.canOpenCards ? 1 : 0.48)
+            .disabled(!store.canBeginSituationBriefing)
+            .opacity(store.canBeginSituationBriefing ? 1 : 0.48)
         }
         .padding(compact ? 11 : 15)
         .background(KannyPalette.navyPanel, in: RoundedRectangle(cornerRadius: compact ? 17 : 22, style: .continuous))
@@ -1977,7 +2112,7 @@ private struct CardDecisionPanel: View {
                 HStack(spacing: compact ? 5 : 8) {
                     ForEach(store.visibleCards) { card in
                         TacticalChoiceCard(card: card, isEnabled: store.canSelectCards, compact: compact) {
-                            store.selectCard(card)
+                            store.selectCard(card.cardID)
                         }
                         .frame(width: cardWidth)
                     }

@@ -38,6 +38,37 @@ struct LearningConcept: Hashable, Identifiable, Sendable {
     let kanaGroup: String
 }
 
+/// The numbered Defense Lab follows the six reference templates, while the
+/// glossary can still contain supporting rotations and outcome-specific variants.
+/// Keeping the ID and preview formation together prevents the library artwork
+/// from drifting away from the playable court diagram.
+struct DefenseTemplateDescriptor: Hashable, Sendable, Identifiable {
+    let conceptID: String
+    let number: Int
+    let previewFormationID: FormationID
+
+    var id: String { conceptID }
+}
+
+enum DefenseTemplateCatalog {
+    static let templates: [DefenseTemplateDescriptor] = [
+        .init(conceptID: "basic_chase", number: 1, previewFormationID: "wide_pin_down"),
+        .init(conceptID: "switch", number: 2, previewFormationID: "relocate_window"),
+        .init(conceptID: "top_lock", number: 3, previewFormationID: "wide_pin_down"),
+        .init(conceptID: "blitz", number: 4, previewFormationID: "backdoor_lane"),
+        .init(conceptID: "ice", number: 5, previewFormationID: "backdoor_lane"),
+        .init(conceptID: "weak_side", number: 6, previewFormationID: "relocate_window")
+    ]
+
+    static var conceptIDs: [String] {
+        templates.map(\.conceptID)
+    }
+
+    static func descriptor(for conceptID: String) -> DefenseTemplateDescriptor? {
+        templates.first(where: { $0.conceptID == conceptID })
+    }
+}
+
 extension LearningConcept {
     /// Gameplay content remains authoritative; the catalog only enriches fields
     /// that the compact glossary schema does not yet carry.
@@ -98,7 +129,7 @@ enum LearningCatalog {
                 detail: "Kannyの進行方向にスクリーンを置き、チェイス役の追走角度をずらしてキャッチの窓を作る。",
                 prerequisites: "コーナーまたはウイングにKanny、スクリーン役が1人必要。",
                 objective: "追走守備の背後ではなく、スクリーンの横でキャッチする。",
-                effective: "ベーシックチェイス、遅れたヘルプ。",
+                effective: "チェイス、遅れたヘルプ。",
                 poor: "強いトップロック、事前スイッチ。",
                 followUps: ["バックドア", "リロケート", "リスクリーン"],
                 responsibilities: [], protects: "", concedes: "", kana: "ハ"
@@ -153,7 +184,29 @@ enum LearningCatalog {
     static var defense: [LearningConcept] {
         [
             concept(
-                id: "top-lock", japanese: "トップロック", english: "Top Lock", kind: .defense,
+                id: "basic_chase", japanese: "チェイス", english: "Chase", kind: .defense,
+                short: "スクリーンを越えてKannyを追走し、最初のキャッチを遅らせる。",
+                detail: "Kannyの担当がスクリーンを追い越し、ヘルプは一歩だけ寄ってロールとカットを確認する基本対応。",
+                prerequisites: "追走役がスクリーンの進行方向を読み、ヘルプ役とリム役が縦のスペースを共有する。",
+                objective: "スクリーン直後のフリーキャッチを与えない。",
+                effective: "ピンダウン、連続するオフボールスクリーン。",
+                poor: "バックドア、追走の背後へ出るリロケート。",
+                followUps: ["バックドア", "リロケート"],
+                responsibilities: ["担当はスクリーンを越えて追走", "ヘルプはカットを一歩だけタグ"], protects: "スクリーン直後の外側キャッチ", concedes: "追走の背後と二次的なリロケート", kana: "タ"
+            ),
+            concept(
+                id: "switch", japanese: "スイッチ", english: "Switch", kind: .defense,
+                short: "スクリーンに対して担当を交換し、追走の遅れをなくす。",
+                detail: "誰がKannyを受け渡すかを明確にし、スクリーンの接触で生まれる遅れを消す守備。",
+                prerequisites: "サイズ差を許容できる組み合わせと、早いコール。",
+                objective: "スクリーンからの自由なキャッチを防ぐ。",
+                effective: "ピンダウン、DHO、ボールスクリーン。",
+                poor: "スリップ、ミスマッチのポスト利用。",
+                followUps: ["スリップ", "Xアウト"],
+                responsibilities: ["スクリーン前にコール", "新しい担当がボールとKannyを確認"], protects: "追走の遅れ", concedes: "サイズや位置のミスマッチ", kana: "サ"
+            ),
+            concept(
+                id: "top_lock", japanese: "トップロック", english: "Top Lock", kind: .defense,
                 short: "スクリーンの上側を先取りし、外側キャッチを消す。",
                 detail: "Kannyがスクリーンを使って外へ出る前に進行線を切り、外側への受け口を狭くする。",
                 prerequisites: "Kannyの動きとスクリーン位置を早く読めること。",
@@ -164,15 +217,37 @@ enum LearningCatalog {
                 responsibilities: ["追走役は外側を先取り", "ヘルプ役はリング方向を埋める"], protects: "外側のキャッチと即時シュート", concedes: "リング側の背後ルート", kana: "タ"
             ),
             concept(
-                id: "switch", japanese: "スイッチ", english: "Switch", kind: .defense,
-                short: "スクリーンに対して担当を交換し、追走の遅れをなくす。",
-                detail: "誰がKannyを受け渡すかを明確にし、スクリーンの接触で生まれる遅れを消す守備。",
-                prerequisites: "サイズ差を許容できる組み合わせと、早いコール。",
-                objective: "スクリーンからの自由なキャッチを防ぐ。",
-                effective: "ピンダウン、DHO、ボールスクリーン。",
-                poor: "スリップ、ミスマッチのポスト利用。",
-                followUps: ["スクラムスイッチ", "Xアウト"],
-                responsibilities: ["スクリーン前にコール", "新しい担当がボールとKannyを確認"], protects: "追走の遅れ", concedes: "サイズや位置のミスマッチ", kana: "サ"
+                id: "blitz", japanese: "ブリッツ", english: "Blitz", kind: .defense,
+                short: "ボールマンへ二人を当て、判断時間を奪う。",
+                detail: "オンボール守備と近いヘルパーで一時的にトラップし、パスの起点を止める積極的な対応。",
+                prerequisites: "二人目がボールマンへ届く距離にいて、残る3人のローテーション順が決まっていること。",
+                objective: "ボールマンの前進と最初のパスを止める。",
+                effective: "予測できるボールスクリーン、遅いゴーストアクション。",
+                poor: "ショートロール、逆サイドへの早い展開。",
+                followUps: ["ショートロール", "逆サイド展開"],
+                responsibilities: ["一人目はボールを横へ追い込む", "二人目は中央への出口を閉じる"], protects: "ボールマンの即時判断", concedes: "ショートロールと遠いサイド", kana: "ハ"
+            ),
+            concept(
+                id: "ice", japanese: "アイス", english: "Ice", kind: .defense,
+                short: "サイドの攻撃を中央へ入れず、ベースライン側に限定する。",
+                detail: "ボールマンをスクリーンの反対側へ誘導し、中央のドライブとスクリーン利用を同時に消す。",
+                prerequisites: "オンボール守備が内側を閉じ、ビッグがベースライン側の侵入を待てること。",
+                objective: "中央のペイント侵入を作らせない。",
+                effective: "右・左スロットから始まるサイドアクション。",
+                poor: "リジェクト、弱サイドへの素早いキックアウト。",
+                followUps: ["リジェクト", "弱サイド3P"],
+                responsibilities: ["オンボール役は中央を閉じる", "リム役はベースライン側を待つ"], protects: "中央のドライブとスクリーン利用", concedes: "リジェクトと弱サイドの外角", kana: "ア"
+            ),
+            concept(
+                id: "weak_side", japanese: "ウィーク", english: "Weak", kind: .defense,
+                short: "弱サイドを低い位置へ寄せ、リング周りを厚く守る。",
+                detail: "ボールから遠い守備者を先にペイントへ寄せ、ロールとカットを複数人で塞ぐローテーション。",
+                prerequisites: "ヘルプの優先順位と、遠い外角を誰が回収するかが明確であること。",
+                objective: "リング周りの人数差を消す。",
+                effective: "バックドア、ペイントへの連続カット。",
+                poor: "弱サイドの追加パス、コーナー3P。",
+                followUps: ["弱サイド3P", "追加パス"],
+                responsibilities: ["低い位置の二人が最初のカットを止める", "最も遠い外角は遅れて回収"], protects: "リング周りのカットとロール", concedes: "弱サイドの外角と追加パス", kana: "ア"
             ),
             concept(
                 id: "low-man-help", japanese: "ローマンヘルプ", english: "Low-man Help", kind: .help,
@@ -208,6 +283,11 @@ enum LearningCatalog {
                 responsibilities: ["最も危険な外側を先に取る", "残る担当を交差して回収"], protects: "ヘルプ後の外角", concedes: "追加パスへの一瞬の遅れ", kana: "ア"
             )
         ]
+    }
+
+    static var defenseTemplates: [LearningConcept] {
+        let byID = Dictionary(uniqueKeysWithValues: defense.map { ($0.id, $0) })
+        return DefenseTemplateCatalog.conceptIDs.compactMap { byID[$0] }
     }
 
     static var glossary: [LearningConcept] {

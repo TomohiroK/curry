@@ -1,7 +1,7 @@
 {
   "manifest": {
     "contentID": "core_first_playable",
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "minimumEngineVersion": "1.0.0",
     "maximumEngineVersion": "1.0.0",
     "assetIDs": [],
@@ -29,7 +29,7 @@
       "displayNameJP": "バックドア・レーン",
       "displayNameEN": "Backdoor Lane",
       "players": [
-        { "id": "kanny", "role": "kanny", "spot": "rim", "facing": "towardBasket" },
+        { "id": "kanny", "role": "kanny", "spot": "restrictedArea", "facing": "towardBasket" },
         { "id": "ball_handler", "role": "primaryBallHandler", "spot": "rightSlot", "facing": "left" },
         { "id": "screener", "role": "screener", "spot": "leftElbow", "facing": "right" },
         { "id": "wing", "role": "wing", "spot": "leftCorner", "facing": "towardBasket" },
@@ -47,6 +47,102 @@
         { "id": "wing", "role": "wing", "spot": "rightCorner", "facing": "towardBasket" },
         { "id": "big", "role": "big", "spot": "rightBlock", "facing": "towardBasket" }
       ]
+    },
+    {
+      "id": "screen_loaded",
+      "displayNameJP": "スクリーン詰まり",
+      "displayNameEN": "Screen Loaded",
+      "players": [
+        { "id": "kanny", "role": "kanny", "spot": "rightWing", "facing": "towardBasket" },
+        { "id": "ball_handler", "role": "primaryBallHandler", "spot": "top", "facing": "left" },
+        { "id": "screener", "role": "screener", "spot": "rightElbow", "facing": "right" },
+        { "id": "wing", "role": "wing", "spot": "leftCorner", "facing": "towardBasket" },
+        { "id": "big", "role": "big", "spot": "leftBlock", "facing": "towardBasket" }
+      ]
+    },
+    {
+      "id": "curl_denied",
+      "displayNameJP": "カール封鎖",
+      "displayNameEN": "Curl Denied",
+      "players": [
+        { "id": "kanny", "role": "kanny", "spot": "leftWing", "facing": "towardBasket" },
+        { "id": "ball_handler", "role": "primaryBallHandler", "spot": "rightSlot", "facing": "left" },
+        { "id": "screener", "role": "screener", "spot": "rightScreenPoint", "facing": "right" },
+        { "id": "wing", "role": "wing", "spot": "rightCorner", "facing": "towardBasket" },
+        { "id": "big", "role": "big", "spot": "leftBlock", "facing": "towardBasket" }
+      ]
+    },
+    {
+      "id": "hold_reset",
+      "displayNameJP": "停滞リセット",
+      "displayNameEN": "Stalled Reset",
+      "players": [
+        { "id": "kanny", "role": "kanny", "spot": "rightCorner", "facing": "towardBasket" },
+        { "id": "ball_handler", "role": "primaryBallHandler", "spot": "top", "facing": "left" },
+        { "id": "screener", "role": "screener", "spot": "leftScreenPoint", "facing": "right" },
+        { "id": "wing", "role": "wing", "spot": "rightWing", "facing": "towardBasket" },
+        { "id": "big", "role": "big", "spot": "leftBlock", "facing": "towardBasket" }
+      ]
+    },
+    {
+      "id": "ice_side",
+      "displayNameJP": "サイド封鎖",
+      "displayNameEN": "Side Ice",
+      "players": [
+        { "id": "kanny", "role": "kanny", "spot": "rightWing", "facing": "towardBasket" },
+        { "id": "ball_handler", "role": "primaryBallHandler", "spot": "leftSlot", "facing": "left" },
+        { "id": "screener", "role": "screener", "spot": "leftScreenPoint", "facing": "right" },
+        { "id": "wing", "role": "wing", "spot": "rightCorner", "facing": "towardBasket" },
+        { "id": "big", "role": "big", "spot": "rightBlock", "facing": "towardBasket" }
+      ]
+    },
+    {
+      "id": "rescreen_switch",
+      "displayNameJP": "リスクリーン後",
+      "displayNameEN": "After the Re-screen",
+      "players": [
+        { "id": "kanny", "role": "kanny", "spot": "leftWing", "facing": "towardBasket" },
+        { "id": "ball_handler", "role": "primaryBallHandler", "spot": "top", "facing": "left" },
+        { "id": "screener", "role": "screener", "spot": "leftScreenPoint", "facing": "right" },
+        { "id": "wing", "role": "wing", "spot": "rightCorner", "facing": "towardBasket" },
+        { "id": "big", "role": "big", "spot": "leftBlock", "facing": "towardBasket" }
+      ]
+    },
+    {
+      "id": "flare_help",
+      "displayNameJP": "フレアを読まれた",
+      "displayNameEN": "Flare Read",
+      "players": [
+        { "id": "kanny", "role": "kanny", "spot": "rightCorner", "facing": "towardBasket" },
+        { "id": "ball_handler", "role": "primaryBallHandler", "spot": "leftSlot", "facing": "left" },
+        { "id": "screener", "role": "screener", "spot": "rightElbow", "facing": "right" },
+        { "id": "wing", "role": "wing", "spot": "leftWing", "facing": "towardBasket" },
+        { "id": "big", "role": "big", "spot": "leftBlock", "facing": "towardBasket" }
+      ]
+    },
+    {
+      "id": "hold_ice",
+      "displayNameJP": "ホールド圧力",
+      "displayNameEN": "Hold Pressure",
+      "players": [
+        { "id": "kanny", "role": "kanny", "spot": "leftCorner", "facing": "towardBasket" },
+        { "id": "ball_handler", "role": "primaryBallHandler", "spot": "rightSlot", "facing": "left" },
+        { "id": "screener", "role": "screener", "spot": "rightScreenPoint", "facing": "right" },
+        { "id": "wing", "role": "wing", "spot": "leftWing", "facing": "towardBasket" },
+        { "id": "big", "role": "big", "spot": "leftBlock", "facing": "towardBasket" }
+      ]
+    },
+    {
+      "id": "ghost_blitz",
+      "displayNameJP": "ゴーストを潰された",
+      "displayNameEN": "Ghost Blitzed",
+      "players": [
+        { "id": "kanny", "role": "kanny", "spot": "rightWing", "facing": "towardBasket" },
+        { "id": "ball_handler", "role": "primaryBallHandler", "spot": "top", "facing": "left" },
+        { "id": "screener", "role": "screener", "spot": "leftElbow", "facing": "right" },
+        { "id": "wing", "role": "wing", "spot": "rightCorner", "facing": "towardBasket" },
+        { "id": "big", "role": "big", "spot": "rightBlock", "facing": "towardBasket" }
+      ]
     }
   ],
   "cards": [
@@ -56,8 +152,8 @@
       "displayNameEN": "Backdoor",
       "category": "backdoor",
       "purposeTags": ["backdoor"],
-      "legalFormationIDs": ["wide_pin_down"],
-      "requiredStateTags": ["top_lock_pressure"],
+      "legalFormationIDs": ["wide_pin_down", "relocate_window", "curl_denied", "ice_side", "flare_help", "ghost_blitz"],
+      "requiredStateTags": [],
       "forbiddenStateTags": [],
       "requiredRoles": ["kanny", "primaryBallHandler"],
       "vulnerableToTags": ["ball_deny"],
@@ -73,8 +169,8 @@
       "displayNameEN": "Pin Down",
       "category": "pinDown",
       "purposeTags": ["pin_down", "front_cut"],
-      "legalFormationIDs": ["wide_pin_down"],
-      "requiredStateTags": ["screen_available"],
+      "legalFormationIDs": ["wide_pin_down", "screen_loaded", "hold_reset", "rescreen_switch", "hold_ice"],
+      "requiredStateTags": [],
       "forbiddenStateTags": [],
       "requiredRoles": ["kanny", "screener"],
       "vulnerableToTags": ["top_lock"],
@@ -90,7 +186,7 @@
       "displayNameEN": "Curl",
       "category": "curl",
       "purposeTags": ["curl"],
-      "legalFormationIDs": ["wide_pin_down", "relocate_window"],
+      "legalFormationIDs": ["wide_pin_down", "relocate_window", "screen_loaded", "curl_denied", "hold_reset", "ice_side", "rescreen_switch", "flare_help", "hold_ice", "ghost_blitz"],
       "requiredStateTags": [],
       "forbiddenStateTags": [],
       "requiredRoles": ["kanny", "screener"],
@@ -107,7 +203,7 @@
       "displayNameEN": "Hold",
       "category": "hold",
       "purposeTags": ["hold"],
-      "legalFormationIDs": ["wide_pin_down", "backdoor_lane", "relocate_window"],
+      "legalFormationIDs": ["wide_pin_down", "backdoor_lane", "relocate_window", "screen_loaded", "curl_denied", "hold_reset", "ice_side", "rescreen_switch", "flare_help", "hold_ice", "ghost_blitz"],
       "requiredStateTags": [],
       "forbiddenStateTags": [],
       "requiredRoles": ["primaryBallHandler"],
@@ -124,7 +220,7 @@
       "displayNameEN": "Straight Cut",
       "category": "straightCut",
       "purposeTags": ["front_cut"],
-      "legalFormationIDs": ["wide_pin_down", "relocate_window"],
+      "legalFormationIDs": ["wide_pin_down", "relocate_window", "screen_loaded", "curl_denied", "hold_reset", "ice_side", "rescreen_switch", "flare_help", "hold_ice", "ghost_blitz"],
       "requiredStateTags": [],
       "forbiddenStateTags": [],
       "requiredRoles": ["kanny", "primaryBallHandler"],
@@ -141,7 +237,7 @@
       "displayNameEN": "Relocate",
       "category": "relocate",
       "purposeTags": ["relocate"],
-      "legalFormationIDs": ["backdoor_lane", "relocate_window"],
+      "legalFormationIDs": ["backdoor_lane", "relocate_window", "screen_loaded", "curl_denied", "hold_reset", "ice_side", "rescreen_switch", "flare_help", "hold_ice", "ghost_blitz"],
       "requiredStateTags": [],
       "forbiddenStateTags": [],
       "requiredRoles": ["kanny", "primaryBallHandler"],
@@ -158,8 +254,8 @@
       "displayNameEN": "Re-screen",
       "category": "reScreen",
       "purposeTags": ["re_screen"],
-      "legalFormationIDs": ["backdoor_lane"],
-      "requiredStateTags": ["screen_available"],
+      "legalFormationIDs": ["backdoor_lane", "ice_side", "hold_ice"],
+      "requiredStateTags": [],
       "forbiddenStateTags": [],
       "requiredRoles": ["kanny", "screener"],
       "vulnerableToTags": ["pre_switch"],
@@ -175,7 +271,7 @@
       "displayNameEN": "Flare",
       "category": "flare",
       "purposeTags": ["flare"],
-      "legalFormationIDs": ["backdoor_lane", "relocate_window"],
+      "legalFormationIDs": ["backdoor_lane", "relocate_window", "screen_loaded", "curl_denied", "hold_reset", "ice_side", "rescreen_switch", "flare_help", "hold_ice", "ghost_blitz"],
       "requiredStateTags": [],
       "forbiddenStateTags": [],
       "requiredRoles": ["kanny", "screener"],
@@ -192,8 +288,8 @@
       "displayNameEN": "Ghost Screen",
       "category": "ghostScreen",
       "purposeTags": ["ghost"],
-      "legalFormationIDs": ["backdoor_lane"],
-      "requiredStateTags": ["screen_available"],
+      "legalFormationIDs": ["backdoor_lane", "curl_denied", "hold_reset", "flare_help", "hold_ice", "ghost_blitz"],
+      "requiredStateTags": [],
       "forbiddenStateTags": [],
       "requiredRoles": ["screener", "primaryBallHandler"],
       "vulnerableToTags": ["switch_ready"],
@@ -210,14 +306,60 @@
       "displayNameJP": "フラット",
       "displayNameEN": "Flat",
       "family": "flat",
-      "compatibleFormationIDs": ["wide_pin_down", "backdoor_lane", "relocate_window"],
-    "assignments": [
-      { "id": "flat_kanny", "defenderRole": "pointOfAttackDefender", "spot": "leftCorner", "facing": "towardBasket", "responsibilityTags": ["contain"] },
-      { "id": "flat_ball", "defenderRole": "pointOfAttackDefender", "spot": "top", "facing": "awayFromBasket", "responsibilityTags": ["ball"] },
-      { "id": "flat_helper", "defenderRole": "helperDefender", "spot": "leftBlock", "facing": "towardBasket", "responsibilityTags": ["help"] },
-      { "id": "flat_wing", "defenderRole": "helperDefender", "spot": "rightWing", "facing": "left", "responsibilityTags": ["stay_home"] },
-      { "id": "flat_rim", "defenderRole": "rimProtector", "spot": "rim", "facing": "awayFromBasket", "responsibilityTags": ["rim"] }
-    ],
+      "compatibleFormationIDs": ["wide_pin_down", "backdoor_lane", "relocate_window", "hold_reset"],
+      "assignments": [
+        { "id": "flat_kanny", "defenderRole": "pointOfAttackDefender", "responsibilityTags": ["contain"] },
+        { "id": "flat_ball", "defenderRole": "pointOfAttackDefender", "responsibilityTags": ["ball"] },
+        { "id": "flat_helper", "defenderRole": "helperDefender", "responsibilityTags": ["help"] },
+        { "id": "flat_wing", "defenderRole": "helperDefender", "responsibilityTags": ["stay_home"] },
+        { "id": "flat_rim", "defenderRole": "rimProtector", "responsibilityTags": ["rim"] }
+      ],
+      "courtDiagrams": [
+        {
+          "formationID": "wide_pin_down",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "flat_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.82, "y": 0.15 } },
+            { "assignmentID": "flat_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.27 } },
+            { "assignmentID": "flat_helper", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.59, "y": 0.48 } },
+            { "assignmentID": "flat_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.25, "y": 0.51 } },
+            { "assignmentID": "flat_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.47, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "backdoor_lane",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "flat_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.45, "y": 0.63 } },
+            { "assignmentID": "flat_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.62, "y": 0.39 } },
+            { "assignmentID": "flat_helper", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.35, "y": 0.62 } },
+            { "assignmentID": "flat_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.19, "y": 0.16 } },
+            { "assignmentID": "flat_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.62, "y": 0.62 } }
+          ]
+        },
+        {
+          "formationID": "relocate_window",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "flat_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.27, "y": 0.50 } },
+            { "assignmentID": "flat_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.27 } },
+            { "assignmentID": "flat_helper", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.42, "y": 0.48 } },
+            { "assignmentID": "flat_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.81, "y": 0.16 } },
+            { "assignmentID": "flat_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.58, "y": 0.64 } }
+          ]
+        },
+        {
+          "formationID": "hold_reset",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "flat_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.78, "y": 0.18 } },
+            { "assignmentID": "flat_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.28 } },
+            { "assignmentID": "flat_helper", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.44, "y": 0.49 } },
+            { "assignmentID": "flat_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.72, "y": 0.52 } },
+            { "assignmentID": "flat_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.45, "y": 0.63 } }
+          ]
+        }
+      ],
       "protectedTags": [],
       "concededTags": ["backdoor", "relocate", "flare"],
       "predictionResponseRules": [],
@@ -228,18 +370,141 @@
     },
     {
       "id": "basic_chase",
-      "displayNameJP": "ベーシックチェイス",
-      "displayNameEN": "Basic Chase",
+      "displayNameJP": "チェイス",
+      "displayNameEN": "Chase",
       "family": "basicChase",
-      "compatibleFormationIDs": ["wide_pin_down", "backdoor_lane", "relocate_window"],
-    "assignments": [
-      { "id": "chase_kanny", "defenderRole": "pointOfAttackDefender", "spot": "leftWing", "facing": "towardBasket", "responsibilityTags": ["chase"] },
-      { "id": "chase_ball", "defenderRole": "pointOfAttackDefender", "spot": "top", "facing": "awayFromBasket", "responsibilityTags": ["ball"] },
-      { "id": "chase_helper", "defenderRole": "helperDefender", "spot": "leftBlock", "facing": "towardBasket", "responsibilityTags": ["tag"] },
-      { "id": "chase_wing", "defenderRole": "helperDefender", "spot": "rightWing", "facing": "left", "responsibilityTags": ["stay_home"] },
-      { "id": "chase_rim", "defenderRole": "rimProtector", "spot": "rim", "facing": "awayFromBasket", "responsibilityTags": ["rim"] }
-    ],
-      "protectedTags": ["curl"],
+      "compatibleFormationIDs": ["wide_pin_down", "backdoor_lane", "relocate_window", "screen_loaded", "curl_denied", "hold_reset", "ice_side", "rescreen_switch", "flare_help", "hold_ice", "ghost_blitz"],
+      "assignments": [
+        { "id": "chase_kanny", "defenderRole": "pointOfAttackDefender", "responsibilityTags": ["chase"] },
+        { "id": "chase_ball", "defenderRole": "pointOfAttackDefender", "responsibilityTags": ["ball"] },
+        { "id": "chase_helper", "defenderRole": "helperDefender", "responsibilityTags": ["tag"] },
+        { "id": "chase_wing", "defenderRole": "helperDefender", "responsibilityTags": ["stay_home"] },
+        { "id": "chase_rim", "defenderRole": "rimProtector", "responsibilityTags": ["rim"] }
+      ],
+      "courtDiagrams": [
+        {
+          "formationID": "wide_pin_down",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "chase_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.76, "y": 0.20 } },
+            { "assignmentID": "chase_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.27 } },
+            { "assignmentID": "chase_helper", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.52, "y": 0.49 } },
+            { "assignmentID": "chase_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.25, "y": 0.51 } },
+            { "assignmentID": "chase_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.48, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "backdoor_lane",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "chase_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.43, "y": 0.57 } },
+            { "assignmentID": "chase_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.62, "y": 0.39 } },
+            { "assignmentID": "chase_helper", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.31, "y": 0.52 } },
+            { "assignmentID": "chase_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.19, "y": 0.16 } },
+            { "assignmentID": "chase_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.62, "y": 0.62 } }
+          ]
+        },
+        {
+          "formationID": "relocate_window",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "chase_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.14, "y": 0.53 } },
+            { "assignmentID": "chase_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.27 } },
+            { "assignmentID": "chase_helper", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.42, "y": 0.49 } },
+            { "assignmentID": "chase_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.81, "y": 0.16 } },
+            { "assignmentID": "chase_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.58, "y": 0.64 } }
+          ]
+        },
+        {
+          "formationID": "screen_loaded",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "chase_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.71, "y": 0.47 } },
+            { "assignmentID": "chase_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.28 } },
+            { "assignmentID": "chase_helper", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.51 } },
+            { "assignmentID": "chase_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.22, "y": 0.18 } },
+            { "assignmentID": "chase_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.45, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "curl_denied",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "chase_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.29, "y": 0.47 } },
+            { "assignmentID": "chase_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.59, "y": 0.39 } },
+            { "assignmentID": "chase_helper", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.49 } },
+            { "assignmentID": "chase_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.78, "y": 0.18 } },
+            { "assignmentID": "chase_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.45, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "hold_reset",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "chase_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.78, "y": 0.18 } },
+            { "assignmentID": "chase_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.28 } },
+            { "assignmentID": "chase_helper", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.44, "y": 0.49 } },
+            { "assignmentID": "chase_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.72, "y": 0.52 } },
+            { "assignmentID": "chase_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.45, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "ice_side",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "chase_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.71, "y": 0.47 } },
+            { "assignmentID": "chase_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.41, "y": 0.39 } },
+            { "assignmentID": "chase_helper", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.44, "y": 0.49 } },
+            { "assignmentID": "chase_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.78, "y": 0.18 } },
+            { "assignmentID": "chase_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "rescreen_switch",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "chase_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.29, "y": 0.47 } },
+            { "assignmentID": "chase_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.28 } },
+            { "assignmentID": "chase_helper", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.44, "y": 0.49 } },
+            { "assignmentID": "chase_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.78, "y": 0.18 } },
+            { "assignmentID": "chase_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "flare_help",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "chase_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.78, "y": 0.18 } },
+            { "assignmentID": "chase_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.41, "y": 0.39 } },
+            { "assignmentID": "chase_helper", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.51 } },
+            { "assignmentID": "chase_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.28, "y": 0.52 } },
+            { "assignmentID": "chase_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.45, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "hold_ice",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "chase_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.22, "y": 0.18 } },
+            { "assignmentID": "chase_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.59, "y": 0.39 } },
+            { "assignmentID": "chase_helper", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.49 } },
+            { "assignmentID": "chase_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.28, "y": 0.52 } },
+            { "assignmentID": "chase_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.45, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "ghost_blitz",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "chase_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.71, "y": 0.47 } },
+            { "assignmentID": "chase_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.28 } },
+            { "assignmentID": "chase_helper", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.44, "y": 0.51 } },
+            { "assignmentID": "chase_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.78, "y": 0.18 } },
+            { "assignmentID": "chase_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.63 } }
+          ]
+        }
+      ],
+      "protectedTags": [],
       "concededTags": ["backdoor", "relocate"],
       "predictionResponseRules": [],
       "glossaryEntryID": "basic_chase",
@@ -248,18 +513,65 @@
       "iconAssetID": null
     },
     {
+      "id": "backdoor_late_recovery",
+      "displayNameJP": "遅れたリカバリー",
+      "displayNameEN": "Late Recovery",
+      "family": "basicChase",
+      "compatibleFormationIDs": ["backdoor_lane"],
+      "assignments": [
+        { "id": "late_recovery_kanny", "defenderRole": "pointOfAttackDefender", "responsibilityTags": ["trail"] },
+        { "id": "late_recovery_ball", "defenderRole": "pointOfAttackDefender", "responsibilityTags": ["ball"] },
+        { "id": "late_recovery_helper", "defenderRole": "helperDefender", "responsibilityTags": ["late_help"] },
+        { "id": "late_recovery_wing", "defenderRole": "helperDefender", "responsibilityTags": ["stay_home"] },
+        { "id": "late_recovery_rim", "defenderRole": "rimProtector", "responsibilityTags": ["rim"] }
+      ],
+      "courtDiagrams": [
+        {
+          "formationID": "backdoor_lane",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "late_recovery_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.43, "y": 0.53 } },
+            { "assignmentID": "late_recovery_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.64, "y": 0.40 } },
+            { "assignmentID": "late_recovery_helper", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.31, "y": 0.59 } },
+            { "assignmentID": "late_recovery_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.20, "y": 0.16 } },
+            { "assignmentID": "late_recovery_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.61, "y": 0.64 } }
+          ]
+        }
+      ],
+      "protectedTags": ["curl"],
+      "concededTags": ["backdoor", "relocate"],
+      "predictionResponseRules": [],
+      "glossaryEntryID": "backdoor_late_recovery",
+      "basePatternID": "basic_chase",
+      "meaningfulDifference": "The Kanny defender trails the cut and the rim defender arrives late.",
+      "iconAssetID": null
+    },
+    {
       "id": "top_lock",
       "displayNameJP": "トップロック",
       "displayNameEN": "Top Lock",
       "family": "topLock",
       "compatibleFormationIDs": ["wide_pin_down"],
-    "assignments": [
-      { "id": "top_lock_kanny", "defenderRole": "pointOfAttackDefender", "spot": "leftWing", "facing": "towardBasket", "responsibilityTags": ["top_lock", "deny"] },
-      { "id": "top_lock_ball", "defenderRole": "pointOfAttackDefender", "spot": "top", "facing": "awayFromBasket", "responsibilityTags": ["ball"] },
-      { "id": "top_lock_helper", "defenderRole": "helperDefender", "spot": "leftBlock", "facing": "towardBasket", "responsibilityTags": ["low_man"] },
-      { "id": "top_lock_wing", "defenderRole": "helperDefender", "spot": "rightWing", "facing": "left", "responsibilityTags": ["x_out_ready"] },
-      { "id": "top_lock_rim", "defenderRole": "rimProtector", "spot": "rim", "facing": "awayFromBasket", "responsibilityTags": ["rim"] }
-    ],
+      "assignments": [
+        { "id": "top_lock_kanny", "defenderRole": "pointOfAttackDefender", "responsibilityTags": ["top_lock", "deny"] },
+        { "id": "top_lock_ball", "defenderRole": "pointOfAttackDefender", "responsibilityTags": ["ball"] },
+        { "id": "top_lock_helper", "defenderRole": "helperDefender", "responsibilityTags": ["low_man"] },
+        { "id": "top_lock_wing", "defenderRole": "helperDefender", "responsibilityTags": ["x_out_ready"] },
+        { "id": "top_lock_rim", "defenderRole": "rimProtector", "responsibilityTags": ["rim"] }
+      ],
+      "courtDiagrams": [
+        {
+          "formationID": "wide_pin_down",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "top_lock_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.81, "y": 0.20 } },
+            { "assignmentID": "top_lock_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.27 } },
+            { "assignmentID": "top_lock_helper", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.58, "y": 0.49 } },
+            { "assignmentID": "top_lock_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.25, "y": 0.51 } },
+            { "assignmentID": "top_lock_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.47, "y": 0.63 } }
+          ]
+        }
+      ],
       "protectedTags": ["pin_down", "front_cut", "top_lock"],
       "concededTags": ["backdoor"],
       "predictionResponseRules": [],
@@ -274,13 +586,26 @@
       "displayNameEN": "Top Lock + Low-Man Help",
       "family": "topLock",
       "compatibleFormationIDs": ["wide_pin_down"],
-    "assignments": [
-      { "id": "top_low_kanny", "defenderRole": "pointOfAttackDefender", "spot": "leftWing", "facing": "towardBasket", "responsibilityTags": ["top_lock", "deny"] },
-      { "id": "top_low_ball", "defenderRole": "pointOfAttackDefender", "spot": "top", "facing": "awayFromBasket", "responsibilityTags": ["ball"] },
-      { "id": "top_low_helper", "defenderRole": "helperDefender", "spot": "leftDunker", "facing": "towardBasket", "responsibilityTags": ["low_man", "backdoor_help"] },
-      { "id": "top_low_wing", "defenderRole": "helperDefender", "spot": "rightWing", "facing": "left", "responsibilityTags": ["x_out_ready"] },
-      { "id": "top_low_rim", "defenderRole": "rimProtector", "spot": "rim", "facing": "awayFromBasket", "responsibilityTags": ["rim"] }
-    ],
+      "assignments": [
+        { "id": "top_low_kanny", "defenderRole": "pointOfAttackDefender", "responsibilityTags": ["top_lock", "deny"] },
+        { "id": "top_low_ball", "defenderRole": "pointOfAttackDefender", "responsibilityTags": ["ball"] },
+        { "id": "top_low_helper", "defenderRole": "helperDefender", "responsibilityTags": ["low_man", "backdoor_help"] },
+        { "id": "top_low_wing", "defenderRole": "helperDefender", "responsibilityTags": ["x_out_ready"] },
+        { "id": "top_low_rim", "defenderRole": "rimProtector", "responsibilityTags": ["rim"] }
+      ],
+      "courtDiagrams": [
+        {
+          "formationID": "wide_pin_down",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "top_low_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.81, "y": 0.20 } },
+            { "assignmentID": "top_low_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.27 } },
+            { "assignmentID": "top_low_helper", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.48, "y": 0.52 } },
+            { "assignmentID": "top_low_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.25, "y": 0.51 } },
+            { "assignmentID": "top_low_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.55, "y": 0.60 } }
+          ]
+        }
+      ],
       "protectedTags": ["pin_down", "front_cut", "low_man"],
       "concededTags": ["backdoor"],
       "predictionResponseRules": [],
@@ -294,14 +619,38 @@
       "displayNameJP": "ローマンヘルプ・ロード",
       "displayNameEN": "Loaded Low-Man Help",
       "family": "lowManHelp",
-      "compatibleFormationIDs": ["backdoor_lane"],
-    "assignments": [
-      { "id": "loaded_kanny", "defenderRole": "pointOfAttackDefender", "spot": "leftDunker", "facing": "towardBasket", "responsibilityTags": ["deny", "backdoor"] },
-      { "id": "loaded_ball", "defenderRole": "pointOfAttackDefender", "spot": "top", "facing": "awayFromBasket", "responsibilityTags": ["ball"] },
-      { "id": "loaded_helper", "defenderRole": "helperDefender", "spot": "rim", "facing": "awayFromBasket", "responsibilityTags": ["low_man", "loaded_help"] },
-      { "id": "loaded_wing", "defenderRole": "helperDefender", "spot": "rightWing", "facing": "left", "responsibilityTags": ["x_out_ready"] },
-      { "id": "loaded_big", "defenderRole": "rimProtector", "spot": "rightBlock", "facing": "towardBasket", "responsibilityTags": ["rim"] }
-    ],
+      "compatibleFormationIDs": ["backdoor_lane", "screen_loaded"],
+      "assignments": [
+        { "id": "loaded_kanny", "defenderRole": "pointOfAttackDefender", "responsibilityTags": ["deny", "backdoor"] },
+        { "id": "loaded_ball", "defenderRole": "pointOfAttackDefender", "responsibilityTags": ["ball"] },
+        { "id": "loaded_helper", "defenderRole": "helperDefender", "responsibilityTags": ["low_man", "loaded_help"] },
+        { "id": "loaded_wing", "defenderRole": "helperDefender", "responsibilityTags": ["x_out_ready"] },
+        { "id": "loaded_big", "defenderRole": "rimProtector", "responsibilityTags": ["rim"] }
+      ],
+      "courtDiagrams": [
+        {
+          "formationID": "backdoor_lane",
+          "concededRoles": ["wing"],
+          "placements": [
+            { "assignmentID": "loaded_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.44, "y": 0.62 } },
+            { "assignmentID": "loaded_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.62, "y": 0.39 } },
+            { "assignmentID": "loaded_helper", "targetRole": "kanny", "coverageKind": "doubleTeam", "isPrimaryCoverage": false, "position": { "x": 0.54, "y": 0.57 } },
+            { "assignmentID": "loaded_wing", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.33, "y": 0.55 } },
+            { "assignmentID": "loaded_big", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.61, "y": 0.64 } }
+          ]
+        },
+        {
+          "formationID": "screen_loaded",
+          "concededRoles": ["wing"],
+          "placements": [
+            { "assignmentID": "loaded_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.71, "y": 0.47 } },
+            { "assignmentID": "loaded_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.28 } },
+            { "assignmentID": "loaded_helper", "targetRole": "kanny", "coverageKind": "doubleTeam", "isPrimaryCoverage": false, "position": { "x": 0.76, "y": 0.53 } },
+            { "assignmentID": "loaded_wing", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.51 } },
+            { "assignmentID": "loaded_big", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.45, "y": 0.63 } }
+          ]
+        }
+      ],
       "protectedTags": ["backdoor", "low_man"],
       "concededTags": ["relocate", "flare"],
       "predictionResponseRules": [],
@@ -311,18 +660,65 @@
       "iconAssetID": null
     },
     {
+      "id": "late_closeout",
+      "displayNameJP": "遅れたクローズアウト",
+      "displayNameEN": "Late Closeout",
+      "family": "basicChase",
+      "compatibleFormationIDs": ["relocate_window"],
+      "assignments": [
+        { "id": "late_closeout_kanny", "defenderRole": "pointOfAttackDefender", "responsibilityTags": ["late_closeout"] },
+        { "id": "late_closeout_ball", "defenderRole": "pointOfAttackDefender", "responsibilityTags": ["ball"] },
+        { "id": "late_closeout_helper", "defenderRole": "helperDefender", "responsibilityTags": ["recover"] },
+        { "id": "late_closeout_wing", "defenderRole": "helperDefender", "responsibilityTags": ["stay_home"] },
+        { "id": "late_closeout_rim", "defenderRole": "rimProtector", "responsibilityTags": ["rim"] }
+      ],
+      "courtDiagrams": [
+        {
+          "formationID": "relocate_window",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "late_closeout_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.33, "y": 0.41 } },
+            { "assignmentID": "late_closeout_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.27 } },
+            { "assignmentID": "late_closeout_helper", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.44, "y": 0.50 } },
+            { "assignmentID": "late_closeout_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.81, "y": 0.16 } },
+            { "assignmentID": "late_closeout_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.58, "y": 0.64 } }
+          ]
+        }
+      ],
+      "protectedTags": [],
+      "concededTags": ["relocate", "flare"],
+      "predictionResponseRules": [],
+      "glossaryEntryID": "late_closeout",
+      "basePatternID": "basic_chase",
+      "meaningfulDifference": "The Kanny defender arrives from inside the court and must close out late.",
+      "iconAssetID": null
+    },
+    {
       "id": "switch_ready",
       "displayNameJP": "スイッチ準備",
       "displayNameEN": "Switch Ready",
       "family": "preSwitch",
       "compatibleFormationIDs": ["relocate_window"],
-    "assignments": [
-      { "id": "switch_kanny", "defenderRole": "pointOfAttackDefender", "spot": "rightWing", "facing": "towardBasket", "responsibilityTags": ["switch_ready"] },
-      { "id": "switch_ball", "defenderRole": "pointOfAttackDefender", "spot": "top", "facing": "awayFromBasket", "responsibilityTags": ["ball"] },
-      { "id": "switch_helper", "defenderRole": "helperDefender", "spot": "rightSlot", "facing": "left", "responsibilityTags": ["pre_switch"] },
-      { "id": "switch_wing", "defenderRole": "helperDefender", "spot": "leftWing", "facing": "right", "responsibilityTags": ["help"] },
-      { "id": "switch_rim", "defenderRole": "rimProtector", "spot": "rim", "facing": "awayFromBasket", "responsibilityTags": ["rim"] }
-    ],
+      "assignments": [
+        { "id": "switch_kanny", "defenderRole": "pointOfAttackDefender", "responsibilityTags": ["switch_ready"] },
+        { "id": "switch_ball", "defenderRole": "pointOfAttackDefender", "responsibilityTags": ["ball"] },
+        { "id": "switch_helper", "defenderRole": "helperDefender", "responsibilityTags": ["pre_switch"] },
+        { "id": "switch_wing", "defenderRole": "helperDefender", "responsibilityTags": ["help"] },
+        { "id": "switch_rim", "defenderRole": "rimProtector", "responsibilityTags": ["rim"] }
+      ],
+      "courtDiagrams": [
+        {
+          "formationID": "relocate_window",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "switch_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.30, "y": 0.40 } },
+            { "assignmentID": "switch_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.27 } },
+            { "assignmentID": "switch_helper", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.30, "y": 0.52 } },
+            { "assignmentID": "switch_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.81, "y": 0.16 } },
+            { "assignmentID": "switch_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.58, "y": 0.64 } }
+          ]
+        }
+      ],
       "protectedTags": ["relocate", "switch_ready"],
       "concededTags": ["flare"],
       "predictionResponseRules": [],
@@ -336,14 +732,38 @@
       "displayNameJP": "フェイスガード",
       "displayNameEN": "Face Guard",
       "family": "faceGuard",
-      "compatibleFormationIDs": ["backdoor_lane"],
-    "assignments": [
-      { "id": "face_kanny", "defenderRole": "pointOfAttackDefender", "spot": "leftBlock", "facing": "towardBasket", "responsibilityTags": ["face_guard", "deny"] },
-      { "id": "face_ball", "defenderRole": "pointOfAttackDefender", "spot": "top", "facing": "awayFromBasket", "responsibilityTags": ["ball"] },
-      { "id": "face_helper", "defenderRole": "helperDefender", "spot": "leftDunker", "facing": "towardBasket", "responsibilityTags": ["help"] },
-      { "id": "face_wing", "defenderRole": "helperDefender", "spot": "rightWing", "facing": "left", "responsibilityTags": ["stay_home"] },
-      { "id": "face_rim", "defenderRole": "rimProtector", "spot": "rim", "facing": "awayFromBasket", "responsibilityTags": ["rim"] }
-    ],
+      "compatibleFormationIDs": ["backdoor_lane", "curl_denied"],
+      "assignments": [
+        { "id": "face_kanny", "defenderRole": "pointOfAttackDefender", "responsibilityTags": ["face_guard", "deny"] },
+        { "id": "face_ball", "defenderRole": "pointOfAttackDefender", "responsibilityTags": ["ball"] },
+        { "id": "face_helper", "defenderRole": "helperDefender", "responsibilityTags": ["help"] },
+        { "id": "face_wing", "defenderRole": "helperDefender", "responsibilityTags": ["stay_home"] },
+        { "id": "face_rim", "defenderRole": "rimProtector", "responsibilityTags": ["rim"] }
+      ],
+      "courtDiagrams": [
+        {
+          "formationID": "backdoor_lane",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "face_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.52, "y": 0.55 } },
+            { "assignmentID": "face_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.62, "y": 0.39 } },
+            { "assignmentID": "face_helper", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.34, "y": 0.54 } },
+            { "assignmentID": "face_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.19, "y": 0.16 } },
+            { "assignmentID": "face_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.61, "y": 0.64 } }
+          ]
+        },
+        {
+          "formationID": "curl_denied",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "face_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.29, "y": 0.47 } },
+            { "assignmentID": "face_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.59, "y": 0.39 } },
+            { "assignmentID": "face_helper", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.49 } },
+            { "assignmentID": "face_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.78, "y": 0.18 } },
+            { "assignmentID": "face_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.45, "y": 0.63 } }
+          ]
+        }
+      ],
       "protectedTags": ["catch", "face_guard"],
       "concededTags": ["relocate"],
       "predictionResponseRules": [],
@@ -358,13 +778,26 @@
       "displayNameEN": "Double Team",
       "family": "doubleTeam",
       "compatibleFormationIDs": ["relocate_window"],
-    "assignments": [
-      { "id": "double_kanny", "defenderRole": "pointOfAttackDefender", "spot": "rightWing", "facing": "towardBasket", "responsibilityTags": ["face_guard", "deny"] },
-      { "id": "double_helper", "defenderRole": "helperDefender", "spot": "rightSlot", "facing": "left", "responsibilityTags": ["double_team"] },
-      { "id": "double_ball", "defenderRole": "pointOfAttackDefender", "spot": "top", "facing": "awayFromBasket", "responsibilityTags": ["ball"] },
-      { "id": "double_wing", "defenderRole": "helperDefender", "spot": "leftWing", "facing": "right", "responsibilityTags": ["x_out_ready"] },
-      { "id": "double_rim", "defenderRole": "rimProtector", "spot": "rim", "facing": "awayFromBasket", "responsibilityTags": ["rim"] }
-    ],
+      "assignments": [
+        { "id": "double_kanny", "defenderRole": "pointOfAttackDefender", "responsibilityTags": ["face_guard", "deny"] },
+        { "id": "double_helper", "defenderRole": "helperDefender", "responsibilityTags": ["double_team"] },
+        { "id": "double_ball", "defenderRole": "pointOfAttackDefender", "responsibilityTags": ["ball"] },
+        { "id": "double_wing", "defenderRole": "helperDefender", "responsibilityTags": ["x_out_ready"] },
+        { "id": "double_rim", "defenderRole": "rimProtector", "responsibilityTags": ["rim"] }
+      ],
+      "courtDiagrams": [
+        {
+          "formationID": "relocate_window",
+          "concededRoles": ["screener"],
+          "placements": [
+            { "assignmentID": "double_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.26, "y": 0.53 } },
+            { "assignmentID": "double_helper", "targetRole": "kanny", "coverageKind": "doubleTeam", "isPrimaryCoverage": false, "position": { "x": 0.14, "y": 0.53 } },
+            { "assignmentID": "double_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.27 } },
+            { "assignmentID": "double_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.81, "y": 0.16 } },
+            { "assignmentID": "double_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.58, "y": 0.64 } }
+          ]
+        }
+      ],
       "protectedTags": ["catch", "ball_deny"],
       "concededTags": ["flare"],
       "predictionResponseRules": [],
@@ -372,7 +805,620 @@
       "basePatternID": null,
       "meaningfulDifference": null,
       "iconAssetID": null
+    },
+    {
+      "id": "switch",
+      "displayNameJP": "スイッチ",
+      "displayNameEN": "Switch",
+      "family": "switchDefense",
+      "compatibleFormationIDs": ["wide_pin_down", "backdoor_lane", "relocate_window", "screen_loaded", "curl_denied", "hold_reset", "ice_side", "rescreen_switch", "flare_help", "hold_ice", "ghost_blitz"],
+      "assignments": [
+        { "id": "switch_kanny", "defenderRole": "pointOfAttackDefender", "responsibilityTags": ["takes_kanny"] },
+        { "id": "switch_ball", "defenderRole": "pointOfAttackDefender", "responsibilityTags": ["ball"] },
+        { "id": "switch_screener", "defenderRole": "helperDefender", "responsibilityTags": ["takes_screener"] },
+        { "id": "switch_wing", "defenderRole": "helperDefender", "responsibilityTags": ["stay_home"] },
+        { "id": "switch_rim", "defenderRole": "rimProtector", "responsibilityTags": ["rim"] }
+      ],
+      "courtDiagrams": [
+        {
+          "formationID": "wide_pin_down",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "switch_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.79, "y": 0.20 } },
+            { "assignmentID": "switch_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.27 } },
+            { "assignmentID": "switch_screener", "targetRole": "screener", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.55, "y": 0.49 } },
+            { "assignmentID": "switch_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.25, "y": 0.51 } },
+            { "assignmentID": "switch_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.47, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "backdoor_lane",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "switch_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.44, "y": 0.58 } },
+            { "assignmentID": "switch_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.62, "y": 0.39 } },
+            { "assignmentID": "switch_screener", "targetRole": "screener", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.30, "y": 0.54 } },
+            { "assignmentID": "switch_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.19, "y": 0.16 } },
+            { "assignmentID": "switch_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.62, "y": 0.64 } }
+          ]
+        },
+        {
+          "formationID": "relocate_window",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "switch_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.28, "y": 0.45 } },
+            { "assignmentID": "switch_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.27 } },
+            { "assignmentID": "switch_screener", "targetRole": "screener", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.43, "y": 0.49 } },
+            { "assignmentID": "switch_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.81, "y": 0.16 } },
+            { "assignmentID": "switch_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.58, "y": 0.64 } }
+          ]
+        },
+        {
+          "formationID": "screen_loaded",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "switch_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.71, "y": 0.47 } },
+            { "assignmentID": "switch_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.28 } },
+            { "assignmentID": "switch_screener", "targetRole": "screener", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.51 } },
+            { "assignmentID": "switch_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.22, "y": 0.18 } },
+            { "assignmentID": "switch_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.45, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "curl_denied",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "switch_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.29, "y": 0.47 } },
+            { "assignmentID": "switch_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.59, "y": 0.39 } },
+            { "assignmentID": "switch_screener", "targetRole": "screener", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.49 } },
+            { "assignmentID": "switch_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.78, "y": 0.18 } },
+            { "assignmentID": "switch_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.45, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "hold_reset",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "switch_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.78, "y": 0.18 } },
+            { "assignmentID": "switch_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.28 } },
+            { "assignmentID": "switch_screener", "targetRole": "screener", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.44, "y": 0.49 } },
+            { "assignmentID": "switch_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.72, "y": 0.52 } },
+            { "assignmentID": "switch_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.45, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "ice_side",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "switch_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.71, "y": 0.47 } },
+            { "assignmentID": "switch_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.41, "y": 0.39 } },
+            { "assignmentID": "switch_screener", "targetRole": "screener", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.44, "y": 0.49 } },
+            { "assignmentID": "switch_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.78, "y": 0.18 } },
+            { "assignmentID": "switch_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "rescreen_switch",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "switch_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.29, "y": 0.47 } },
+            { "assignmentID": "switch_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.28 } },
+            { "assignmentID": "switch_screener", "targetRole": "screener", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.44, "y": 0.49 } },
+            { "assignmentID": "switch_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.78, "y": 0.18 } },
+            { "assignmentID": "switch_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "flare_help",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "switch_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.78, "y": 0.18 } },
+            { "assignmentID": "switch_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.41, "y": 0.39 } },
+            { "assignmentID": "switch_screener", "targetRole": "screener", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.51 } },
+            { "assignmentID": "switch_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.28, "y": 0.52 } },
+            { "assignmentID": "switch_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.45, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "hold_ice",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "switch_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.22, "y": 0.18 } },
+            { "assignmentID": "switch_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.59, "y": 0.39 } },
+            { "assignmentID": "switch_screener", "targetRole": "screener", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.49 } },
+            { "assignmentID": "switch_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.28, "y": 0.52 } },
+            { "assignmentID": "switch_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.45, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "ghost_blitz",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "switch_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.71, "y": 0.47 } },
+            { "assignmentID": "switch_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.28 } },
+            { "assignmentID": "switch_screener", "targetRole": "screener", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.44, "y": 0.51 } },
+            { "assignmentID": "switch_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.78, "y": 0.18 } },
+            { "assignmentID": "switch_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.63 } }
+          ]
+        }
+      ],
+      "protectedTags": ["pin_down", "re_screen", "switch"],
+      "concededTags": ["slip", "backdoor"],
+      "predictionResponseRules": [],
+      "glossaryEntryID": "switch",
+      "basePatternID": null,
+      "meaningfulDifference": null,
+      "iconAssetID": null
+    },
+    {
+      "id": "blitz",
+      "displayNameJP": "ブリッツ",
+      "displayNameEN": "Blitz",
+      "family": "blitz",
+      "compatibleFormationIDs": ["wide_pin_down", "backdoor_lane", "relocate_window", "screen_loaded", "curl_denied", "hold_reset", "ice_side", "rescreen_switch", "flare_help", "hold_ice", "ghost_blitz"],
+      "assignments": [
+        { "id": "blitz_kanny", "defenderRole": "pointOfAttackDefender", "responsibilityTags": ["deny_kanny"] },
+        { "id": "blitz_ball", "defenderRole": "pointOfAttackDefender", "responsibilityTags": ["ball"] },
+        { "id": "blitz_trap", "defenderRole": "helperDefender", "responsibilityTags": ["trap"] },
+        { "id": "blitz_screener", "defenderRole": "helperDefender", "responsibilityTags": ["tag_screener"] },
+        { "id": "blitz_rim", "defenderRole": "rimProtector", "responsibilityTags": ["rim"] }
+      ],
+      "courtDiagrams": [
+        {
+          "formationID": "wide_pin_down",
+          "concededRoles": ["wing"],
+          "placements": [
+            { "assignmentID": "blitz_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.79, "y": 0.20 } },
+            { "assignmentID": "blitz_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.27 } },
+            { "assignmentID": "blitz_trap", "targetRole": "primaryBallHandler", "coverageKind": "doubleTeam", "isPrimaryCoverage": false, "position": { "x": 0.59, "y": 0.29 } },
+            { "assignmentID": "blitz_screener", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.59, "y": 0.49 } },
+            { "assignmentID": "blitz_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.47, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "backdoor_lane",
+          "concededRoles": ["wing"],
+          "placements": [
+            { "assignmentID": "blitz_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.44, "y": 0.58 } },
+            { "assignmentID": "blitz_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.62, "y": 0.39 } },
+            { "assignmentID": "blitz_trap", "targetRole": "primaryBallHandler", "coverageKind": "doubleTeam", "isPrimaryCoverage": false, "position": { "x": 0.72, "y": 0.38 } },
+            { "assignmentID": "blitz_screener", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.30, "y": 0.54 } },
+            { "assignmentID": "blitz_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.62, "y": 0.64 } }
+          ]
+        },
+        {
+          "formationID": "relocate_window",
+          "concededRoles": ["wing"],
+          "placements": [
+            { "assignmentID": "blitz_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.28, "y": 0.45 } },
+            { "assignmentID": "blitz_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.27 } },
+            { "assignmentID": "blitz_trap", "targetRole": "primaryBallHandler", "coverageKind": "doubleTeam", "isPrimaryCoverage": false, "position": { "x": 0.60, "y": 0.27 } },
+            { "assignmentID": "blitz_screener", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.42, "y": 0.49 } },
+            { "assignmentID": "blitz_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.58, "y": 0.64 } }
+          ]
+        },
+        {
+          "formationID": "screen_loaded",
+          "concededRoles": ["wing"],
+          "placements": [
+            { "assignmentID": "blitz_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.71, "y": 0.47 } },
+            { "assignmentID": "blitz_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.28 } },
+            { "assignmentID": "blitz_trap", "targetRole": "primaryBallHandler", "coverageKind": "doubleTeam", "isPrimaryCoverage": false, "position": { "x": 0.58, "y": 0.27 } },
+            { "assignmentID": "blitz_screener", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.51 } },
+            { "assignmentID": "blitz_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.45, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "curl_denied",
+          "concededRoles": ["wing"],
+          "placements": [
+            { "assignmentID": "blitz_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.29, "y": 0.47 } },
+            { "assignmentID": "blitz_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.59, "y": 0.39 } },
+            { "assignmentID": "blitz_trap", "targetRole": "primaryBallHandler", "coverageKind": "doubleTeam", "isPrimaryCoverage": false, "position": { "x": 0.70, "y": 0.42 } },
+            { "assignmentID": "blitz_screener", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.49 } },
+            { "assignmentID": "blitz_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.45, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "hold_reset",
+          "concededRoles": ["wing"],
+          "placements": [
+            { "assignmentID": "blitz_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.78, "y": 0.18 } },
+            { "assignmentID": "blitz_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.28 } },
+            { "assignmentID": "blitz_trap", "targetRole": "primaryBallHandler", "coverageKind": "doubleTeam", "isPrimaryCoverage": false, "position": { "x": 0.58, "y": 0.27 } },
+            { "assignmentID": "blitz_screener", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.44, "y": 0.49 } },
+            { "assignmentID": "blitz_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.45, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "ice_side",
+          "concededRoles": ["wing"],
+          "placements": [
+            { "assignmentID": "blitz_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.71, "y": 0.47 } },
+            { "assignmentID": "blitz_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.41, "y": 0.39 } },
+            { "assignmentID": "blitz_trap", "targetRole": "primaryBallHandler", "coverageKind": "doubleTeam", "isPrimaryCoverage": false, "position": { "x": 0.30, "y": 0.42 } },
+            { "assignmentID": "blitz_screener", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.44, "y": 0.49 } },
+            { "assignmentID": "blitz_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "rescreen_switch",
+          "concededRoles": ["wing"],
+          "placements": [
+            { "assignmentID": "blitz_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.29, "y": 0.47 } },
+            { "assignmentID": "blitz_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.28 } },
+            { "assignmentID": "blitz_trap", "targetRole": "primaryBallHandler", "coverageKind": "doubleTeam", "isPrimaryCoverage": false, "position": { "x": 0.58, "y": 0.27 } },
+            { "assignmentID": "blitz_screener", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.44, "y": 0.49 } },
+            { "assignmentID": "blitz_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "flare_help",
+          "concededRoles": ["wing"],
+          "placements": [
+            { "assignmentID": "blitz_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.78, "y": 0.18 } },
+            { "assignmentID": "blitz_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.41, "y": 0.39 } },
+            { "assignmentID": "blitz_trap", "targetRole": "primaryBallHandler", "coverageKind": "doubleTeam", "isPrimaryCoverage": false, "position": { "x": 0.30, "y": 0.42 } },
+            { "assignmentID": "blitz_screener", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.51 } },
+            { "assignmentID": "blitz_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.45, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "hold_ice",
+          "concededRoles": ["wing"],
+          "placements": [
+            { "assignmentID": "blitz_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.22, "y": 0.18 } },
+            { "assignmentID": "blitz_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.59, "y": 0.39 } },
+            { "assignmentID": "blitz_trap", "targetRole": "primaryBallHandler", "coverageKind": "doubleTeam", "isPrimaryCoverage": false, "position": { "x": 0.70, "y": 0.42 } },
+            { "assignmentID": "blitz_screener", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.49 } },
+            { "assignmentID": "blitz_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.45, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "ghost_blitz",
+          "concededRoles": ["wing"],
+          "placements": [
+            { "assignmentID": "blitz_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.71, "y": 0.47 } },
+            { "assignmentID": "blitz_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.28 } },
+            { "assignmentID": "blitz_trap", "targetRole": "primaryBallHandler", "coverageKind": "doubleTeam", "isPrimaryCoverage": false, "position": { "x": 0.58, "y": 0.27 } },
+            { "assignmentID": "blitz_screener", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.44, "y": 0.51 } },
+            { "assignmentID": "blitz_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.63 } }
+          ]
+        }
+      ],
+      "protectedTags": ["ghost", "ball_deny"],
+      "concededTags": ["short_roll", "weak_side_three"],
+      "predictionResponseRules": [],
+      "glossaryEntryID": "blitz",
+      "basePatternID": null,
+      "meaningfulDifference": null,
+      "iconAssetID": null
+    },
+    {
+      "id": "ice",
+      "displayNameJP": "アイス",
+      "displayNameEN": "Ice",
+      "family": "ice",
+      "compatibleFormationIDs": ["wide_pin_down", "backdoor_lane", "relocate_window", "screen_loaded", "curl_denied", "hold_reset", "ice_side", "rescreen_switch", "flare_help", "hold_ice", "ghost_blitz"],
+      "assignments": [
+        { "id": "ice_kanny", "defenderRole": "pointOfAttackDefender", "responsibilityTags": ["deny_middle"] },
+        { "id": "ice_ball", "defenderRole": "pointOfAttackDefender", "responsibilityTags": ["force_side"] },
+        { "id": "ice_screener", "defenderRole": "helperDefender", "responsibilityTags": ["screen_contain"] },
+        { "id": "ice_wing", "defenderRole": "helperDefender", "responsibilityTags": ["stay_home"] },
+        { "id": "ice_rim", "defenderRole": "rimProtector", "responsibilityTags": ["baseline_rim"] }
+      ],
+      "courtDiagrams": [
+        {
+          "formationID": "wide_pin_down",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "ice_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.82, "y": 0.18 } },
+            { "assignmentID": "ice_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.58, "y": 0.23 } },
+            { "assignmentID": "ice_screener", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.55, "y": 0.49 } },
+            { "assignmentID": "ice_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.25, "y": 0.51 } },
+            { "assignmentID": "ice_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.47, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "backdoor_lane",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "ice_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.43, "y": 0.60 } },
+            { "assignmentID": "ice_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.70, "y": 0.35 } },
+            { "assignmentID": "ice_screener", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.46, "y": 0.51 } },
+            { "assignmentID": "ice_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.19, "y": 0.16 } },
+            { "assignmentID": "ice_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.64, "y": 0.64 } }
+          ]
+        },
+        {
+          "formationID": "relocate_window",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "ice_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.15, "y": 0.43 } },
+            { "assignmentID": "ice_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.58, "y": 0.23 } },
+            { "assignmentID": "ice_screener", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.30, "y": 0.50 } },
+            { "assignmentID": "ice_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.81, "y": 0.16 } },
+            { "assignmentID": "ice_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.58, "y": 0.64 } }
+          ]
+        },
+        {
+          "formationID": "screen_loaded",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "ice_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.71, "y": 0.47 } },
+            { "assignmentID": "ice_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.28 } },
+            { "assignmentID": "ice_screener", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.51 } },
+            { "assignmentID": "ice_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.22, "y": 0.18 } },
+            { "assignmentID": "ice_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.45, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "curl_denied",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "ice_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.29, "y": 0.47 } },
+            { "assignmentID": "ice_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.59, "y": 0.39 } },
+            { "assignmentID": "ice_screener", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.49 } },
+            { "assignmentID": "ice_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.78, "y": 0.18 } },
+            { "assignmentID": "ice_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.45, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "hold_reset",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "ice_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.78, "y": 0.18 } },
+            { "assignmentID": "ice_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.28 } },
+            { "assignmentID": "ice_screener", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.44, "y": 0.49 } },
+            { "assignmentID": "ice_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.72, "y": 0.52 } },
+            { "assignmentID": "ice_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.45, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "ice_side",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "ice_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.71, "y": 0.47 } },
+            { "assignmentID": "ice_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.41, "y": 0.39 } },
+            { "assignmentID": "ice_screener", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.44, "y": 0.49 } },
+            { "assignmentID": "ice_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.78, "y": 0.18 } },
+            { "assignmentID": "ice_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "rescreen_switch",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "ice_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.29, "y": 0.47 } },
+            { "assignmentID": "ice_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.28 } },
+            { "assignmentID": "ice_screener", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.44, "y": 0.49 } },
+            { "assignmentID": "ice_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.78, "y": 0.18 } },
+            { "assignmentID": "ice_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "flare_help",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "ice_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.78, "y": 0.18 } },
+            { "assignmentID": "ice_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.41, "y": 0.39 } },
+            { "assignmentID": "ice_screener", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.51 } },
+            { "assignmentID": "ice_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.28, "y": 0.52 } },
+            { "assignmentID": "ice_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.45, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "hold_ice",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "ice_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.22, "y": 0.18 } },
+            { "assignmentID": "ice_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.59, "y": 0.39 } },
+            { "assignmentID": "ice_screener", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.49 } },
+            { "assignmentID": "ice_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.28, "y": 0.52 } },
+            { "assignmentID": "ice_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.45, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "ghost_blitz",
+          "concededRoles": [],
+          "placements": [
+            { "assignmentID": "ice_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.71, "y": 0.47 } },
+            { "assignmentID": "ice_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.28 } },
+            { "assignmentID": "ice_screener", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.44, "y": 0.51 } },
+            { "assignmentID": "ice_wing", "targetRole": "wing", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.78, "y": 0.18 } },
+            { "assignmentID": "ice_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.63 } }
+          ]
+        }
+      ],
+      "protectedTags": ["hold", "side_contain"],
+      "concededTags": ["reject", "weak_side_three"],
+      "predictionResponseRules": [],
+      "glossaryEntryID": "ice",
+      "basePatternID": null,
+      "meaningfulDifference": null,
+      "iconAssetID": null
+    },
+    {
+      "id": "weak_side",
+      "displayNameJP": "ウィーク",
+      "displayNameEN": "Weak",
+      "family": "weakSide",
+      "compatibleFormationIDs": ["wide_pin_down", "backdoor_lane", "relocate_window", "screen_loaded", "curl_denied", "hold_reset", "ice_side", "rescreen_switch", "flare_help", "hold_ice", "ghost_blitz"],
+      "assignments": [
+        { "id": "weak_kanny", "defenderRole": "pointOfAttackDefender", "responsibilityTags": ["kanny_primary"] },
+        { "id": "weak_kanny_help", "defenderRole": "helperDefender", "responsibilityTags": ["weak_side_nail"] },
+        { "id": "weak_ball", "defenderRole": "pointOfAttackDefender", "responsibilityTags": ["ball"] },
+        { "id": "weak_screener", "defenderRole": "helperDefender", "responsibilityTags": ["low_help"] },
+        { "id": "weak_rim", "defenderRole": "rimProtector", "responsibilityTags": ["rim"] }
+      ],
+      "courtDiagrams": [
+        {
+          "formationID": "wide_pin_down",
+          "concededRoles": ["wing"],
+          "placements": [
+            { "assignmentID": "weak_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.81, "y": 0.20 } },
+            { "assignmentID": "weak_kanny_help", "targetRole": "kanny", "coverageKind": "doubleTeam", "isPrimaryCoverage": false, "position": { "x": 0.73, "y": 0.21 } },
+            { "assignmentID": "weak_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.27 } },
+            { "assignmentID": "weak_screener", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.58, "y": 0.49 } },
+            { "assignmentID": "weak_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.47, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "backdoor_lane",
+          "concededRoles": ["wing"],
+          "placements": [
+            { "assignmentID": "weak_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.45, "y": 0.60 } },
+            { "assignmentID": "weak_kanny_help", "targetRole": "kanny", "coverageKind": "doubleTeam", "isPrimaryCoverage": false, "position": { "x": 0.55, "y": 0.56 } },
+            { "assignmentID": "weak_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.62, "y": 0.39 } },
+            { "assignmentID": "weak_screener", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.34, "y": 0.55 } },
+            { "assignmentID": "weak_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.62, "y": 0.64 } }
+          ]
+        },
+        {
+          "formationID": "relocate_window",
+          "concededRoles": ["wing"],
+          "placements": [
+            { "assignmentID": "weak_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.25, "y": 0.49 } },
+            { "assignmentID": "weak_kanny_help", "targetRole": "kanny", "coverageKind": "doubleTeam", "isPrimaryCoverage": false, "position": { "x": 0.12, "y": 0.46 } },
+            { "assignmentID": "weak_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.27 } },
+            { "assignmentID": "weak_screener", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.42, "y": 0.49 } },
+            { "assignmentID": "weak_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.58, "y": 0.64 } }
+          ]
+        },
+        {
+          "formationID": "screen_loaded",
+          "concededRoles": ["wing"],
+          "placements": [
+            { "assignmentID": "weak_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.71, "y": 0.47 } },
+            { "assignmentID": "weak_kanny_help", "targetRole": "kanny", "coverageKind": "doubleTeam", "isPrimaryCoverage": false, "position": { "x": 0.76, "y": 0.53 } },
+            { "assignmentID": "weak_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.28 } },
+            { "assignmentID": "weak_screener", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.51 } },
+            { "assignmentID": "weak_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.45, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "curl_denied",
+          "concededRoles": ["wing"],
+          "placements": [
+            { "assignmentID": "weak_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.29, "y": 0.47 } },
+            { "assignmentID": "weak_kanny_help", "targetRole": "kanny", "coverageKind": "doubleTeam", "isPrimaryCoverage": false, "position": { "x": 0.24, "y": 0.55 } },
+            { "assignmentID": "weak_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.59, "y": 0.39 } },
+            { "assignmentID": "weak_screener", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.49 } },
+            { "assignmentID": "weak_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.45, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "hold_reset",
+          "concededRoles": ["wing"],
+          "placements": [
+            { "assignmentID": "weak_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.78, "y": 0.18 } },
+            { "assignmentID": "weak_kanny_help", "targetRole": "kanny", "coverageKind": "doubleTeam", "isPrimaryCoverage": false, "position": { "x": 0.77, "y": 0.26 } },
+            { "assignmentID": "weak_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.28 } },
+            { "assignmentID": "weak_screener", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.44, "y": 0.49 } },
+            { "assignmentID": "weak_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.45, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "ice_side",
+          "concededRoles": ["wing"],
+          "placements": [
+            { "assignmentID": "weak_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.71, "y": 0.47 } },
+            { "assignmentID": "weak_kanny_help", "targetRole": "kanny", "coverageKind": "doubleTeam", "isPrimaryCoverage": false, "position": { "x": 0.76, "y": 0.53 } },
+            { "assignmentID": "weak_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.41, "y": 0.39 } },
+            { "assignmentID": "weak_screener", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.44, "y": 0.49 } },
+            { "assignmentID": "weak_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "rescreen_switch",
+          "concededRoles": ["wing"],
+          "placements": [
+            { "assignmentID": "weak_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.29, "y": 0.47 } },
+            { "assignmentID": "weak_kanny_help", "targetRole": "kanny", "coverageKind": "doubleTeam", "isPrimaryCoverage": false, "position": { "x": 0.24, "y": 0.55 } },
+            { "assignmentID": "weak_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.28 } },
+            { "assignmentID": "weak_screener", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.44, "y": 0.49 } },
+            { "assignmentID": "weak_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "flare_help",
+          "concededRoles": ["wing"],
+          "placements": [
+            { "assignmentID": "weak_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.78, "y": 0.18 } },
+            { "assignmentID": "weak_kanny_help", "targetRole": "kanny", "coverageKind": "doubleTeam", "isPrimaryCoverage": false, "position": { "x": 0.77, "y": 0.26 } },
+            { "assignmentID": "weak_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.41, "y": 0.39 } },
+            { "assignmentID": "weak_screener", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.51 } },
+            { "assignmentID": "weak_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.45, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "hold_ice",
+          "concededRoles": ["wing"],
+          "placements": [
+            { "assignmentID": "weak_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.22, "y": 0.18 } },
+            { "assignmentID": "weak_kanny_help", "targetRole": "kanny", "coverageKind": "doubleTeam", "isPrimaryCoverage": false, "position": { "x": 0.23, "y": 0.26 } },
+            { "assignmentID": "weak_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.59, "y": 0.39 } },
+            { "assignmentID": "weak_screener", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.49 } },
+            { "assignmentID": "weak_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.45, "y": 0.63 } }
+          ]
+        },
+        {
+          "formationID": "ghost_blitz",
+          "concededRoles": ["wing"],
+          "placements": [
+            { "assignmentID": "weak_kanny", "targetRole": "kanny", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.71, "y": 0.47 } },
+            { "assignmentID": "weak_kanny_help", "targetRole": "kanny", "coverageKind": "doubleTeam", "isPrimaryCoverage": false, "position": { "x": 0.76, "y": 0.53 } },
+            { "assignmentID": "weak_ball", "targetRole": "primaryBallHandler", "coverageKind": "man", "isPrimaryCoverage": true, "position": { "x": 0.50, "y": 0.28 } },
+            { "assignmentID": "weak_screener", "targetRole": "screener", "coverageKind": "help", "isPrimaryCoverage": true, "position": { "x": 0.44, "y": 0.51 } },
+            { "assignmentID": "weak_rim", "targetRole": "big", "coverageKind": "rimProtection", "isPrimaryCoverage": true, "position": { "x": 0.56, "y": 0.63 } }
+          ]
+        }
+      ],
+      "protectedTags": ["backdoor", "low_man"],
+      "concededTags": ["weak_side_three", "flare"],
+      "predictionResponseRules": [],
+      "glossaryEntryID": "weak_side",
+      "basePatternID": null,
+      "meaningfulDifference": null,
+      "iconAssetID": null
     }
+  ],
+  "defenseStageStarts": [
+    { "id": "easy-initial-flat", "difficulty": "easy", "situationID": "initial", "defensivePatternID": "flat", "startingShotClock": 14.0 },
+    { "id": "easy-backdoor-lane-flat", "difficulty": "easy", "situationID": "backdoor_lane", "defensivePatternID": "flat", "startingShotClock": 14.0 },
+    { "id": "easy-relocate-window-chase", "difficulty": "easy", "situationID": "relocate_window", "defensivePatternID": "basic_chase", "startingShotClock": 14.0 },
+    { "id": "easy-screen-loaded-low-man", "difficulty": "easy", "situationID": "screen_loaded", "defensivePatternID": "low_man_loaded", "startingShotClock": 14.0 },
+    { "id": "easy-curl-denied-face-guard", "difficulty": "easy", "situationID": "curl_denied", "defensivePatternID": "face_guard", "startingShotClock": 14.0 },
+    { "id": "easy-hold-reset-flat", "difficulty": "easy", "situationID": "hold_reset", "defensivePatternID": "flat", "startingShotClock": 14.0 },
+    { "id": "easy-ice-side-ice", "difficulty": "easy", "situationID": "ice_side", "defensivePatternID": "ice", "startingShotClock": 14.0 },
+    { "id": "easy-rescreen-switch", "difficulty": "easy", "situationID": "rescreen_switch", "defensivePatternID": "switch", "startingShotClock": 14.0 },
+    { "id": "easy-flare-help-weak-side", "difficulty": "easy", "situationID": "flare_help", "defensivePatternID": "weak_side", "startingShotClock": 14.0 },
+    { "id": "easy-hold-ice-ice", "difficulty": "easy", "situationID": "hold_ice", "defensivePatternID": "ice", "startingShotClock": 14.0 },
+    { "id": "easy-ghost-blitz", "difficulty": "easy", "situationID": "ghost_blitz", "defensivePatternID": "blitz", "startingShotClock": 14.0 },
+
+    { "id": "normal-initial-chase", "difficulty": "normal", "situationID": "initial", "defensivePatternID": "basic_chase", "startingShotClock": 14.0 },
+    { "id": "normal-backdoor-lane-low-man", "difficulty": "normal", "situationID": "backdoor_lane", "defensivePatternID": "low_man_loaded", "startingShotClock": 14.0 },
+    { "id": "normal-relocate-window-switch-ready", "difficulty": "normal", "situationID": "relocate_window", "defensivePatternID": "switch_ready", "startingShotClock": 14.0 },
+    { "id": "normal-screen-loaded-low-man", "difficulty": "normal", "situationID": "screen_loaded", "defensivePatternID": "low_man_loaded", "startingShotClock": 14.0 },
+    { "id": "normal-curl-denied-face-guard", "difficulty": "normal", "situationID": "curl_denied", "defensivePatternID": "face_guard", "startingShotClock": 14.0 },
+    { "id": "normal-hold-reset-flat", "difficulty": "normal", "situationID": "hold_reset", "defensivePatternID": "flat", "startingShotClock": 14.0 },
+    { "id": "normal-ice-side-ice", "difficulty": "normal", "situationID": "ice_side", "defensivePatternID": "ice", "startingShotClock": 14.0 },
+    { "id": "normal-rescreen-switch", "difficulty": "normal", "situationID": "rescreen_switch", "defensivePatternID": "switch", "startingShotClock": 14.0 },
+    { "id": "normal-flare-help-weak-side", "difficulty": "normal", "situationID": "flare_help", "defensivePatternID": "weak_side", "startingShotClock": 14.0 },
+    { "id": "normal-hold-ice-ice", "difficulty": "normal", "situationID": "hold_ice", "defensivePatternID": "ice", "startingShotClock": 14.0 },
+    { "id": "normal-ghost-blitz", "difficulty": "normal", "situationID": "ghost_blitz", "defensivePatternID": "blitz", "startingShotClock": 14.0 },
+
+    { "id": "hard-initial-top-lock", "difficulty": "hard", "situationID": "initial", "defensivePatternID": "top_lock", "startingShotClock": 14.0 },
+    { "id": "hard-backdoor-lane-face-guard", "difficulty": "hard", "situationID": "backdoor_lane", "defensivePatternID": "face_guard", "startingShotClock": 14.0 },
+    { "id": "hard-relocate-window-double-team", "difficulty": "hard", "situationID": "relocate_window", "defensivePatternID": "double_team", "startingShotClock": 14.0 },
+    { "id": "hard-screen-loaded-low-man", "difficulty": "hard", "situationID": "screen_loaded", "defensivePatternID": "low_man_loaded", "startingShotClock": 14.0 },
+    { "id": "hard-curl-denied-face-guard", "difficulty": "hard", "situationID": "curl_denied", "defensivePatternID": "face_guard", "startingShotClock": 14.0 },
+    { "id": "hard-hold-reset-flat", "difficulty": "hard", "situationID": "hold_reset", "defensivePatternID": "flat", "startingShotClock": 14.0 },
+    { "id": "hard-ice-side-ice", "difficulty": "hard", "situationID": "ice_side", "defensivePatternID": "ice", "startingShotClock": 14.0 },
+    { "id": "hard-rescreen-switch", "difficulty": "hard", "situationID": "rescreen_switch", "defensivePatternID": "switch", "startingShotClock": 14.0 },
+    { "id": "hard-flare-help-weak-side", "difficulty": "hard", "situationID": "flare_help", "defensivePatternID": "weak_side", "startingShotClock": 14.0 },
+    { "id": "hard-hold-ice-ice", "difficulty": "hard", "situationID": "hold_ice", "defensivePatternID": "ice", "startingShotClock": 14.0 },
+    { "id": "hard-ghost-blitz", "difficulty": "hard", "situationID": "ghost_blitz", "defensivePatternID": "blitz", "startingShotClock": 14.0 }
   ],
   "situations": [
     {
@@ -385,9 +1431,18 @@
       "availableRoles": ["kanny", "primaryBallHandler", "screener", "wing", "big"],
       "stateTags": ["top_lock_pressure", "screen_available"],
       "startingDefensivePatterns": [
-        { "difficulty": "easy", "defensivePatternID": "flat" },
-        { "difficulty": "normal", "defensivePatternID": "basic_chase" },
-        { "difficulty": "hard", "defensivePatternID": "top_lock_low_man" }
+        {
+          "difficulty": "easy",
+          "defensivePatternID": "flat"
+        },
+        {
+          "difficulty": "normal",
+          "defensivePatternID": "basic_chase"
+        },
+        {
+          "difficulty": "hard",
+          "defensivePatternID": "top_lock"
+        }
       ],
       "choiceSet": {
         "situationID": "initial",
@@ -399,7 +1454,12 @@
           "cardID": "backdoor",
           "contextualRank": 1,
           "stars": 5,
-          "baseResult": { "kind": "continuation", "nextSituationID": "backdoor_lane" },
+          "baseResult": {
+            "kind": "situationTransition",
+            "transitionState": "improved",
+            "defensivePatternID": "backdoor_late_recovery",
+            "nextSituationID": "backdoor_lane"
+          },
           "predictionMatchOverrides": [],
           "incompatiblePatternOverrides": [],
           "explanationFactIDs": ["backdoor_counter"]
@@ -408,14 +1468,49 @@
           "cardID": "pin_down",
           "contextualRank": 2,
           "stars": 4,
-          "baseResult": { "kind": "continuation", "nextSituationID": "backdoor_lane" },
+          "baseResult": {
+            "kind": "situationTransition",
+            "transitionState": "stalled",
+            "defensivePatternID": "low_man_loaded",
+            "nextSituationID": "screen_loaded"
+          },
           "predictionMatchOverrides": [
-            { "difficulty": "normal", "result": { "kind": "worsenedSituation", "defensivePatternID": "low_man_loaded", "nextSituationID": "backdoor_lane" }, "explanationFactIDs": ["normal_prediction_escalation"] },
-            { "difficulty": "hard", "result": { "kind": "catchDenied" }, "explanationFactIDs": ["hard_prediction_denial"] }
+            {
+              "difficulty": "normal",
+              "result": {
+                "kind": "situationTransition",
+                "transitionState": "worsened",
+                "defensivePatternID": "low_man_loaded",
+                "nextSituationID": "screen_loaded"
+              },
+              "explanationFactIDs": ["normal_prediction_escalation"]
+            },
+            {
+              "difficulty": "hard",
+              "result": {
+                "kind": "catchDenied"
+              },
+              "explanationFactIDs": ["hard_prediction_denial"]
+            }
           ],
           "incompatiblePatternOverrides": [
-            { "difficulty": "normal", "result": { "kind": "worsenedSituation", "defensivePatternID": "low_man_loaded", "nextSituationID": "backdoor_lane" }, "explanationFactIDs": ["top_lock_mismatch"] },
-            { "difficulty": "hard", "result": { "kind": "catchDenied" }, "explanationFactIDs": ["top_lock_mismatch"] }
+            {
+              "difficulty": "normal",
+              "result": {
+                "kind": "situationTransition",
+                "transitionState": "worsened",
+                "defensivePatternID": "low_man_loaded",
+                "nextSituationID": "screen_loaded"
+              },
+              "explanationFactIDs": ["top_lock_mismatch"]
+            },
+            {
+              "difficulty": "hard",
+              "result": {
+                "kind": "catchDenied"
+              },
+              "explanationFactIDs": ["top_lock_mismatch"]
+            }
           ],
           "explanationFactIDs": ["pin_down_read"]
         },
@@ -423,11 +1518,31 @@
           "cardID": "curl",
           "contextualRank": 3,
           "stars": 3,
-          "baseResult": { "kind": "continuation", "nextSituationID": "backdoor_lane" },
+          "baseResult": {
+            "kind": "situationTransition",
+            "transitionState": "worsened",
+            "defensivePatternID": "face_guard",
+            "nextSituationID": "curl_denied"
+          },
           "predictionMatchOverrides": [],
           "incompatiblePatternOverrides": [
-            { "difficulty": "normal", "result": { "kind": "worsenedSituation", "defensivePatternID": "low_man_loaded", "nextSituationID": "backdoor_lane" }, "explanationFactIDs": ["chase_closes_curl"] },
-            { "difficulty": "hard", "result": { "kind": "passStolen" }, "explanationFactIDs": ["hard_prediction_denial"] }
+            {
+              "difficulty": "normal",
+              "result": {
+                "kind": "situationTransition",
+                "transitionState": "worsened",
+                "defensivePatternID": "face_guard",
+                "nextSituationID": "curl_denied"
+              },
+              "explanationFactIDs": ["chase_closes_curl"]
+            },
+            {
+              "difficulty": "hard",
+              "result": {
+                "kind": "passStolen"
+              },
+              "explanationFactIDs": ["hard_prediction_denial"]
+            }
           ],
           "explanationFactIDs": ["curl_is_secondary"]
         },
@@ -435,7 +1550,12 @@
           "cardID": "hold",
           "contextualRank": 4,
           "stars": 2,
-          "baseResult": { "kind": "reset", "nextSituationID": "backdoor_lane" },
+          "baseResult": {
+            "kind": "situationTransition",
+            "transitionState": "stalled",
+            "defensivePatternID": "flat",
+            "nextSituationID": "hold_reset"
+          },
           "predictionMatchOverrides": [],
           "incompatiblePatternOverrides": [],
           "explanationFactIDs": ["clock_cost"]
@@ -444,11 +1564,31 @@
           "cardID": "straight_cut",
           "contextualRank": 5,
           "stars": 1,
-          "baseResult": { "kind": "continuation", "nextSituationID": "backdoor_lane" },
+          "baseResult": {
+            "kind": "situationTransition",
+            "transitionState": "worsened",
+            "defensivePatternID": "ice",
+            "nextSituationID": "ice_side"
+          },
           "predictionMatchOverrides": [],
           "incompatiblePatternOverrides": [
-            { "difficulty": "normal", "result": { "kind": "worsenedSituation", "defensivePatternID": "low_man_loaded", "nextSituationID": "backdoor_lane" }, "explanationFactIDs": ["top_lock_mismatch"] },
-            { "difficulty": "hard", "result": { "kind": "catchDenied" }, "explanationFactIDs": ["hard_prediction_denial"] }
+            {
+              "difficulty": "normal",
+              "result": {
+                "kind": "situationTransition",
+                "transitionState": "worsened",
+                "defensivePatternID": "ice",
+                "nextSituationID": "ice_side"
+              },
+              "explanationFactIDs": ["top_lock_mismatch"]
+            },
+            {
+              "difficulty": "hard",
+              "result": {
+                "kind": "catchDenied"
+              },
+              "explanationFactIDs": ["hard_prediction_denial"]
+            }
           ],
           "explanationFactIDs": ["straight_cut_denied"]
         }
@@ -461,14 +1601,23 @@
       "displayNameJP": "バックドア後",
       "displayNameEN": "After the Backdoor",
       "formationID": "backdoor_lane",
-      "kannySpot": "rim",
+      "kannySpot": "restrictedArea",
       "ballHandlerRole": "primaryBallHandler",
       "availableRoles": ["kanny", "primaryBallHandler", "screener", "wing", "big"],
       "stateTags": ["backdoor_completed", "screen_available", "weak_side_space"],
       "startingDefensivePatterns": [
-        { "difficulty": "easy", "defensivePatternID": "flat" },
-        { "difficulty": "normal", "defensivePatternID": "low_man_loaded" },
-        { "difficulty": "hard", "defensivePatternID": "face_guard" }
+        {
+          "difficulty": "easy",
+          "defensivePatternID": "flat"
+        },
+        {
+          "difficulty": "normal",
+          "defensivePatternID": "low_man_loaded"
+        },
+        {
+          "difficulty": "hard",
+          "defensivePatternID": "face_guard"
+        }
       ],
       "choiceSet": {
         "situationID": "backdoor_lane",
@@ -480,11 +1629,13 @@
           "cardID": "relocate",
           "contextualRank": 1,
           "stars": 5,
-          "baseResult": { "kind": "continuation", "nextSituationID": "relocate_window" },
-          "predictionMatchOverrides": [
-            { "difficulty": "normal", "result": { "kind": "worsenedSituation", "defensivePatternID": "switch_ready", "nextSituationID": "relocate_window" }, "explanationFactIDs": ["normal_prediction_escalation"] },
-            { "difficulty": "hard", "result": { "kind": "catchDenied" }, "explanationFactIDs": ["hard_prediction_denial"] }
-          ],
+          "baseResult": {
+            "kind": "situationTransition",
+            "transitionState": "improved",
+            "defensivePatternID": "late_closeout",
+            "nextSituationID": "relocate_window"
+          },
+          "predictionMatchOverrides": [],
           "incompatiblePatternOverrides": [],
           "explanationFactIDs": ["relocate_opens_window"]
         },
@@ -492,10 +1643,21 @@
           "cardID": "re_screen",
           "contextualRank": 2,
           "stars": 4,
-          "baseResult": { "kind": "continuation", "nextSituationID": "relocate_window" },
+          "baseResult": {
+            "kind": "situationTransition",
+            "transitionState": "stalled",
+            "defensivePatternID": "switch",
+            "nextSituationID": "rescreen_switch"
+          },
           "predictionMatchOverrides": [],
           "incompatiblePatternOverrides": [
-            { "difficulty": "hard", "result": { "kind": "passStolen" }, "explanationFactIDs": ["pre_switch_read"] }
+            {
+              "difficulty": "hard",
+              "result": {
+                "kind": "passStolen"
+              },
+              "explanationFactIDs": ["pre_switch_read"]
+            }
           ],
           "explanationFactIDs": ["re_screen_secondary"]
         },
@@ -503,8 +1665,24 @@
           "cardID": "flare",
           "contextualRank": 3,
           "stars": 3,
-          "baseResult": { "kind": "continuation", "nextSituationID": "relocate_window" },
-          "predictionMatchOverrides": [],
+          "baseResult": {
+            "kind": "situationTransition",
+            "transitionState": "worsened",
+            "defensivePatternID": "weak_side",
+            "nextSituationID": "flare_help"
+          },
+          "predictionMatchOverrides": [
+            {
+              "difficulty": "normal",
+              "result": {
+                "kind": "situationTransition",
+                "transitionState": "worsened",
+                "defensivePatternID": "weak_side",
+                "nextSituationID": "flare_help"
+              },
+              "explanationFactIDs": ["normal_prediction_escalation"]
+            }
+          ],
           "incompatiblePatternOverrides": [],
           "explanationFactIDs": ["flare_early"]
         },
@@ -512,7 +1690,12 @@
           "cardID": "hold",
           "contextualRank": 4,
           "stars": 2,
-          "baseResult": { "kind": "reset", "nextSituationID": "relocate_window" },
+          "baseResult": {
+            "kind": "situationTransition",
+            "transitionState": "worsened",
+            "defensivePatternID": "ice",
+            "nextSituationID": "hold_ice"
+          },
           "predictionMatchOverrides": [],
           "incompatiblePatternOverrides": [],
           "explanationFactIDs": ["clock_cost"]
@@ -521,10 +1704,21 @@
           "cardID": "ghost_screen",
           "contextualRank": 5,
           "stars": 1,
-          "baseResult": { "kind": "continuation", "nextSituationID": "relocate_window" },
+          "baseResult": {
+            "kind": "situationTransition",
+            "transitionState": "worsened",
+            "defensivePatternID": "blitz",
+            "nextSituationID": "ghost_blitz"
+          },
           "predictionMatchOverrides": [],
           "incompatiblePatternOverrides": [
-            { "difficulty": "hard", "result": { "kind": "passStolen" }, "explanationFactIDs": ["pre_switch_read"] }
+            {
+              "difficulty": "hard",
+              "result": {
+                "kind": "passStolen"
+              },
+              "explanationFactIDs": ["pre_switch_read"]
+            }
           ],
           "explanationFactIDs": ["ghost_is_trap"]
         }
@@ -542,13 +1736,22 @@
       "availableRoles": ["kanny", "primaryBallHandler", "screener", "wing", "big"],
       "stateTags": ["relocate_complete", "screen_available", "shot_window"],
       "startingDefensivePatterns": [
-        { "difficulty": "easy", "defensivePatternID": "basic_chase" },
-        { "difficulty": "normal", "defensivePatternID": "switch_ready" },
-        { "difficulty": "hard", "defensivePatternID": "double_team" }
+        {
+          "difficulty": "easy",
+          "defensivePatternID": "basic_chase"
+        },
+        {
+          "difficulty": "normal",
+          "defensivePatternID": "switch_ready"
+        },
+        {
+          "difficulty": "hard",
+          "defensivePatternID": "double_team"
+        }
       ],
       "choiceSet": {
         "situationID": "relocate_window",
-        "cardIDs": ["flare", "curl", "relocate", "hold", "straight_cut"],
+        "cardIDs": ["flare", "curl", "relocate", "backdoor", "straight_cut"],
         "displayOrderSeed": 1203
       },
       "cardRules": [
@@ -556,10 +1759,30 @@
           "cardID": "flare",
           "contextualRank": 1,
           "stars": 5,
-          "baseResult": { "kind": "cleanShot", "shotType": "threePoint", "shotQuality": "open" },
+          "baseResult": {
+            "kind": "cleanShot",
+            "shotType": "threePoint",
+            "shotQuality": "open"
+          },
           "predictionMatchOverrides": [
-            { "difficulty": "normal", "result": { "kind": "forcedShot", "shotType": "threePoint", "shotQuality": "lightlyContested" }, "explanationFactIDs": ["normal_prediction_escalation"] },
-            { "difficulty": "hard", "result": { "kind": "forcedShot", "shotType": "threePoint", "shotQuality": "heavilyContested" }, "explanationFactIDs": ["hard_prediction_denial"] }
+            {
+              "difficulty": "normal",
+              "result": {
+                "kind": "forcedShot",
+                "shotType": "threePoint",
+                "shotQuality": "lightlyContested"
+              },
+              "explanationFactIDs": ["normal_prediction_escalation"]
+            },
+            {
+              "difficulty": "hard",
+              "result": {
+                "kind": "forcedShot",
+                "shotType": "threePoint",
+                "shotQuality": "heavilyContested"
+              },
+              "explanationFactIDs": ["hard_prediction_denial"]
+            }
           ],
           "incompatiblePatternOverrides": [],
           "explanationFactIDs": ["kanny_shot_window"]
@@ -568,7 +1791,11 @@
           "cardID": "curl",
           "contextualRank": 2,
           "stars": 4,
-          "baseResult": { "kind": "forcedShot", "shotType": "midRange", "shotQuality": "lightlyContested" },
+          "baseResult": {
+            "kind": "forcedShot",
+            "shotType": "midRange",
+            "shotQuality": "lightlyContested"
+          },
           "predictionMatchOverrides": [],
           "incompatiblePatternOverrides": [],
           "explanationFactIDs": ["curl_is_secondary"]
@@ -577,19 +1804,41 @@
           "cardID": "relocate",
           "contextualRank": 3,
           "stars": 3,
-          "baseResult": { "kind": "forcedShot", "shotType": "threePoint", "shotQuality": "heavilyContested" },
+          "baseResult": {
+            "kind": "forcedShot",
+            "shotType": "threePoint",
+            "shotQuality": "heavilyContested"
+          },
           "predictionMatchOverrides": [],
           "incompatiblePatternOverrides": [
-            { "difficulty": "normal", "result": { "kind": "forcedShot", "shotType": "threePoint", "shotQuality": "heavilyContested" }, "explanationFactIDs": ["switch_waits"] },
-            { "difficulty": "hard", "result": { "kind": "passStolen" }, "explanationFactIDs": ["hard_prediction_denial"] }
+            {
+              "difficulty": "normal",
+              "result": {
+                "kind": "forcedShot",
+                "shotType": "threePoint",
+                "shotQuality": "heavilyContested"
+              },
+              "explanationFactIDs": ["switch_waits"]
+            },
+            {
+              "difficulty": "hard",
+              "result": {
+                "kind": "passStolen"
+              },
+              "explanationFactIDs": ["hard_prediction_denial"]
+            }
           ],
           "explanationFactIDs": ["relocate_repeated"]
         },
         {
-          "cardID": "hold",
+          "cardID": "backdoor",
           "contextualRank": 4,
           "stars": 2,
-          "baseResult": { "kind": "forcedShot", "shotType": "midRange", "shotQuality": "heavilyContested" },
+          "baseResult": {
+            "kind": "forcedShot",
+            "shotType": "midRange",
+            "shotQuality": "heavilyContested"
+          },
           "predictionMatchOverrides": [],
           "incompatiblePatternOverrides": [],
           "explanationFactIDs": ["clock_cost"]
@@ -598,70 +1847,1658 @@
           "cardID": "straight_cut",
           "contextualRank": 5,
           "stars": 1,
-          "baseResult": { "kind": "turnover", "turnoverReason": "deniedPassingLane" },
+          "baseResult": {
+            "kind": "turnover",
+            "turnoverReason": "deniedPassingLane"
+          },
           "predictionMatchOverrides": [],
           "incompatiblePatternOverrides": [
-            { "difficulty": "normal", "result": { "kind": "turnover", "turnoverReason": "deniedPassingLane" }, "explanationFactIDs": ["switch_waits"] },
-            { "difficulty": "hard", "result": { "kind": "passStolen" }, "explanationFactIDs": ["hard_prediction_denial"] }
+            {
+              "difficulty": "normal",
+              "result": {
+                "kind": "turnover",
+                "turnoverReason": "deniedPassingLane"
+              },
+              "explanationFactIDs": ["switch_waits"]
+            },
+            {
+              "difficulty": "hard",
+              "result": {
+                "kind": "passStolen"
+              },
+              "explanationFactIDs": ["hard_prediction_denial"]
+            }
           ],
           "explanationFactIDs": ["straight_cut_denied"]
         }
       ],
       "startingShotClock": null,
       "summaryFactIDs": ["relocate_opens_window"]
+    },
+    {
+      "id": "screen_loaded",
+      "displayNameJP": "スクリーン詰まり",
+      "displayNameEN": "Screen Loaded",
+      "formationID": "screen_loaded",
+      "kannySpot": "rightWing",
+      "ballHandlerRole": "primaryBallHandler",
+      "availableRoles": ["kanny", "primaryBallHandler", "screener", "wing", "big"],
+      "stateTags": ["screen_available", "help_loaded"],
+      "startingDefensivePatterns": [
+        {
+          "difficulty": "easy",
+          "defensivePatternID": "low_man_loaded"
+        },
+        {
+          "difficulty": "normal",
+          "defensivePatternID": "low_man_loaded"
+        },
+        {
+          "difficulty": "hard",
+          "defensivePatternID": "low_man_loaded"
+        }
+      ],
+      "choiceSet": {
+        "situationID": "screen_loaded",
+        "cardIDs": ["pin_down", "curl", "flare", "hold", "straight_cut"],
+        "displayOrderSeed": 1204
+      },
+      "cardRules": [
+        {
+          "cardID": "pin_down",
+          "contextualRank": 1,
+          "stars": 5,
+          "baseResult": {
+            "kind": "cleanShot",
+            "shotType": "threePoint",
+            "shotQuality": "open"
+          },
+          "predictionMatchOverrides": [
+            {
+              "difficulty": "normal",
+              "result": {
+                "kind": "forcedShot",
+                "shotType": "threePoint",
+                "shotQuality": "lightlyContested"
+              },
+              "explanationFactIDs": ["normal_prediction_escalation"]
+            },
+            {
+              "difficulty": "hard",
+              "result": {
+                "kind": "forcedShot",
+                "shotType": "threePoint",
+                "shotQuality": "heavilyContested"
+              },
+              "explanationFactIDs": ["hard_prediction_denial"]
+            }
+          ],
+          "incompatiblePatternOverrides": [],
+          "explanationFactIDs": ["kanny_shot_window"]
+        },
+        {
+          "cardID": "curl",
+          "contextualRank": 2,
+          "stars": 4,
+          "baseResult": {
+            "kind": "forcedShot",
+            "shotType": "midRange",
+            "shotQuality": "lightlyContested"
+          },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [],
+          "explanationFactIDs": ["curl_is_secondary"]
+        },
+        {
+          "cardID": "flare",
+          "contextualRank": 3,
+          "stars": 3,
+          "baseResult": {
+            "kind": "forcedShot",
+            "shotType": "threePoint",
+            "shotQuality": "heavilyContested"
+          },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [
+            {
+              "difficulty": "normal",
+              "result": {
+                "kind": "forcedShot",
+                "shotType": "threePoint",
+                "shotQuality": "heavilyContested"
+              },
+              "explanationFactIDs": ["switch_waits"]
+            },
+            {
+              "difficulty": "hard",
+              "result": {
+                "kind": "passStolen"
+              },
+              "explanationFactIDs": ["hard_prediction_denial"]
+            }
+          ],
+          "explanationFactIDs": ["relocate_repeated"]
+        },
+        {
+          "cardID": "hold",
+          "contextualRank": 4,
+          "stars": 2,
+          "baseResult": {
+            "kind": "forcedShot",
+            "shotType": "midRange",
+            "shotQuality": "heavilyContested"
+          },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [],
+          "explanationFactIDs": ["clock_cost"]
+        },
+        {
+          "cardID": "straight_cut",
+          "contextualRank": 5,
+          "stars": 1,
+          "baseResult": {
+            "kind": "turnover",
+            "turnoverReason": "deniedPassingLane"
+          },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [
+            {
+              "difficulty": "normal",
+              "result": {
+                "kind": "turnover",
+                "turnoverReason": "deniedPassingLane"
+              },
+              "explanationFactIDs": ["switch_waits"]
+            },
+            {
+              "difficulty": "hard",
+              "result": {
+                "kind": "passStolen"
+              },
+              "explanationFactIDs": ["hard_prediction_denial"]
+            }
+          ],
+          "explanationFactIDs": ["straight_cut_denied"]
+        }
+      ],
+      "startingShotClock": null,
+      "summaryFactIDs": ["normal_prediction_escalation"]
+    },
+    {
+      "id": "curl_denied",
+      "displayNameJP": "カール封鎖",
+      "displayNameEN": "Curl Denied",
+      "formationID": "curl_denied",
+      "kannySpot": "leftWing",
+      "ballHandlerRole": "primaryBallHandler",
+      "availableRoles": ["kanny", "primaryBallHandler", "screener", "wing", "big"],
+      "stateTags": ["curl_denied", "screen_available"],
+      "startingDefensivePatterns": [
+        {
+          "difficulty": "easy",
+          "defensivePatternID": "face_guard"
+        },
+        {
+          "difficulty": "normal",
+          "defensivePatternID": "face_guard"
+        },
+        {
+          "difficulty": "hard",
+          "defensivePatternID": "face_guard"
+        }
+      ],
+      "choiceSet": {
+        "situationID": "curl_denied",
+        "cardIDs": ["backdoor", "curl", "relocate", "ghost_screen", "straight_cut"],
+        "displayOrderSeed": 1205
+      },
+      "cardRules": [
+        {
+          "cardID": "backdoor",
+          "contextualRank": 1,
+          "stars": 5,
+          "baseResult": {
+            "kind": "cleanShot",
+            "shotType": "threePoint",
+            "shotQuality": "open"
+          },
+          "predictionMatchOverrides": [
+            {
+              "difficulty": "normal",
+              "result": {
+                "kind": "forcedShot",
+                "shotType": "threePoint",
+                "shotQuality": "lightlyContested"
+              },
+              "explanationFactIDs": ["normal_prediction_escalation"]
+            },
+            {
+              "difficulty": "hard",
+              "result": {
+                "kind": "forcedShot",
+                "shotType": "threePoint",
+                "shotQuality": "heavilyContested"
+              },
+              "explanationFactIDs": ["hard_prediction_denial"]
+            }
+          ],
+          "incompatiblePatternOverrides": [],
+          "explanationFactIDs": ["kanny_shot_window"]
+        },
+        {
+          "cardID": "curl",
+          "contextualRank": 2,
+          "stars": 4,
+          "baseResult": {
+            "kind": "forcedShot",
+            "shotType": "midRange",
+            "shotQuality": "lightlyContested"
+          },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [],
+          "explanationFactIDs": ["curl_is_secondary"]
+        },
+        {
+          "cardID": "relocate",
+          "contextualRank": 3,
+          "stars": 3,
+          "baseResult": {
+            "kind": "forcedShot",
+            "shotType": "threePoint",
+            "shotQuality": "heavilyContested"
+          },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [
+            {
+              "difficulty": "normal",
+              "result": {
+                "kind": "forcedShot",
+                "shotType": "threePoint",
+                "shotQuality": "heavilyContested"
+              },
+              "explanationFactIDs": ["switch_waits"]
+            },
+            {
+              "difficulty": "hard",
+              "result": {
+                "kind": "passStolen"
+              },
+              "explanationFactIDs": ["hard_prediction_denial"]
+            }
+          ],
+          "explanationFactIDs": ["relocate_repeated"]
+        },
+        {
+          "cardID": "ghost_screen",
+          "contextualRank": 4,
+          "stars": 2,
+          "baseResult": {
+            "kind": "forcedShot",
+            "shotType": "midRange",
+            "shotQuality": "heavilyContested"
+          },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [],
+          "explanationFactIDs": ["clock_cost"]
+        },
+        {
+          "cardID": "straight_cut",
+          "contextualRank": 5,
+          "stars": 1,
+          "baseResult": {
+            "kind": "turnover",
+            "turnoverReason": "deniedPassingLane"
+          },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [
+            {
+              "difficulty": "normal",
+              "result": {
+                "kind": "turnover",
+                "turnoverReason": "deniedPassingLane"
+              },
+              "explanationFactIDs": ["switch_waits"]
+            },
+            {
+              "difficulty": "hard",
+              "result": {
+                "kind": "passStolen"
+              },
+              "explanationFactIDs": ["hard_prediction_denial"]
+            }
+          ],
+          "explanationFactIDs": ["straight_cut_denied"]
+        }
+      ],
+      "startingShotClock": null,
+      "summaryFactIDs": ["chase_closes_curl"]
+    },
+    {
+      "id": "hold_reset",
+      "displayNameJP": "停滞リセット",
+      "displayNameEN": "Stalled Reset",
+      "formationID": "hold_reset",
+      "kannySpot": "rightCorner",
+      "ballHandlerRole": "primaryBallHandler",
+      "availableRoles": ["kanny", "primaryBallHandler", "screener", "wing", "big"],
+      "stateTags": ["clock_cost", "reset"],
+      "startingDefensivePatterns": [
+        {
+          "difficulty": "easy",
+          "defensivePatternID": "flat"
+        },
+        {
+          "difficulty": "normal",
+          "defensivePatternID": "flat"
+        },
+        {
+          "difficulty": "hard",
+          "defensivePatternID": "flat"
+        }
+      ],
+      "choiceSet": {
+        "situationID": "hold_reset",
+        "cardIDs": ["pin_down", "curl", "relocate", "hold", "ghost_screen"],
+        "displayOrderSeed": 1206
+      },
+      "cardRules": [
+        {
+          "cardID": "pin_down",
+          "contextualRank": 1,
+          "stars": 5,
+          "baseResult": {
+            "kind": "cleanShot",
+            "shotType": "threePoint",
+            "shotQuality": "open"
+          },
+          "predictionMatchOverrides": [
+            {
+              "difficulty": "normal",
+              "result": {
+                "kind": "forcedShot",
+                "shotType": "threePoint",
+                "shotQuality": "lightlyContested"
+              },
+              "explanationFactIDs": ["normal_prediction_escalation"]
+            },
+            {
+              "difficulty": "hard",
+              "result": {
+                "kind": "forcedShot",
+                "shotType": "threePoint",
+                "shotQuality": "heavilyContested"
+              },
+              "explanationFactIDs": ["hard_prediction_denial"]
+            }
+          ],
+          "incompatiblePatternOverrides": [],
+          "explanationFactIDs": ["kanny_shot_window"]
+        },
+        {
+          "cardID": "curl",
+          "contextualRank": 2,
+          "stars": 4,
+          "baseResult": {
+            "kind": "forcedShot",
+            "shotType": "midRange",
+            "shotQuality": "lightlyContested"
+          },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [],
+          "explanationFactIDs": ["curl_is_secondary"]
+        },
+        {
+          "cardID": "relocate",
+          "contextualRank": 3,
+          "stars": 3,
+          "baseResult": {
+            "kind": "forcedShot",
+            "shotType": "threePoint",
+            "shotQuality": "heavilyContested"
+          },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [
+            {
+              "difficulty": "normal",
+              "result": {
+                "kind": "forcedShot",
+                "shotType": "threePoint",
+                "shotQuality": "heavilyContested"
+              },
+              "explanationFactIDs": ["switch_waits"]
+            },
+            {
+              "difficulty": "hard",
+              "result": {
+                "kind": "passStolen"
+              },
+              "explanationFactIDs": ["hard_prediction_denial"]
+            }
+          ],
+          "explanationFactIDs": ["relocate_repeated"]
+        },
+        {
+          "cardID": "hold",
+          "contextualRank": 4,
+          "stars": 2,
+          "baseResult": {
+            "kind": "forcedShot",
+            "shotType": "midRange",
+            "shotQuality": "heavilyContested"
+          },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [],
+          "explanationFactIDs": ["clock_cost"]
+        },
+        {
+          "cardID": "ghost_screen",
+          "contextualRank": 5,
+          "stars": 1,
+          "baseResult": {
+            "kind": "turnover",
+            "turnoverReason": "deniedPassingLane"
+          },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [
+            {
+              "difficulty": "normal",
+              "result": {
+                "kind": "turnover",
+                "turnoverReason": "deniedPassingLane"
+              },
+              "explanationFactIDs": ["switch_waits"]
+            },
+            {
+              "difficulty": "hard",
+              "result": {
+                "kind": "passStolen"
+              },
+              "explanationFactIDs": ["hard_prediction_denial"]
+            }
+          ],
+          "explanationFactIDs": ["straight_cut_denied"]
+        }
+      ],
+      "startingShotClock": null,
+      "summaryFactIDs": ["clock_cost"]
+    },
+    {
+      "id": "ice_side",
+      "displayNameJP": "サイド封鎖",
+      "displayNameEN": "Side Ice",
+      "formationID": "ice_side",
+      "kannySpot": "rightWing",
+      "ballHandlerRole": "primaryBallHandler",
+      "availableRoles": ["kanny", "primaryBallHandler", "screener", "wing", "big"],
+      "stateTags": ["side_contain", "middle_denied"],
+      "startingDefensivePatterns": [
+        {
+          "difficulty": "easy",
+          "defensivePatternID": "ice"
+        },
+        {
+          "difficulty": "normal",
+          "defensivePatternID": "ice"
+        },
+        {
+          "difficulty": "hard",
+          "defensivePatternID": "ice"
+        }
+      ],
+      "choiceSet": {
+        "situationID": "ice_side",
+        "cardIDs": ["backdoor", "re_screen", "flare", "relocate", "straight_cut"],
+        "displayOrderSeed": 1207
+      },
+      "cardRules": [
+        {
+          "cardID": "backdoor",
+          "contextualRank": 1,
+          "stars": 5,
+          "baseResult": {
+            "kind": "cleanShot",
+            "shotType": "threePoint",
+            "shotQuality": "open"
+          },
+          "predictionMatchOverrides": [
+            {
+              "difficulty": "normal",
+              "result": {
+                "kind": "forcedShot",
+                "shotType": "threePoint",
+                "shotQuality": "lightlyContested"
+              },
+              "explanationFactIDs": ["normal_prediction_escalation"]
+            },
+            {
+              "difficulty": "hard",
+              "result": {
+                "kind": "forcedShot",
+                "shotType": "threePoint",
+                "shotQuality": "heavilyContested"
+              },
+              "explanationFactIDs": ["hard_prediction_denial"]
+            }
+          ],
+          "incompatiblePatternOverrides": [],
+          "explanationFactIDs": ["kanny_shot_window"]
+        },
+        {
+          "cardID": "re_screen",
+          "contextualRank": 2,
+          "stars": 4,
+          "baseResult": {
+            "kind": "forcedShot",
+            "shotType": "midRange",
+            "shotQuality": "lightlyContested"
+          },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [],
+          "explanationFactIDs": ["curl_is_secondary"]
+        },
+        {
+          "cardID": "flare",
+          "contextualRank": 3,
+          "stars": 3,
+          "baseResult": {
+            "kind": "forcedShot",
+            "shotType": "threePoint",
+            "shotQuality": "heavilyContested"
+          },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [
+            {
+              "difficulty": "normal",
+              "result": {
+                "kind": "forcedShot",
+                "shotType": "threePoint",
+                "shotQuality": "heavilyContested"
+              },
+              "explanationFactIDs": ["switch_waits"]
+            },
+            {
+              "difficulty": "hard",
+              "result": {
+                "kind": "passStolen"
+              },
+              "explanationFactIDs": ["hard_prediction_denial"]
+            }
+          ],
+          "explanationFactIDs": ["relocate_repeated"]
+        },
+        {
+          "cardID": "relocate",
+          "contextualRank": 4,
+          "stars": 2,
+          "baseResult": {
+            "kind": "forcedShot",
+            "shotType": "midRange",
+            "shotQuality": "heavilyContested"
+          },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [],
+          "explanationFactIDs": ["clock_cost"]
+        },
+        {
+          "cardID": "straight_cut",
+          "contextualRank": 5,
+          "stars": 1,
+          "baseResult": {
+            "kind": "turnover",
+            "turnoverReason": "deniedPassingLane"
+          },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [
+            {
+              "difficulty": "normal",
+              "result": {
+                "kind": "turnover",
+                "turnoverReason": "deniedPassingLane"
+              },
+              "explanationFactIDs": ["switch_waits"]
+            },
+            {
+              "difficulty": "hard",
+              "result": {
+                "kind": "passStolen"
+              },
+              "explanationFactIDs": ["hard_prediction_denial"]
+            }
+          ],
+          "explanationFactIDs": ["straight_cut_denied"]
+        }
+      ],
+      "startingShotClock": null,
+      "summaryFactIDs": ["top_lock_mismatch"]
+    },
+    {
+      "id": "rescreen_switch",
+      "displayNameJP": "リスクリーン後",
+      "displayNameEN": "After the Re-screen",
+      "formationID": "rescreen_switch",
+      "kannySpot": "leftWing",
+      "ballHandlerRole": "primaryBallHandler",
+      "availableRoles": ["kanny", "primaryBallHandler", "screener", "wing", "big"],
+      "stateTags": ["switch_complete", "screen_available"],
+      "startingDefensivePatterns": [
+        {
+          "difficulty": "easy",
+          "defensivePatternID": "switch"
+        },
+        {
+          "difficulty": "normal",
+          "defensivePatternID": "switch"
+        },
+        {
+          "difficulty": "hard",
+          "defensivePatternID": "switch"
+        }
+      ],
+      "choiceSet": {
+        "situationID": "rescreen_switch",
+        "cardIDs": ["pin_down", "curl", "relocate", "hold", "straight_cut"],
+        "displayOrderSeed": 1208
+      },
+      "cardRules": [
+        {
+          "cardID": "pin_down",
+          "contextualRank": 1,
+          "stars": 5,
+          "baseResult": {
+            "kind": "cleanShot",
+            "shotType": "threePoint",
+            "shotQuality": "open"
+          },
+          "predictionMatchOverrides": [
+            {
+              "difficulty": "normal",
+              "result": {
+                "kind": "forcedShot",
+                "shotType": "threePoint",
+                "shotQuality": "lightlyContested"
+              },
+              "explanationFactIDs": ["normal_prediction_escalation"]
+            },
+            {
+              "difficulty": "hard",
+              "result": {
+                "kind": "forcedShot",
+                "shotType": "threePoint",
+                "shotQuality": "heavilyContested"
+              },
+              "explanationFactIDs": ["hard_prediction_denial"]
+            }
+          ],
+          "incompatiblePatternOverrides": [],
+          "explanationFactIDs": ["kanny_shot_window"]
+        },
+        {
+          "cardID": "curl",
+          "contextualRank": 2,
+          "stars": 4,
+          "baseResult": {
+            "kind": "forcedShot",
+            "shotType": "midRange",
+            "shotQuality": "lightlyContested"
+          },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [],
+          "explanationFactIDs": ["curl_is_secondary"]
+        },
+        {
+          "cardID": "relocate",
+          "contextualRank": 3,
+          "stars": 3,
+          "baseResult": {
+            "kind": "forcedShot",
+            "shotType": "threePoint",
+            "shotQuality": "heavilyContested"
+          },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [
+            {
+              "difficulty": "normal",
+              "result": {
+                "kind": "forcedShot",
+                "shotType": "threePoint",
+                "shotQuality": "heavilyContested"
+              },
+              "explanationFactIDs": ["switch_waits"]
+            },
+            {
+              "difficulty": "hard",
+              "result": {
+                "kind": "passStolen"
+              },
+              "explanationFactIDs": ["hard_prediction_denial"]
+            }
+          ],
+          "explanationFactIDs": ["relocate_repeated"]
+        },
+        {
+          "cardID": "hold",
+          "contextualRank": 4,
+          "stars": 2,
+          "baseResult": {
+            "kind": "forcedShot",
+            "shotType": "midRange",
+            "shotQuality": "heavilyContested"
+          },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [],
+          "explanationFactIDs": ["clock_cost"]
+        },
+        {
+          "cardID": "straight_cut",
+          "contextualRank": 5,
+          "stars": 1,
+          "baseResult": {
+            "kind": "turnover",
+            "turnoverReason": "deniedPassingLane"
+          },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [
+            {
+              "difficulty": "normal",
+              "result": {
+                "kind": "turnover",
+                "turnoverReason": "deniedPassingLane"
+              },
+              "explanationFactIDs": ["switch_waits"]
+            },
+            {
+              "difficulty": "hard",
+              "result": {
+                "kind": "passStolen"
+              },
+              "explanationFactIDs": ["hard_prediction_denial"]
+            }
+          ],
+          "explanationFactIDs": ["straight_cut_denied"]
+        }
+      ],
+      "startingShotClock": null,
+      "summaryFactIDs": ["pre_switch_read"]
+    },
+    {
+      "id": "flare_help",
+      "displayNameJP": "フレアを読まれた",
+      "displayNameEN": "Flare Read",
+      "formationID": "flare_help",
+      "kannySpot": "rightCorner",
+      "ballHandlerRole": "primaryBallHandler",
+      "availableRoles": ["kanny", "primaryBallHandler", "screener", "wing", "big"],
+      "stateTags": ["help_loaded", "weak_side_space"],
+      "startingDefensivePatterns": [
+        {
+          "difficulty": "easy",
+          "defensivePatternID": "weak_side"
+        },
+        {
+          "difficulty": "normal",
+          "defensivePatternID": "weak_side"
+        },
+        {
+          "difficulty": "hard",
+          "defensivePatternID": "weak_side"
+        }
+      ],
+      "choiceSet": {
+        "situationID": "flare_help",
+        "cardIDs": ["backdoor", "curl", "flare", "hold", "ghost_screen"],
+        "displayOrderSeed": 1209
+      },
+      "cardRules": [
+        {
+          "cardID": "backdoor",
+          "contextualRank": 1,
+          "stars": 5,
+          "baseResult": {
+            "kind": "cleanShot",
+            "shotType": "threePoint",
+            "shotQuality": "open"
+          },
+          "predictionMatchOverrides": [
+            {
+              "difficulty": "normal",
+              "result": {
+                "kind": "forcedShot",
+                "shotType": "threePoint",
+                "shotQuality": "lightlyContested"
+              },
+              "explanationFactIDs": ["normal_prediction_escalation"]
+            },
+            {
+              "difficulty": "hard",
+              "result": {
+                "kind": "forcedShot",
+                "shotType": "threePoint",
+                "shotQuality": "heavilyContested"
+              },
+              "explanationFactIDs": ["hard_prediction_denial"]
+            }
+          ],
+          "incompatiblePatternOverrides": [],
+          "explanationFactIDs": ["kanny_shot_window"]
+        },
+        {
+          "cardID": "curl",
+          "contextualRank": 2,
+          "stars": 4,
+          "baseResult": {
+            "kind": "forcedShot",
+            "shotType": "midRange",
+            "shotQuality": "lightlyContested"
+          },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [],
+          "explanationFactIDs": ["curl_is_secondary"]
+        },
+        {
+          "cardID": "flare",
+          "contextualRank": 3,
+          "stars": 3,
+          "baseResult": {
+            "kind": "forcedShot",
+            "shotType": "threePoint",
+            "shotQuality": "heavilyContested"
+          },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [
+            {
+              "difficulty": "normal",
+              "result": {
+                "kind": "forcedShot",
+                "shotType": "threePoint",
+                "shotQuality": "heavilyContested"
+              },
+              "explanationFactIDs": ["switch_waits"]
+            },
+            {
+              "difficulty": "hard",
+              "result": {
+                "kind": "passStolen"
+              },
+              "explanationFactIDs": ["hard_prediction_denial"]
+            }
+          ],
+          "explanationFactIDs": ["relocate_repeated"]
+        },
+        {
+          "cardID": "hold",
+          "contextualRank": 4,
+          "stars": 2,
+          "baseResult": {
+            "kind": "forcedShot",
+            "shotType": "midRange",
+            "shotQuality": "heavilyContested"
+          },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [],
+          "explanationFactIDs": ["clock_cost"]
+        },
+        {
+          "cardID": "ghost_screen",
+          "contextualRank": 5,
+          "stars": 1,
+          "baseResult": {
+            "kind": "turnover",
+            "turnoverReason": "deniedPassingLane"
+          },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [
+            {
+              "difficulty": "normal",
+              "result": {
+                "kind": "turnover",
+                "turnoverReason": "deniedPassingLane"
+              },
+              "explanationFactIDs": ["switch_waits"]
+            },
+            {
+              "difficulty": "hard",
+              "result": {
+                "kind": "passStolen"
+              },
+              "explanationFactIDs": ["hard_prediction_denial"]
+            }
+          ],
+          "explanationFactIDs": ["straight_cut_denied"]
+        }
+      ],
+      "startingShotClock": null,
+      "summaryFactIDs": ["flare_early"]
+    },
+    {
+      "id": "hold_ice",
+      "displayNameJP": "ホールド圧力",
+      "displayNameEN": "Hold Pressure",
+      "formationID": "hold_ice",
+      "kannySpot": "leftCorner",
+      "ballHandlerRole": "primaryBallHandler",
+      "availableRoles": ["kanny", "primaryBallHandler", "screener", "wing", "big"],
+      "stateTags": ["clock_cost", "side_contain"],
+      "startingDefensivePatterns": [
+        {
+          "difficulty": "easy",
+          "defensivePatternID": "ice"
+        },
+        {
+          "difficulty": "normal",
+          "defensivePatternID": "ice"
+        },
+        {
+          "difficulty": "hard",
+          "defensivePatternID": "ice"
+        }
+      ],
+      "choiceSet": {
+        "situationID": "hold_ice",
+        "cardIDs": ["pin_down", "re_screen", "flare", "relocate", "ghost_screen"],
+        "displayOrderSeed": 1210
+      },
+      "cardRules": [
+        {
+          "cardID": "pin_down",
+          "contextualRank": 1,
+          "stars": 5,
+          "baseResult": {
+            "kind": "cleanShot",
+            "shotType": "threePoint",
+            "shotQuality": "open"
+          },
+          "predictionMatchOverrides": [
+            {
+              "difficulty": "normal",
+              "result": {
+                "kind": "forcedShot",
+                "shotType": "threePoint",
+                "shotQuality": "lightlyContested"
+              },
+              "explanationFactIDs": ["normal_prediction_escalation"]
+            },
+            {
+              "difficulty": "hard",
+              "result": {
+                "kind": "forcedShot",
+                "shotType": "threePoint",
+                "shotQuality": "heavilyContested"
+              },
+              "explanationFactIDs": ["hard_prediction_denial"]
+            }
+          ],
+          "incompatiblePatternOverrides": [],
+          "explanationFactIDs": ["kanny_shot_window"]
+        },
+        {
+          "cardID": "re_screen",
+          "contextualRank": 2,
+          "stars": 4,
+          "baseResult": {
+            "kind": "forcedShot",
+            "shotType": "midRange",
+            "shotQuality": "lightlyContested"
+          },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [],
+          "explanationFactIDs": ["curl_is_secondary"]
+        },
+        {
+          "cardID": "flare",
+          "contextualRank": 3,
+          "stars": 3,
+          "baseResult": {
+            "kind": "forcedShot",
+            "shotType": "threePoint",
+            "shotQuality": "heavilyContested"
+          },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [
+            {
+              "difficulty": "normal",
+              "result": {
+                "kind": "forcedShot",
+                "shotType": "threePoint",
+                "shotQuality": "heavilyContested"
+              },
+              "explanationFactIDs": ["switch_waits"]
+            },
+            {
+              "difficulty": "hard",
+              "result": {
+                "kind": "passStolen"
+              },
+              "explanationFactIDs": ["hard_prediction_denial"]
+            }
+          ],
+          "explanationFactIDs": ["relocate_repeated"]
+        },
+        {
+          "cardID": "relocate",
+          "contextualRank": 4,
+          "stars": 2,
+          "baseResult": {
+            "kind": "forcedShot",
+            "shotType": "midRange",
+            "shotQuality": "heavilyContested"
+          },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [],
+          "explanationFactIDs": ["clock_cost"]
+        },
+        {
+          "cardID": "ghost_screen",
+          "contextualRank": 5,
+          "stars": 1,
+          "baseResult": {
+            "kind": "turnover",
+            "turnoverReason": "deniedPassingLane"
+          },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [
+            {
+              "difficulty": "normal",
+              "result": {
+                "kind": "turnover",
+                "turnoverReason": "deniedPassingLane"
+              },
+              "explanationFactIDs": ["switch_waits"]
+            },
+            {
+              "difficulty": "hard",
+              "result": {
+                "kind": "passStolen"
+              },
+              "explanationFactIDs": ["hard_prediction_denial"]
+            }
+          ],
+          "explanationFactIDs": ["straight_cut_denied"]
+        }
+      ],
+      "startingShotClock": null,
+      "summaryFactIDs": ["clock_cost"]
+    },
+    {
+      "id": "ghost_blitz",
+      "displayNameJP": "ゴーストを潰された",
+      "displayNameEN": "Ghost Blitzed",
+      "formationID": "ghost_blitz",
+      "kannySpot": "rightWing",
+      "ballHandlerRole": "primaryBallHandler",
+      "availableRoles": ["kanny", "primaryBallHandler", "screener", "wing", "big"],
+      "stateTags": ["ball_pressure", "trap_ready"],
+      "startingDefensivePatterns": [
+        {
+          "difficulty": "easy",
+          "defensivePatternID": "blitz"
+        },
+        {
+          "difficulty": "normal",
+          "defensivePatternID": "blitz"
+        },
+        {
+          "difficulty": "hard",
+          "defensivePatternID": "blitz"
+        }
+      ],
+      "choiceSet": {
+        "situationID": "ghost_blitz",
+        "cardIDs": ["backdoor", "curl", "relocate", "hold", "ghost_screen"],
+        "displayOrderSeed": 1211
+      },
+      "cardRules": [
+        {
+          "cardID": "backdoor",
+          "contextualRank": 1,
+          "stars": 5,
+          "baseResult": {
+            "kind": "cleanShot",
+            "shotType": "threePoint",
+            "shotQuality": "open"
+          },
+          "predictionMatchOverrides": [
+            {
+              "difficulty": "normal",
+              "result": {
+                "kind": "forcedShot",
+                "shotType": "threePoint",
+                "shotQuality": "lightlyContested"
+              },
+              "explanationFactIDs": ["normal_prediction_escalation"]
+            },
+            {
+              "difficulty": "hard",
+              "result": {
+                "kind": "forcedShot",
+                "shotType": "threePoint",
+                "shotQuality": "heavilyContested"
+              },
+              "explanationFactIDs": ["hard_prediction_denial"]
+            }
+          ],
+          "incompatiblePatternOverrides": [],
+          "explanationFactIDs": ["kanny_shot_window"]
+        },
+        {
+          "cardID": "curl",
+          "contextualRank": 2,
+          "stars": 4,
+          "baseResult": {
+            "kind": "forcedShot",
+            "shotType": "midRange",
+            "shotQuality": "lightlyContested"
+          },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [],
+          "explanationFactIDs": ["curl_is_secondary"]
+        },
+        {
+          "cardID": "relocate",
+          "contextualRank": 3,
+          "stars": 3,
+          "baseResult": {
+            "kind": "forcedShot",
+            "shotType": "threePoint",
+            "shotQuality": "heavilyContested"
+          },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [
+            {
+              "difficulty": "normal",
+              "result": {
+                "kind": "forcedShot",
+                "shotType": "threePoint",
+                "shotQuality": "heavilyContested"
+              },
+              "explanationFactIDs": ["switch_waits"]
+            },
+            {
+              "difficulty": "hard",
+              "result": {
+                "kind": "passStolen"
+              },
+              "explanationFactIDs": ["hard_prediction_denial"]
+            }
+          ],
+          "explanationFactIDs": ["relocate_repeated"]
+        },
+        {
+          "cardID": "hold",
+          "contextualRank": 4,
+          "stars": 2,
+          "baseResult": {
+            "kind": "forcedShot",
+            "shotType": "midRange",
+            "shotQuality": "heavilyContested"
+          },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [],
+          "explanationFactIDs": ["clock_cost"]
+        },
+        {
+          "cardID": "ghost_screen",
+          "contextualRank": 5,
+          "stars": 1,
+          "baseResult": {
+            "kind": "turnover",
+            "turnoverReason": "deniedPassingLane"
+          },
+          "predictionMatchOverrides": [],
+          "incompatiblePatternOverrides": [
+            {
+              "difficulty": "normal",
+              "result": {
+                "kind": "turnover",
+                "turnoverReason": "deniedPassingLane"
+              },
+              "explanationFactIDs": ["switch_waits"]
+            },
+            {
+              "difficulty": "hard",
+              "result": {
+                "kind": "passStolen"
+              },
+              "explanationFactIDs": ["hard_prediction_denial"]
+            }
+          ],
+          "explanationFactIDs": ["straight_cut_denied"]
+        }
+      ],
+      "startingShotClock": null,
+      "summaryFactIDs": ["ghost_is_trap"]
     }
   ],
   "timelines": [
-    { "id": "backdoor_cut", "duration": 1.0, "events": [] },
-    { "id": "pin_down_run", "duration": 1.1, "events": [] },
-    { "id": "curl_cut", "duration": 1.0, "events": [] },
-    { "id": "hold_ball", "duration": 0.8, "events": [] },
-    { "id": "straight_cut_run", "duration": 0.9, "events": [] },
-    { "id": "relocate_run", "duration": 0.9, "events": [] },
-    { "id": "re_screen_arc", "duration": 1.1, "events": [] },
-    { "id": "flare_cut", "duration": 1.0, "events": [] },
-    { "id": "ghost_screen_move", "duration": 0.9, "events": [] }
+    {
+      "id": "backdoor_cut",
+      "duration": 1.0,
+      "events": []
+    },
+    {
+      "id": "pin_down_run",
+      "duration": 1.1,
+      "events": []
+    },
+    {
+      "id": "curl_cut",
+      "duration": 1.0,
+      "events": []
+    },
+    {
+      "id": "hold_ball",
+      "duration": 0.8,
+      "events": []
+    },
+    {
+      "id": "straight_cut_run",
+      "duration": 0.9,
+      "events": []
+    },
+    {
+      "id": "relocate_run",
+      "duration": 0.9,
+      "events": []
+    },
+    {
+      "id": "re_screen_arc",
+      "duration": 1.1,
+      "events": []
+    },
+    {
+      "id": "flare_cut",
+      "duration": 1.0,
+      "events": []
+    },
+    {
+      "id": "ghost_screen_move",
+      "duration": 0.9,
+      "events": []
+    }
   ],
   "glossaryEntries": [
-    { "id": "backdoor", "displayNameJP": "バックドア", "displayNameEN": "Backdoor", "category": "cut", "shortDefinitionJP": "守備者の背後へ切り込む動き。", "detailedDefinitionJP": "トップロックで正面の受け渡しが閉じたとき、背後の空間を使うカット。", "relatedEntryIDs": [], "linkedOffenseCardIDs": ["backdoor"], "linkedDefensePatternIDs": [], "animationID": "backdoor_cut" },
-    { "id": "pin_down", "displayNameJP": "ピンダウン", "displayNameEN": "Pin Down", "category": "screen", "shortDefinitionJP": "下から上がるシューターを支えるスクリーン。", "detailedDefinitionJP": "守備が追走する前提で、Kannyをウイングへ上げる基本のスクリーン。", "relatedEntryIDs": [], "linkedOffenseCardIDs": ["pin_down"], "linkedDefensePatternIDs": [], "animationID": "pin_down_run" },
-    { "id": "curl", "displayNameJP": "カール", "displayNameEN": "Curl", "category": "cut", "shortDefinitionJP": "スクリーンに沿ってゴール方向へ巻く。", "detailedDefinitionJP": "追走の角度を利用して内側へ巻くカット。", "relatedEntryIDs": [], "linkedOffenseCardIDs": ["curl"], "linkedDefensePatternIDs": [], "animationID": "curl_cut" },
-    { "id": "hold", "displayNameJP": "ホールド", "displayNameEN": "Hold", "category": "offense", "shortDefinitionJP": "ボールを保持して次の動きを待つ。", "detailedDefinitionJP": "安全だがショットクロックを消費するため、明確な理由が必要。", "relatedEntryIDs": [], "linkedOffenseCardIDs": ["hold"], "linkedDefensePatternIDs": [], "animationID": "hold_ball" },
-    { "id": "straight_cut", "displayNameJP": "ストレートカット", "displayNameEN": "Straight Cut", "category": "cut", "shortDefinitionJP": "正面へ直接走るカット。", "detailedDefinitionJP": "トップロックが正面ルートを守る場面では適さない。", "relatedEntryIDs": [], "linkedOffenseCardIDs": ["straight_cut"], "linkedDefensePatternIDs": [], "animationID": "straight_cut_run" },
-    { "id": "relocate", "displayNameJP": "リロケート", "displayNameEN": "Relocate", "category": "offense", "shortDefinitionJP": "パス後に空いた射程へ動き直す。", "detailedDefinitionJP": "最初のカットで生じた守備の回収遅れを、次の受け位置に変える。", "relatedEntryIDs": [], "linkedOffenseCardIDs": ["relocate"], "linkedDefensePatternIDs": [], "animationID": "relocate_run" },
-    { "id": "re_screen", "displayNameJP": "リスクリーン", "displayNameEN": "Re-screen", "category": "screen", "shortDefinitionJP": "角度を変えてもう一度スクリーンをかける。", "detailedDefinitionJP": "最初の守備対応で得た情報を使い、スクリーンの方向を変える。", "relatedEntryIDs": [], "linkedOffenseCardIDs": ["re_screen"], "linkedDefensePatternIDs": [], "animationID": "re_screen_arc" },
-    { "id": "flare", "displayNameJP": "フレア", "displayNameEN": "Flare", "category": "cut", "shortDefinitionJP": "外側へ逃げてパス角度を作るカット。", "detailedDefinitionJP": "ヘルプが内側へ寄ったあと、外側の射程へ逃げる。", "relatedEntryIDs": [], "linkedOffenseCardIDs": ["flare"], "linkedDefensePatternIDs": [], "animationID": "flare_cut" },
-    { "id": "ghost_screen", "displayNameJP": "ゴーストスクリーン", "displayNameEN": "Ghost Screen", "category": "screen", "shortDefinitionJP": "接触せずにスクリーンを見せて外れる。", "detailedDefinitionJP": "スイッチを誘いながら、本来の受け位置をずらすフェイク。", "relatedEntryIDs": [], "linkedOffenseCardIDs": ["ghost_screen"], "linkedDefensePatternIDs": [], "animationID": "ghost_screen_move" },
-    { "id": "flat", "displayNameJP": "フラット", "displayNameEN": "Flat", "category": "defense", "shortDefinitionJP": "基本位置を保つ守備。", "detailedDefinitionJP": "過度な先読みをせず、基本の間合いを維持する。", "relatedEntryIDs": [], "linkedOffenseCardIDs": [], "linkedDefensePatternIDs": ["flat"], "animationID": null },
-    { "id": "basic_chase", "displayNameJP": "ベーシックチェイス", "displayNameEN": "Basic Chase", "category": "defense", "shortDefinitionJP": "シューターを追走する守備。", "detailedDefinitionJP": "スクリーンを越えてKannyを追う基本対応。", "relatedEntryIDs": [], "linkedOffenseCardIDs": [], "linkedDefensePatternIDs": ["basic_chase"], "animationID": null },
-    { "id": "top_lock", "displayNameJP": "トップロック", "displayNameEN": "Top Lock", "category": "defense", "shortDefinitionJP": "スクリーン上側への受けを先回りして消す。", "detailedDefinitionJP": "Kannyの正面ルートを切り、背後のバックドアを誘う。", "relatedEntryIDs": [], "linkedOffenseCardIDs": [], "linkedDefensePatternIDs": ["top_lock"], "animationID": null },
-    { "id": "top_lock_low_man", "displayNameJP": "トップロック＋ローマンヘルプ", "displayNameEN": "Top Lock + Low-Man Help", "category": "help", "shortDefinitionJP": "トップロックに低い位置のヘルプを重ねる。", "detailedDefinitionJP": "正面を消しつつ、バックドアのフィニッシュまで助ける複合守備。", "relatedEntryIDs": [], "linkedOffenseCardIDs": [], "linkedDefensePatternIDs": ["top_lock_low_man"], "animationID": null },
-    { "id": "low_man_loaded", "displayNameJP": "ローマンヘルプ・ロード", "displayNameEN": "Loaded Low-Man Help", "category": "help", "shortDefinitionJP": "低い位置のヘルパーを先置きする。", "detailedDefinitionJP": "バックドアを通された後でも、リムでのフィニッシュを守る。", "relatedEntryIDs": [], "linkedOffenseCardIDs": [], "linkedDefensePatternIDs": ["low_man_loaded"], "animationID": null },
-    { "id": "switch_ready", "displayNameJP": "スイッチ準備", "displayNameEN": "Switch Ready", "category": "defense", "shortDefinitionJP": "次のスクリーンで即座に受け渡す準備。", "detailedDefinitionJP": "同じリロケートを続ける攻撃に対し、守備の追走を交換する。", "relatedEntryIDs": [], "linkedOffenseCardIDs": [], "linkedDefensePatternIDs": ["switch_ready"], "animationID": null },
-    { "id": "face_guard", "displayNameJP": "フェイスガード", "displayNameEN": "Face Guard", "category": "defense", "shortDefinitionJP": "ボールを見ずにシューターへ張り付く。", "detailedDefinitionJP": "Kannyへのキャッチを最優先で消す強い否定守備。", "relatedEntryIDs": [], "linkedOffenseCardIDs": [], "linkedDefensePatternIDs": ["face_guard"], "animationID": null },
-    { "id": "double_team", "displayNameJP": "ダブルチーム", "displayNameEN": "Double Team", "category": "defense", "shortDefinitionJP": "二人でボールまたは受け手を囲む。", "detailedDefinitionJP": "残り時間が少ないときに、決まった受け渡しを強く止める。", "relatedEntryIDs": [], "linkedOffenseCardIDs": [], "linkedDefensePatternIDs": ["double_team"], "animationID": null }
+    {
+      "id": "backdoor",
+      "displayNameJP": "バックドア",
+      "displayNameEN": "Backdoor",
+      "category": "cut",
+      "shortDefinitionJP": "守備者の背後へ切り込む動き。",
+      "detailedDefinitionJP": "トップロックで正面の受け渡しが閉じたとき、背後の空間を使うカット。",
+      "relatedEntryIDs": [],
+      "linkedOffenseCardIDs": ["backdoor"],
+      "linkedDefensePatternIDs": [],
+      "animationID": "backdoor_cut"
+    },
+    {
+      "id": "pin_down",
+      "displayNameJP": "ピンダウン",
+      "displayNameEN": "Pin Down",
+      "category": "screen",
+      "shortDefinitionJP": "下から上がるシューターを支えるスクリーン。",
+      "detailedDefinitionJP": "守備が追走する前提で、Kannyをウイングへ上げる基本のスクリーン。",
+      "relatedEntryIDs": [],
+      "linkedOffenseCardIDs": ["pin_down"],
+      "linkedDefensePatternIDs": [],
+      "animationID": "pin_down_run"
+    },
+    {
+      "id": "curl",
+      "displayNameJP": "カール",
+      "displayNameEN": "Curl",
+      "category": "cut",
+      "shortDefinitionJP": "スクリーンに沿ってゴール方向へ巻く。",
+      "detailedDefinitionJP": "追走の角度を利用して内側へ巻くカット。",
+      "relatedEntryIDs": [],
+      "linkedOffenseCardIDs": ["curl"],
+      "linkedDefensePatternIDs": [],
+      "animationID": "curl_cut"
+    },
+    {
+      "id": "hold",
+      "displayNameJP": "ホールド",
+      "displayNameEN": "Hold",
+      "category": "offense",
+      "shortDefinitionJP": "ボールを保持して次の動きを待つ。",
+      "detailedDefinitionJP": "安全だがショットクロックを消費するため、明確な理由が必要。",
+      "relatedEntryIDs": [],
+      "linkedOffenseCardIDs": ["hold"],
+      "linkedDefensePatternIDs": [],
+      "animationID": "hold_ball"
+    },
+    {
+      "id": "straight_cut",
+      "displayNameJP": "ストレートカット",
+      "displayNameEN": "Straight Cut",
+      "category": "cut",
+      "shortDefinitionJP": "正面へ直接走るカット。",
+      "detailedDefinitionJP": "トップロックが正面ルートを守る場面では適さない。",
+      "relatedEntryIDs": [],
+      "linkedOffenseCardIDs": ["straight_cut"],
+      "linkedDefensePatternIDs": [],
+      "animationID": "straight_cut_run"
+    },
+    {
+      "id": "relocate",
+      "displayNameJP": "リロケート",
+      "displayNameEN": "Relocate",
+      "category": "offense",
+      "shortDefinitionJP": "パス後に空いた射程へ動き直す。",
+      "detailedDefinitionJP": "最初のカットで生じた守備の回収遅れを、次の受け位置に変える。",
+      "relatedEntryIDs": [],
+      "linkedOffenseCardIDs": ["relocate"],
+      "linkedDefensePatternIDs": [],
+      "animationID": "relocate_run"
+    },
+    {
+      "id": "re_screen",
+      "displayNameJP": "リスクリーン",
+      "displayNameEN": "Re-screen",
+      "category": "screen",
+      "shortDefinitionJP": "角度を変えてもう一度スクリーンをかける。",
+      "detailedDefinitionJP": "最初の守備対応で得た情報を使い、スクリーンの方向を変える。",
+      "relatedEntryIDs": [],
+      "linkedOffenseCardIDs": ["re_screen"],
+      "linkedDefensePatternIDs": [],
+      "animationID": "re_screen_arc"
+    },
+    {
+      "id": "flare",
+      "displayNameJP": "フレア",
+      "displayNameEN": "Flare",
+      "category": "cut",
+      "shortDefinitionJP": "外側へ逃げてパス角度を作るカット。",
+      "detailedDefinitionJP": "ヘルプが内側へ寄ったあと、外側の射程へ逃げる。",
+      "relatedEntryIDs": [],
+      "linkedOffenseCardIDs": ["flare"],
+      "linkedDefensePatternIDs": [],
+      "animationID": "flare_cut"
+    },
+    {
+      "id": "ghost_screen",
+      "displayNameJP": "ゴーストスクリーン",
+      "displayNameEN": "Ghost Screen",
+      "category": "screen",
+      "shortDefinitionJP": "接触せずにスクリーンを見せて外れる。",
+      "detailedDefinitionJP": "スイッチを誘いながら、本来の受け位置をずらすフェイク。",
+      "relatedEntryIDs": [],
+      "linkedOffenseCardIDs": ["ghost_screen"],
+      "linkedDefensePatternIDs": [],
+      "animationID": "ghost_screen_move"
+    },
+    {
+      "id": "flat",
+      "displayNameJP": "フラット",
+      "displayNameEN": "Flat",
+      "category": "defense",
+      "shortDefinitionJP": "基本位置を保つ守備。",
+      "detailedDefinitionJP": "過度な先読みをせず、基本の間合いを維持する。",
+      "relatedEntryIDs": [],
+      "linkedOffenseCardIDs": [],
+      "linkedDefensePatternIDs": ["flat"],
+      "animationID": null
+    },
+    {
+      "id": "basic_chase",
+      "displayNameJP": "チェイス",
+      "displayNameEN": "Chase",
+      "category": "defense",
+      "shortDefinitionJP": "シューターを追走する守備。",
+      "detailedDefinitionJP": "スクリーンを越えてKannyを追う基本対応。",
+      "relatedEntryIDs": [],
+      "linkedOffenseCardIDs": [],
+      "linkedDefensePatternIDs": ["basic_chase"],
+      "animationID": null
+    },
+    {
+      "id": "backdoor_late_recovery",
+      "displayNameJP": "遅れたリカバリー",
+      "displayNameEN": "Late Recovery",
+      "category": "defense",
+      "shortDefinitionJP": "バックドアへの回収が一歩遅れた守備。",
+      "detailedDefinitionJP": "Kannyのマークはカットを追い切れず、リム側のヘルプも遅れている。",
+      "relatedEntryIDs": ["basic_chase"],
+      "linkedOffenseCardIDs": [],
+      "linkedDefensePatternIDs": ["backdoor_late_recovery"],
+      "animationID": null
+    },
+    {
+      "id": "top_lock",
+      "displayNameJP": "トップロック",
+      "displayNameEN": "Top Lock",
+      "category": "defense",
+      "shortDefinitionJP": "スクリーン上側への受けを先回りして消す。",
+      "detailedDefinitionJP": "Kannyの正面ルートを切り、背後のバックドアを誘う。",
+      "relatedEntryIDs": [],
+      "linkedOffenseCardIDs": [],
+      "linkedDefensePatternIDs": ["top_lock"],
+      "animationID": null
+    },
+    {
+      "id": "top_lock_low_man",
+      "displayNameJP": "トップロック＋ローマンヘルプ",
+      "displayNameEN": "Top Lock + Low-Man Help",
+      "category": "help",
+      "shortDefinitionJP": "トップロックに低い位置のヘルプを重ねる。",
+      "detailedDefinitionJP": "正面を消しつつ、バックドアのフィニッシュまで助ける複合守備。",
+      "relatedEntryIDs": [],
+      "linkedOffenseCardIDs": [],
+      "linkedDefensePatternIDs": ["top_lock_low_man"],
+      "animationID": null
+    },
+    {
+      "id": "low_man_loaded",
+      "displayNameJP": "ローマンヘルプ・ロード",
+      "displayNameEN": "Loaded Low-Man Help",
+      "category": "help",
+      "shortDefinitionJP": "低い位置のヘルパーを先置きする。",
+      "detailedDefinitionJP": "バックドアを通された後でも、リムでのフィニッシュを守る。",
+      "relatedEntryIDs": [],
+      "linkedOffenseCardIDs": [],
+      "linkedDefensePatternIDs": ["low_man_loaded"],
+      "animationID": null
+    },
+    {
+      "id": "late_closeout",
+      "displayNameJP": "遅れたクローズアウト",
+      "displayNameEN": "Late Closeout",
+      "category": "defense",
+      "shortDefinitionJP": "外側への回収が遅れた守備。",
+      "detailedDefinitionJP": "Kannyのリロケートに対し、守備者が内側から遅れて出るため外側に余白が残る。",
+      "relatedEntryIDs": ["basic_chase"],
+      "linkedOffenseCardIDs": [],
+      "linkedDefensePatternIDs": ["late_closeout"],
+      "animationID": null
+    },
+    {
+      "id": "switch_ready",
+      "displayNameJP": "スイッチ準備",
+      "displayNameEN": "Switch Ready",
+      "category": "defense",
+      "shortDefinitionJP": "次のスクリーンで即座に受け渡す準備。",
+      "detailedDefinitionJP": "同じリロケートを続ける攻撃に対し、守備の追走を交換する。",
+      "relatedEntryIDs": [],
+      "linkedOffenseCardIDs": [],
+      "linkedDefensePatternIDs": ["switch_ready"],
+      "animationID": null
+    },
+    {
+      "id": "face_guard",
+      "displayNameJP": "フェイスガード",
+      "displayNameEN": "Face Guard",
+      "category": "defense",
+      "shortDefinitionJP": "ボールを見ずにシューターへ張り付く。",
+      "detailedDefinitionJP": "Kannyへのキャッチを最優先で消す強い否定守備。",
+      "relatedEntryIDs": [],
+      "linkedOffenseCardIDs": [],
+      "linkedDefensePatternIDs": ["face_guard"],
+      "animationID": null
+    },
+    {
+      "id": "double_team",
+      "displayNameJP": "ダブルチーム",
+      "displayNameEN": "Double Team",
+      "category": "defense",
+      "shortDefinitionJP": "二人でボールまたは受け手を囲む。",
+      "detailedDefinitionJP": "残り時間が少ないときに、決まった受け渡しを強く止める。",
+      "relatedEntryIDs": [],
+      "linkedOffenseCardIDs": [],
+      "linkedDefensePatternIDs": ["double_team"],
+      "animationID": null
+    },
+    {
+      "id": "switch",
+      "displayNameJP": "スイッチ",
+      "displayNameEN": "Switch",
+      "category": "defense",
+      "shortDefinitionJP": "スクリーンに対して担当を交換する。",
+      "detailedDefinitionJP": "スクリーンで生まれる追走の遅れを、担当の受け渡しで消す。",
+      "relatedEntryIDs": ["basic_chase"],
+      "linkedOffenseCardIDs": [],
+      "linkedDefensePatternIDs": ["switch"],
+      "animationID": null
+    },
+    {
+      "id": "blitz",
+      "displayNameJP": "ブリッツ",
+      "displayNameEN": "Blitz",
+      "category": "defense",
+      "shortDefinitionJP": "二人でボールマンを止めるトラップ。",
+      "detailedDefinitionJP": "近いヘルパーを当てて判断時間を奪い、ボールマンの最初の展開を止める。",
+      "relatedEntryIDs": ["switch"],
+      "linkedOffenseCardIDs": [],
+      "linkedDefensePatternIDs": ["blitz"],
+      "animationID": null
+    },
+    {
+      "id": "ice",
+      "displayNameJP": "アイス",
+      "displayNameEN": "Ice",
+      "category": "defense",
+      "shortDefinitionJP": "中央を閉じてベースライン側へ限定する。",
+      "detailedDefinitionJP": "サイドの攻撃をスクリーンと反対側へ追い込み、中央のペイント侵入を消す。",
+      "relatedEntryIDs": ["blitz"],
+      "linkedOffenseCardIDs": [],
+      "linkedDefensePatternIDs": ["ice"],
+      "animationID": null
+    },
+    {
+      "id": "weak_side",
+      "displayNameJP": "ウィーク",
+      "displayNameEN": "Weak",
+      "category": "defense",
+      "shortDefinitionJP": "弱サイドを低い位置へ寄せる守備。",
+      "detailedDefinitionJP": "ボールから遠い守備者をペイントへ寄せ、カットとロールを複数人で止める。",
+      "relatedEntryIDs": ["low_man_loaded"],
+      "linkedOffenseCardIDs": [],
+      "linkedDefensePatternIDs": ["weak_side"],
+      "animationID": null
+    }
   ],
   "explanationFacts": [
-    { "id": "initial_read", "textJP": "トップロックは正面の受けを消すため、背後のルートを読む。", "textEN": "A top lock removes the front route, so read the route behind it." },
-    { "id": "backdoor_counter", "textJP": "バックドアはトップロックの背後を使い、守備をリム方向へ動かした。", "textEN": "The backdoor used the space behind the top lock and moved the defense to the rim." },
-    { "id": "pin_down_read", "textJP": "ピンダウンは基本だが、この守備は最初からその受けを予測している。", "textEN": "The pin down is standard, but this defense is already expecting it." },
-    { "id": "normal_prediction_escalation", "textJP": "守備は選択を読んだため、次の局面でヘルプを強めた。", "textEN": "The defense read the action and escalated help in the next situation." },
-    { "id": "hard_prediction_denial", "textJP": "ハードでは予測一致がキャッチ否定またはスティールまで発展する。", "textEN": "On hard, a matched prediction can become a catch denial or steal." },
-    { "id": "top_lock_mismatch", "textJP": "正面のカットはトップロックが守るルートと重なっている。", "textEN": "The front cut overlaps the route protected by the top lock." },
-    { "id": "chase_closes_curl", "textJP": "チェイス守備はカールの内側ルートを追い詰めた。", "textEN": "The chase defense closed the curl's inside route." },
-    { "id": "curl_is_secondary", "textJP": "カールは次善策であり、最初の空間を最大化しない。", "textEN": "The curl is a secondary option and does not maximize the first opening." },
-    { "id": "clock_cost", "textJP": "ホールドは安全でも、ショットクロックを取り戻せない。", "textEN": "Holding may be safe, but it does not recover shot-clock time." },
-    { "id": "straight_cut_denied", "textJP": "直接の受けは守備者の否定ラインに入っている。", "textEN": "The direct catch enters the defender's denial line." },
-    { "id": "relocate_opens_window", "textJP": "リロケートはヘルプの回収方向と逆の射程を作る。", "textEN": "The relocate creates range opposite the helper's recovery." },
-    { "id": "re_screen_secondary", "textJP": "リスクリーンは使えるが、今はリロケートより時間を使う。", "textEN": "The re-screen is viable, but costs more time than the relocate here." },
-    { "id": "pre_switch_read", "textJP": "守備はスクリーン前に受け渡しを準備している。", "textEN": "The defense has prepared the switch before the screen arrives." },
-    { "id": "flare_early", "textJP": "フレアはまだヘルプを十分に動かせていない。", "textEN": "The flare is early before help has moved enough." },
-    { "id": "ghost_is_trap", "textJP": "ゴーストは見せ場としては自然でも、この局面では守備の準備を崩せない。", "textEN": "The ghost looks plausible, but does not disrupt this prepared defense." },
-    { "id": "kanny_shot_window", "textJP": "連続した切り替えでKannyの外側の射程が開いた。", "textEN": "The chained reads opened Kanny's perimeter shooting window." },
-    { "id": "switch_waits", "textJP": "同じリロケートを繰り返すと、スイッチ準備が待ち構える。", "textEN": "Repeating the relocate lets the switch-ready defense wait for it." },
-    { "id": "relocate_repeated", "textJP": "二度目のリロケートは守備の回収に重なり、優位を作れない。", "textEN": "The second relocate overlaps the defense's recovery and creates no advantage." },
-    { "id": "shot_clock_expired", "textJP": "有効なショットリリース前にショットクロックが切れた。", "textEN": "The shot clock expired before a valid shot release." },
-    { "id": "hard_low_rank_denied", "textJP": "ハードでは3番手以下の継続ルートが有利に転ぶことはない。", "textEN": "On hard, third-ranked or lower continuation routes cannot become advantageous." }
+    {
+      "id": "initial_read",
+      "textJP": "トップロックは正面の受けを消すため、背後のルートを読む。",
+      "textEN": "A top lock removes the front route, so read the route behind it."
+    },
+    {
+      "id": "backdoor_counter",
+      "textJP": "バックドアはトップロックの背後を使い、守備をリム方向へ動かした。",
+      "textEN": "The backdoor used the space behind the top lock and moved the defense to the rim."
+    },
+    {
+      "id": "pin_down_read",
+      "textJP": "ピンダウンは基本だが、この守備は最初からその受けを予測している。",
+      "textEN": "The pin down is standard, but this defense is already expecting it."
+    },
+    {
+      "id": "normal_prediction_escalation",
+      "textJP": "守備は選択を読んだため、次の局面でヘルプを強めた。",
+      "textEN": "The defense read the action and escalated help in the next situation."
+    },
+    {
+      "id": "hard_prediction_denial",
+      "textJP": "ハードでは予測一致がキャッチ否定またはスティールまで発展する。",
+      "textEN": "On hard, a matched prediction can become a catch denial or steal."
+    },
+    {
+      "id": "top_lock_mismatch",
+      "textJP": "正面のカットはトップロックが守るルートと重なっている。",
+      "textEN": "The front cut overlaps the route protected by the top lock."
+    },
+    {
+      "id": "chase_closes_curl",
+      "textJP": "チェイス守備はカールの内側ルートを追い詰めた。",
+      "textEN": "The chase defense closed the curl's inside route."
+    },
+    {
+      "id": "curl_is_secondary",
+      "textJP": "カールは次善策であり、最初の空間を最大化しない。",
+      "textEN": "The curl is a secondary option and does not maximize the first opening."
+    },
+    {
+      "id": "clock_cost",
+      "textJP": "ホールドは安全でも、ショットクロックを取り戻せない。",
+      "textEN": "Holding may be safe, but it does not recover shot-clock time."
+    },
+    {
+      "id": "second_chance_available",
+      "textJP": "守備に読まれても、ボールは失わず次の局面で攻め直せる。",
+      "textEN": "Even after the defense reads the action, the ball stays live for the next situation."
+    },
+    {
+      "id": "straight_cut_denied",
+      "textJP": "直接の受けは守備者の否定ラインに入っている。",
+      "textEN": "The direct catch enters the defender's denial line."
+    },
+    {
+      "id": "relocate_opens_window",
+      "textJP": "リロケートはヘルプの回収方向と逆の射程を作る。",
+      "textEN": "The relocate creates range opposite the helper's recovery."
+    },
+    {
+      "id": "re_screen_secondary",
+      "textJP": "リスクリーンは使えるが、今はリロケートより時間を使う。",
+      "textEN": "The re-screen is viable, but costs more time than the relocate here."
+    },
+    {
+      "id": "pre_switch_read",
+      "textJP": "守備はスクリーン前に受け渡しを準備している。",
+      "textEN": "The defense has prepared the switch before the screen arrives."
+    },
+    {
+      "id": "flare_early",
+      "textJP": "フレアはまだヘルプを十分に動かせていない。",
+      "textEN": "The flare is early before help has moved enough."
+    },
+    {
+      "id": "ghost_is_trap",
+      "textJP": "ゴーストは見せ場としては自然でも、この局面では守備の準備を崩せない。",
+      "textEN": "The ghost looks plausible, but does not disrupt this prepared defense."
+    },
+    {
+      "id": "kanny_shot_window",
+      "textJP": "連続した切り替えでKannyの外側の射程が開いた。",
+      "textEN": "The chained reads opened Kanny's perimeter shooting window."
+    },
+    {
+      "id": "switch_waits",
+      "textJP": "同じリロケートを繰り返すと、スイッチ準備が待ち構える。",
+      "textEN": "Repeating the relocate lets the switch-ready defense wait for it."
+    },
+    {
+      "id": "relocate_repeated",
+      "textJP": "二度目のリロケートは守備の回収に重なり、優位を作れない。",
+      "textEN": "The second relocate overlaps the defense's recovery and creates no advantage."
+    },
+    {
+      "id": "shot_clock_expired",
+      "textJP": "有効なショットリリース前にショットクロックが切れた。",
+      "textEN": "The shot clock expired before a valid shot release."
+    },
+    {
+      "id": "hard_low_rank_denied",
+      "textJP": "ハードでは3番手以下の継続ルートが有利に転ぶことはない。",
+      "textEN": "On hard, third-ranked or lower continuation routes cannot become advantageous."
+    }
   ],
   "overrides": []
 }

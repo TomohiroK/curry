@@ -19,6 +19,16 @@ struct ExplanationFact: Codable, Equatable, Sendable, Identifiable {
     let textEN: String
 }
 
+/// An authored, difficulty-specific entry point for a new defense stage.
+/// The selector randomizes only among these verified situation/pattern pairs.
+struct DefenseStageStart: Codable, Equatable, Sendable, Identifiable {
+    let id: String
+    let difficulty: Difficulty
+    let situationID: SituationID
+    let defensivePatternID: DefensivePatternID
+    let startingShotClock: TimeInterval
+}
+
 struct ScenarioContent: Codable, Equatable, Sendable {
     let manifest: ContentManifest
     let scenarioID: String
@@ -28,6 +38,7 @@ struct ScenarioContent: Codable, Equatable, Sendable {
     let formations: [FormationDefinition]
     let cards: [TacticalCardDefinition]
     let defensivePatterns: [DefensivePatternDefinition]
+    let defenseStageStarts: [DefenseStageStart]
     let situations: [SituationDefinition]
     let timelines: [MovementTimeline]
     let glossaryEntries: [GlossaryEntry]
@@ -44,6 +55,10 @@ struct ScenarioContent: Codable, Equatable, Sendable {
 
     func defensivePattern(withID id: DefensivePatternID) -> DefensivePatternDefinition? {
         defensivePatterns.first(where: { $0.id == id })
+    }
+
+    func defenseStageStarts(for difficulty: Difficulty) -> [DefenseStageStart] {
+        defenseStageStarts.filter { $0.difficulty == difficulty }
     }
 
     func situation(withID id: SituationID) -> SituationDefinition? {

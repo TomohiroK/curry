@@ -19,7 +19,9 @@ final class TacticalOverlayNode: SKNode {
             protected.fillColor = UIColor(red: 0.90, green: 0.30, blue: 0.24, alpha: 0.13)
             protected.strokeColor = UIColor(red: 0.90, green: 0.30, blue: 0.24, alpha: 0.58)
             protected.lineWidth = 2
-            protected.position = CGPoint(x: courtSize.width * 0.50, y: courtSize.height * 0.62)
+            // The court texture has insets inside the scene, so overlays must
+            // use the same mapper as players instead of a raw court-size origin.
+            protected.position = pointMapper(.init(x: 0.50, y: 0.62))
             addOverlay(protected)
         }
 

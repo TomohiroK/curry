@@ -4,6 +4,8 @@ enum GameStateMachineError: Error, Equatable, Sendable {
     case invalidContent(ContentValidationError)
     case missingInitialSituation(SituationID)
     case missingSituation(SituationID)
+    case missingFormation(FormationID)
+    case missingKannyPlayer(FormationID)
     case missingDefensePattern(DefensivePatternID)
     case missingStartingDefense(SituationID, Difficulty)
     case missingStartingClock(SituationID)
@@ -17,6 +19,12 @@ enum GameStateMachineError: Error, Equatable, Sendable {
 /// A UI-independent possession coordinator. The caller supplies monotonic
 /// timestamps so rendering cadence cannot change tactical outcomes.
 struct GameStateMachine: Sendable {
+    private enum PossessionContinuationPolicy {
+        static let maximumActionsBeforeForcedTurnover = 2
+        static let secondChanceRanks = 2...4
+        static let factID: ExplanationFactID = "second_chance_available"
+    }
+
     private let content: ScenarioContent
     private let choiceSetBuilder: ChoiceSetBuilder
     private let predictionEngine: DefensePredictionEngine
@@ -30,6 +38,9 @@ struct GameStateMachine: Sendable {
         content: ScenarioContent,
         difficulty: Difficulty,
         metadata: GameMetadata = .initial,
+        startingSituationID: SituationID? = nil,
+        startingDefensePatternID: DefensivePatternID? = nil,
+        startingShotClock: TimeInterval? = nil,
         validator: ContentValidator = ContentValidator()
     ) throws {
         do {
@@ -38,16 +49,22 @@ struct GameStateMachine: Sendable {
             throw GameStateMachineError.invalidContent(error)
         }
 
-        guard let initialSituation = content.situation(withID: content.initialSituationID) else {
+        let requestedSituationID = startingSituationID ?? content.initialSituationID
+        guard let initialSituation = content.situation(withID: requestedSituationID) else {
+            if let startingSituationID {
+                throw GameStateMachineError.missingSituation(startingSituationID)
+            }
             throw GameStateMachineError.missingInitialSituation(content.initialSituationID)
         }
-        guard let initialDefensePatternID = initialSituation.defensivePatternID(for: difficulty) else {
+        guard let initialDefensePatternID = startingDefensePatternID ?? initialSituation.defensivePatternID(for: difficulty) else {
             throw GameStateMachineError.missingStartingDefense(initialSituation.id, difficulty)
         }
-        guard content.defensivePattern(withID: initialDefensePatternID) != nil else {
+        guard let initialDefensePattern = content.defensivePattern(withID: initialDefensePatternID),
+              initialDefensePattern.isCompatible(with: initialSituation.formationID),
+              initialDefensePattern.courtDiagram(for: initialSituation.formationID) != nil else {
             throw GameStateMachineError.missingDefensePattern(initialDefensePatternID)
         }
-        guard let startingClock = initialSituation.startingShotClock else {
+        guard let startingClock = startingShotClock ?? initialSituation.startingShotClock else {
             throw GameStateMachineError.missingStartingClock(initialSituation.id)
         }
 
@@ -143,6 +160,12 @@ struct GameStateMachine: Sendable {
         guard let situation = currentSituation else {
             throw GameStateMachineError.missingSituation(state.currentSituationID)
         }
+        guard let formation = content.formation(withID: situation.formationID) else {
+            throw GameStateMachineError.missingFormation(situation.formationID)
+        }
+        guard let kannySpot = formation.players.first(where: { $0.role == .kanny })?.spot else {
+            throw GameStateMachineError.missingKannyPlayer(formation.id)
+        }
         guard let card = content.card(withID: cardID) else {
             throw GameStateMachineError.choiceSet(.unknownCard(situation.id, cardID))
         }
@@ -166,9 +189,9 @@ struct GameStateMachine: Sendable {
             throw GameStateMachineError.prediction(error)
         }
 
-        let evaluation: CardEvaluation
+        let rawEvaluation: CardEvaluation
         do {
-            evaluation = try evaluationEngine.evaluate(
+            rawEvaluation = try evaluationEngine.evaluate(
                 context: TacticalEvaluationContext(
                     situation: situation,
                     card: card,
@@ -183,12 +206,17 @@ struct GameStateMachine: Sendable {
         } catch let error as TacticalEvaluationError {
             throw GameStateMachineError.evaluation(error)
         }
+        let evaluation = preserveSecondChance(
+            for: rawEvaluation,
+            using: situation.cardRules.first(where: { $0.cardID == cardID }),
+            in: situation
+        )
 
         let decisionElapsed = max(0, timestamp - decisionActivatedAt)
         let snapshot = SituationSnapshot(
             situationID: situation.id,
             formationID: situation.formationID,
-            kannySpot: situation.kannySpot,
+            kannySpot: kannySpot,
             ballHandlerRole: situation.ballHandlerRole,
             stateTags: situation.stateTags,
             defensivePatternID: defense.id,
@@ -246,6 +274,36 @@ struct GameStateMachine: Sendable {
         advance(to: timestamp)
     }
 
+    /// Restores the authored result before it is exposed as the next readable situation.
+    /// This protects the interaction boundary from stale presentation state.
+    mutating func reconcileSituationPreview(with evaluation: CardEvaluation) throws {
+        guard state.phase == .situationPreview else {
+            throw GameStateMachineError.invalidPhase(expected: .situationPreview, actual: state.phase)
+        }
+        guard let nextSituationID = evaluation.nextSituationID else { return }
+        guard let nextSituation = content.situation(withID: nextSituationID) else {
+            throw GameStateMachineError.missingSituation(nextSituationID)
+        }
+        let nextDefensePatternID = evaluation.result.nextDefensePatternID
+            ?? nextSituation.defensivePatternID(for: state.difficulty)
+        guard let nextDefensePatternID,
+              let nextDefensePattern = content.defensivePattern(withID: nextDefensePatternID),
+              nextDefensePattern.isCompatible(with: nextSituation.formationID),
+              nextDefensePattern.courtDiagram(for: nextSituation.formationID) != nil else {
+            throw GameStateMachineError.missingDefensePattern(nextDefensePatternID ?? "missing")
+        }
+        guard state.currentSituationID != nextSituationID
+                || state.activeDefensePatternID != nextDefensePatternID else {
+            return
+        }
+        state.currentSituationID = nextSituationID
+        state.activeDefensePatternID = nextDefensePatternID
+        state.cardDisplayOrder = []
+        state.selectedCardID = nil
+        state.pendingResolution = nil
+        decisionActivatedAt = nil
+    }
+
     mutating func enterReview() throws {
         guard state.phase == .possessionEnded else {
             throw GameStateMachineError.invalidPhase(expected: .possessionEnded, actual: state.phase)
@@ -253,14 +311,27 @@ struct GameStateMachine: Sendable {
         state.phase = .review
     }
 
-    mutating func reset() throws {
-        guard let initialSituation = content.situation(withID: content.initialSituationID) else {
+    mutating func reset(
+        startingAt startingSituationID: SituationID? = nil,
+        defensePatternID startingDefensePatternID: DefensivePatternID? = nil,
+        startingShotClock: TimeInterval? = nil
+    ) throws {
+        let requestedSituationID = startingSituationID ?? content.initialSituationID
+        guard let initialSituation = content.situation(withID: requestedSituationID) else {
+            if let startingSituationID {
+                throw GameStateMachineError.missingSituation(startingSituationID)
+            }
             throw GameStateMachineError.missingInitialSituation(content.initialSituationID)
         }
-        guard let initialDefensePatternID = initialSituation.defensivePatternID(for: state.difficulty) else {
+        guard let initialDefensePatternID = startingDefensePatternID ?? initialSituation.defensivePatternID(for: state.difficulty) else {
             throw GameStateMachineError.missingStartingDefense(initialSituation.id, state.difficulty)
         }
-        guard let startingClock = initialSituation.startingShotClock else {
+        guard let initialDefensePattern = content.defensivePattern(withID: initialDefensePatternID),
+              initialDefensePattern.isCompatible(with: initialSituation.formationID),
+              initialDefensePattern.courtDiagram(for: initialSituation.formationID) != nil else {
+            throw GameStateMachineError.missingDefensePattern(initialDefensePatternID)
+        }
+        guard let startingClock = startingShotClock ?? initialSituation.startingShotClock else {
             throw GameStateMachineError.missingStartingClock(initialSituation.id)
         }
         clock.reset(to: startingClock)
@@ -301,14 +372,12 @@ struct GameStateMachine: Sendable {
             return
         }
 
-        let nextDefensePatternID: DefensivePatternID?
-        if case .worsenedSituation(let patternID, _) = pendingResolution.evaluation.result {
-            nextDefensePatternID = patternID
-        } else {
-            nextDefensePatternID = nextSituation.defensivePatternID(for: state.difficulty)
-        }
+        let nextDefensePatternID = pendingResolution.evaluation.result.nextDefensePatternID
+            ?? nextSituation.defensivePatternID(for: state.difficulty)
         guard let nextDefensePatternID,
-              content.defensivePattern(withID: nextDefensePatternID) != nil else {
+              let nextDefensePattern = content.defensivePattern(withID: nextDefensePatternID),
+              nextDefensePattern.isCompatible(with: nextSituation.formationID),
+              nextDefensePattern.courtDiagram(for: nextSituation.formationID) != nil else {
             finishTerminal(result: .turnover(.badTacticalFit))
             return
         }
@@ -322,6 +391,108 @@ struct GameStateMachine: Sendable {
         state.pendingResolution = nil
         decisionActivatedAt = nil
         state.phase = .situationPreview
+    }
+
+    /// A defended secondary read should still show the next court unless the
+    /// authored base rule itself ends the possession. This keeps a difficult
+    /// prediction from erasing the playable second chance.
+    private func preserveSecondChance(
+        for evaluation: CardEvaluation,
+        using rule: SituationCardRule?,
+        in situation: SituationDefinition
+    ) -> CardEvaluation {
+        if case .forcedShot = evaluation.result {
+            return forcedShotContinuation(
+                for: evaluation,
+                selectedCardID: evaluation.cardID,
+                in: situation,
+                rule: rule
+            )
+        }
+
+        guard PossessionContinuationPolicy.secondChanceRanks.contains(evaluation.contextualRank),
+              evaluation.result.isTerminal,
+              let rule,
+              let authoredContinuation = try? rule.baseResult.materialize(),
+              !authoredContinuation.isTerminal else {
+            return evaluation
+        }
+
+        let factIDs = uniqueExplanationFacts(
+            rule.explanationFactIDs + [PossessionContinuationPolicy.factID]
+        )
+        return CardEvaluation(
+            cardID: evaluation.cardID,
+            contextualRank: evaluation.contextualRank,
+            stars: evaluation.stars,
+            result: authoredContinuation,
+            actionDuration: evaluation.actionDuration,
+            nextSituationID: authoredContinuation.nextSituationID,
+            explanationFactIDs: factIDs
+        )
+    }
+
+    /// `forcedShot` was a placeholder result, not a readable court state.
+    /// Keep the possession alive through a distinct defensive response so every
+    /// displayed result corresponds to an authored game situation.
+    private func forcedShotContinuation(
+        for evaluation: CardEvaluation,
+        selectedCardID: TacticalCardID,
+        in situation: SituationDefinition,
+        rule: SituationCardRule?
+    ) -> CardEvaluation {
+        let result: TacticalResult
+        if state.actionHistory.count >= PossessionContinuationPolicy.maximumActionsBeforeForcedTurnover {
+            result = .turnover(.forcedPickup)
+        } else {
+            result = nextSituationAfterDefendedAction(
+                cardID: selectedCardID,
+                currentSituationID: situation.id
+            )
+        }
+
+        let factIDs = uniqueExplanationFacts(
+            (rule?.explanationFactIDs ?? []) + [PossessionContinuationPolicy.factID]
+        )
+        return CardEvaluation(
+            cardID: evaluation.cardID,
+            contextualRank: evaluation.contextualRank,
+            stars: evaluation.stars,
+            result: result,
+            actionDuration: evaluation.actionDuration,
+            nextSituationID: result.nextSituationID,
+            explanationFactIDs: factIDs
+        )
+    }
+
+    private func nextSituationAfterDefendedAction(
+        cardID: TacticalCardID,
+        currentSituationID: SituationID
+    ) -> TacticalResult {
+        switch cardID.rawValue {
+        case "curl":
+            if currentSituationID == "rescreen_switch" {
+                return .situationTransition(.worsened, "switch_ready", "relocate_window")
+            }
+            return .situationTransition(.stalled, "switch", "rescreen_switch")
+        case "relocate":
+            if currentSituationID == "flare_help" {
+                return .situationTransition(.worsened, "switch_ready", "relocate_window")
+            }
+            return .situationTransition(.worsened, "weak_side", "flare_help")
+        case "hold":
+            if currentSituationID == "hold_ice" {
+                return .situationTransition(.worsened, "switch_ready", "relocate_window")
+            }
+            return .situationTransition(.worsened, "ice", "hold_ice")
+        default:
+            return .situationTransition(.worsened, "switch_ready", "relocate_window")
+        }
+    }
+
+    private func uniqueExplanationFacts(_ factIDs: [ExplanationFactID]) -> [ExplanationFactID] {
+        var seen = Set<ExplanationFactID>()
+        return factIDs.filter { seen.insert($0).inserted }
     }
 
     private mutating func finishShotClockViolation(using pendingResolution: PendingResolution? = nil) {
@@ -364,6 +535,9 @@ struct GameStateMachine: Sendable {
     private mutating func finishTerminal(result: TacticalResult) {
         clock.stop()
         synchronizeClock()
+        if case .cleanShot(let shotType, _) = result {
+            state.metadata.score.kannyTeam += shotType.pointValue
+        }
         state.terminalResult = result
         state.cardDisplayOrder = []
         state.selectedCardID = nil

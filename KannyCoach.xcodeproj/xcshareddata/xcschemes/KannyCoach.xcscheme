@@ -8,12 +8,18 @@
          <BuildActionEntry buildForTesting="YES" buildForRunning="NO" buildForProfiling="NO" buildForArchiving="NO" buildForAnalyzing="YES">
             <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="A10000000000000000000041" BuildableName="KannyCoachTests.xctest" BlueprintName="KannyCoachTests" ReferencedContainer="container:KannyCoach.xcodeproj"/>
          </BuildActionEntry>
+         <BuildActionEntry buildForTesting="YES" buildForRunning="NO" buildForProfiling="NO" buildForArchiving="NO" buildForAnalyzing="YES">
+            <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="A10000000000000000000042" BuildableName="KannyCoachUITests.xctest" BlueprintName="KannyCoachUITests" ReferencedContainer="container:KannyCoach.xcodeproj"/>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" shouldUseLaunchSchemeArgsEnv="YES">
       <Testables>
          <TestableReference skipped="NO">
             <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="A10000000000000000000041" BuildableName="KannyCoachTests.xctest" BlueprintName="KannyCoachTests" ReferencedContainer="container:KannyCoach.xcodeproj"/>
+         </TestableReference>
+         <TestableReference skipped="NO">
+            <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="A10000000000000000000042" BuildableName="KannyCoachUITests.xctest" BlueprintName="KannyCoachUITests" ReferencedContainer="container:KannyCoach.xcodeproj"/>
          </TestableReference>
       </Testables>
    </TestAction>

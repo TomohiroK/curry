@@ -15,12 +15,19 @@ enum ContentValidationIssue: Equatable, Sendable {
     case invalidRank(situationID: String, rank: Int)
     case invalidStars(situationID: String, stars: Int)
     case missingDifficultyPattern(situationID: String, difficulty: Difficulty)
+    case missingDefenseStageStarts(difficulty: Difficulty)
+    case invalidDefenseStageStart(id: String, difficulty: Difficulty)
     case incompatiblePattern(situationID: String, patternID: String)
     case invalidPatternVariant(patternID: String)
     case invalidResult(source: String)
     case invalidDuration(source: String)
     case invalidInitialShotClock(situationID: String)
+    case inconsistentSituationKannySpot(situationID: String, expected: TacticalSpot, actual: TacticalSpot)
+    case invalidSituationBallHandler(situationID: String, role: PlayerRole)
+    case inconsistentSituationAvailableRoles(situationID: String)
     case nonterminalTransitionCycle([String])
+    case invalidCourtLayout(source: String, issue: DefensiveCourtLayoutIssue)
+    case incompatibleTransitionPattern(source: String, patternID: String, nextSituationID: String)
 }
 
 struct ContentValidationError: Error, Equatable, Sendable {
@@ -28,7 +35,7 @@ struct ContentValidationError: Error, Equatable, Sendable {
 }
 
 struct ContentValidator: Sendable {
-    static let supportedSchemaVersion = 1
+    static let supportedSchemaVersion = 2
 
     let engineVersion: SemanticVersion
 
@@ -62,6 +69,7 @@ struct ContentValidator: Sendable {
         appendDuplicateIssues(content.formations.map(\.id.rawValue), category: "formation", into: &issues)
         appendDuplicateIssues(content.cards.map(\.id.rawValue), category: "card", into: &issues)
         appendDuplicateIssues(content.defensivePatterns.map(\.id.rawValue), category: "defensive pattern", into: &issues)
+        appendDuplicateIssues(content.defenseStageStarts.map(\.id), category: "defense stage start", into: &issues)
         appendDuplicateIssues(content.situations.map(\.id.rawValue), category: "situation", into: &issues)
         appendDuplicateIssues(content.timelines.map(\.id.rawValue), category: "movement timeline", into: &issues)
         appendDuplicateIssues(content.glossaryEntries.map(\.id.rawValue), category: "glossary entry", into: &issues)
@@ -76,9 +84,19 @@ struct ContentValidator: Sendable {
         let glossaryIDs = Set(content.glossaryEntries.map(\.id))
         let explanationFactIDs = Set(content.explanationFacts.map(\.id))
         let assetIDs = Set(content.manifest.assetIDs)
+        let courtLayoutValidator = DefensiveCourtLayoutValidator()
 
         if !situationIDs.contains(content.initialSituationID) {
             issues.append(.missingReference(source: "initialSituationID", target: content.initialSituationID.rawValue))
+        }
+
+        for formation in content.formations {
+            for layoutIssue in courtLayoutValidator.formationIssues(for: formation) {
+                issues.append(.invalidCourtLayout(
+                    source: "formation:\(formation.id.rawValue)",
+                    issue: layoutIssue
+                ))
+            }
         }
 
         for card in content.cards {
@@ -115,6 +133,20 @@ struct ContentValidator: Sendable {
             if let iconAssetID = pattern.iconAssetID, !assetIDs.contains(iconAssetID) {
                 issues.append(.missingReference(source: "pattern:\(pattern.id.rawValue)", target: iconAssetID.rawValue))
             }
+            for layoutIssue in courtLayoutValidator.definitionIssues(for: pattern) {
+                issues.append(.invalidCourtLayout(
+                    source: "pattern:\(pattern.id.rawValue)",
+                    issue: layoutIssue
+                ))
+            }
+            for formation in content.formations where pattern.isCompatible(with: formation.id) {
+                for layoutIssue in courtLayoutValidator.validationIssues(for: pattern, in: formation) {
+                    issues.append(.invalidCourtLayout(
+                        source: "pattern:\(pattern.id.rawValue):\(formation.id.rawValue)",
+                        issue: layoutIssue
+                    ))
+                }
+            }
         }
 
         for situation in content.situations {
@@ -128,6 +160,27 @@ struct ContentValidator: Sendable {
                 explanationFactIDs: explanationFactIDs,
                 into: &issues
             )
+        }
+
+        for difficulty in Difficulty.allCases {
+            let stageStarts = content.defenseStageStarts(for: difficulty)
+            if stageStarts.isEmpty {
+                issues.append(.missingDefenseStageStarts(difficulty: difficulty))
+            }
+            for stageStart in stageStarts {
+                guard let situation = content.situation(withID: stageStart.situationID),
+                      let pattern = content.defensivePattern(withID: stageStart.defensivePatternID),
+                      situation.defensivePatternID(for: difficulty) == stageStart.defensivePatternID,
+                      pattern.isCompatible(with: situation.formationID),
+                      pattern.courtDiagram(for: situation.formationID) != nil,
+                      stageStart.startingShotClock > 0 else {
+                    issues.append(.invalidDefenseStageStart(
+                        id: stageStart.id,
+                        difficulty: difficulty
+                    ))
+                    continue
+                }
+            }
         }
 
         for timeline in content.timelines {
@@ -179,6 +232,8 @@ struct ContentValidator: Sendable {
             )
         }
 
+        validateDefenseTransitions(in: content, into: &issues)
+
         if let cycle = nonterminalTransitionCycle(in: content) {
             issues.append(.nonterminalTransitionCycle(cycle.map(\.rawValue)))
         }
@@ -197,9 +252,28 @@ struct ContentValidator: Sendable {
         into issues: inout [ContentValidationIssue]
     ) {
         let source = "situation:\(situation.id.rawValue)"
-        guard formationIDs.contains(situation.formationID) else {
+        guard formationIDs.contains(situation.formationID),
+              let formation = content.formation(withID: situation.formationID) else {
             issues.append(.missingReference(source: source, target: situation.formationID.rawValue))
             return
+        }
+        let formationRoles = formation.availableRoles
+        if let kanny = formation.players.first(where: { $0.role == .kanny }),
+           situation.kannySpot != kanny.spot {
+            issues.append(.inconsistentSituationKannySpot(
+                situationID: situation.id.rawValue,
+                expected: kanny.spot,
+                actual: situation.kannySpot
+            ))
+        }
+        if !formationRoles.contains(situation.ballHandlerRole) {
+            issues.append(.invalidSituationBallHandler(
+                situationID: situation.id.rawValue,
+                role: situation.ballHandlerRole
+            ))
+        }
+        if situation.availableRoles != formationRoles {
+            issues.append(.inconsistentSituationAvailableRoles(situationID: situation.id.rawValue))
         }
         if situation.choiceSet.situationID != situation.id {
             issues.append(.invalidChoiceSetSituation(
@@ -324,7 +398,7 @@ struct ContentValidator: Sendable {
         if let nextSituationID = result.nextSituationID, !situationIDs.contains(nextSituationID) {
             issues.append(.missingReference(source: source, target: nextSituationID.rawValue))
         }
-        if case .worsenedSituation(let patternID, _) = result, !patternIDs.contains(patternID) {
+        if let patternID = result.nextDefensePatternID, !patternIDs.contains(patternID) {
             issues.append(.missingReference(source: source, target: patternID.rawValue))
         }
     }
@@ -340,6 +414,67 @@ struct ContentValidator: Sendable {
         }
     }
 
+    private func validateDefenseTransitions(
+        in content: ScenarioContent,
+        into issues: inout [ContentValidationIssue]
+    ) {
+        for situation in content.situations {
+            for rule in situation.cardRules {
+                let descriptors = [rule.baseResult]
+                    + rule.predictionMatchOverrides.map(\.result)
+                    + rule.incompatiblePatternOverrides.map(\.result)
+                for descriptor in descriptors {
+                    guard let result = try? descriptor.materialize() else { continue }
+                    validateDefenseTransition(
+                        result,
+                        source: "situation:\(situation.id.rawValue):\(rule.cardID.rawValue)",
+                        content: content,
+                        into: &issues
+                    )
+                }
+            }
+        }
+
+        for override in content.overrides {
+            validateDefenseTransition(
+                override.forcedEvaluation.result,
+                source: "override:\(override.situationID.rawValue):\(override.cardID.rawValue)",
+                content: content,
+                into: &issues
+            )
+        }
+    }
+
+    private func validateDefenseTransition(
+        _ result: TacticalResult,
+        source: String,
+        content: ScenarioContent,
+        into issues: inout [ContentValidationIssue]
+    ) {
+        guard let patternID = result.nextDefensePatternID,
+              let nextSituationID = result.nextSituationID,
+              let nextSituation = content.situation(withID: nextSituationID),
+              let pattern = content.defensivePattern(withID: patternID) else {
+            return
+        }
+
+        guard pattern.isCompatible(with: nextSituation.formationID) else {
+            issues.append(.incompatibleTransitionPattern(
+                source: source,
+                patternID: patternID.rawValue,
+                nextSituationID: nextSituationID.rawValue
+            ))
+            return
+        }
+        guard pattern.courtDiagram(for: nextSituation.formationID) != nil else {
+            issues.append(.invalidCourtLayout(
+                source: "\(source):\(patternID.rawValue):\(nextSituationID.rawValue)",
+                issue: .missingDiagram(nextSituation.formationID)
+            ))
+            return
+        }
+    }
+
     private func appendDuplicateIssues(
         _ values: [String],
         category: String,
@@ -352,7 +487,12 @@ struct ContentValidator: Sendable {
     }
 
     private func nonterminalTransitionCycle(in content: ScenarioContent) -> [SituationID]? {
-        var graph = Dictionary(uniqueKeysWithValues: content.situations.map { ($0.id, Set<SituationID>()) })
+        // Duplicate IDs are reported by validation above. Build this graph
+        // defensively so malformed input cannot crash the validator itself.
+        var graph = [SituationID: Set<SituationID>]()
+        for situation in content.situations {
+            graph[situation.id, default: []] = []
+        }
         for situation in content.situations {
             let descriptors = situation.cardRules.flatMap { rule in
                 [rule.baseResult]

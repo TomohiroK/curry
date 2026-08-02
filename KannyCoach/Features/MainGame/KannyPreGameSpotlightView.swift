@@ -143,6 +143,7 @@ struct KannyPreGameSpotlightView: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel(currentStep == steps.count - 1 ? finalActionTitle : "次の位置を見る")
+            .accessibilityIdentifier(currentStep == steps.count - 1 ? "game.pregame.start" : "game.pregame.next")
         }
         .fixedSize(horizontal: true, vertical: false)
     }
@@ -220,7 +221,7 @@ private struct PreGameSpotlightStep: Identifiable {
             target: .both,
             eyebrow: "CONNECT THE TWO",
             title: "カードで2人をつなぐ",
-            detail: "ゲーム開始後に手札が大きく自動表示されます。1枚を選ぶと、ボールマンからカニーへの道が変わります。",
+            detail: "ゲーム開始後、まず相手の守備パターンを読みます。全体を確認してから「戦術を選ぶ」を押すと、大きな手札が開きます。",
             symbol: "rectangle.stack.fill",
             accent: Color(red: 1.0, green: 0.77, blue: 0.08)
         ),

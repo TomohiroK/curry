@@ -34,9 +34,10 @@ struct TacticalEvaluationEngine: Sendable {
         var explanationFacts = rule.explanationFactIDs
         var appliedPenalty = false
 
-        // Easy preserves valid defensive positioning, but it never adds a
-        // punishment merely because the defense anticipated the player.
-        if context.difficulty != .easy {
+        // Every authored starting defense must retain a route to Kanny's made
+        // three. Difficulty can punish a read defense anticipated, but never
+        // remove the situation's top tactical answer entirely.
+        if context.difficulty != .easy && rule.contextualRank != 1 {
             if predictionMatched, let override = rule.predictionMatchOverride(for: context.difficulty) {
                 descriptor = override.result
                 explanationFacts.append(contentsOf: override.explanationFactIDs)
@@ -48,21 +49,11 @@ struct TacticalEvaluationEngine: Sendable {
             }
         }
 
-        var result: TacticalResult
+        let result: TacticalResult
         do {
             result = try descriptor.materialize()
         } catch let error as TacticalResultDescriptorError {
             throw TacticalEvaluationError.invalidResult(error)
-        }
-
-        // Hard-mode lower-ranked choices cannot turn into a favorable route
-        // through an accidental content combination.
-        if context.difficulty == .hard,
-           rule.contextualRank >= Rating.thirdBestRank,
-           !result.isTerminal {
-            result = .turnover(.badTacticalFit)
-            explanationFacts.append("hard_low_rank_denied")
-            appliedPenalty = true
         }
 
         let stars: Int

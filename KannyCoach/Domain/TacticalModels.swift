@@ -28,8 +28,8 @@ enum TacticalSpot: String, Codable, CaseIterable, Sendable {
     case rightBlock
     case leftDunker
     case rightDunker
+    case restrictedArea
     case nail
-    case rim
     case leftElbow
     case rightElbow
     case leftScreenPoint
@@ -71,7 +71,9 @@ enum DefensiveFamily: String, Codable, CaseIterable, Sendable {
     case showAndRecover
     case drop
     case blitz
+    case ice
     case lowManHelp
+    case weakSide
     case xOut
     case preSwitch
     case scramSwitch
@@ -247,11 +249,53 @@ struct SituationChoiceSet: Codable, Equatable, Sendable {
     let displayOrderSeed: UInt64
 }
 
+/// Describes the fixed role a defender performs in a top-down court diagram.
+/// The renderer must never infer placement or facing from free-form tags.
+enum DefensiveCoverageKind: String, Codable, CaseIterable, Sendable {
+    case man
+    case help
+    case doubleTeam
+    case rimProtection
+}
+
+/// An unclamped point in the authored tactical plane. Validation happens before
+/// this data is converted to a display coordinate, so malformed content cannot
+/// be silently moved back inside the court.
+struct CourtPlanPoint: Codable, Equatable, Hashable, Sendable {
+    let x: CGFloat
+    let y: CGFloat
+
+    func distance(to other: CourtPlanPoint) -> CGFloat {
+        hypot(x - other.x, y - other.y)
+    }
+}
+
+/// One defender on the canonical, top-down court diagram for a formation.
+struct DefensiveCourtDiagramPlacement: Codable, Equatable, Sendable, Identifiable {
+    let assignmentID: String
+    let targetRole: PlayerRole
+    let coverageKind: DefensiveCoverageKind
+    let isPrimaryCoverage: Bool
+    let position: CourtPlanPoint
+
+    var id: String { assignmentID }
+}
+
+/// The complete defensive diagram for one exact offensive formation.
+/// A pattern can intentionally concede a role (for example during a trap), but
+/// that concession must be explicit rather than an accidental missing marker.
+struct DefensiveCourtDiagram: Codable, Equatable, Sendable, Identifiable {
+    let formationID: FormationID
+    let placements: [DefensiveCourtDiagramPlacement]
+    let concededRoles: Set<PlayerRole>
+
+    var id: FormationID { formationID }
+}
+
 struct DefenderAssignment: Codable, Equatable, Sendable, Identifiable {
     let id: String
     let defenderRole: PlayerRole
-    let spot: TacticalSpot
-    let facing: FacingDirection
+    /// Tags are instructional metadata only; courtDiagrams own all spatial data.
     let responsibilityTags: Set<TacticalTag>
 }
 
@@ -269,6 +313,7 @@ struct DefensivePatternDefinition: Codable, Equatable, Sendable, Identifiable {
     let family: DefensiveFamily
     let compatibleFormationIDs: Set<FormationID>
     let assignments: [DefenderAssignment]
+    let courtDiagrams: [DefensiveCourtDiagram]
     let protectedTags: Set<TacticalTag>
     let concededTags: Set<TacticalTag>
     let predictionResponseRules: [PredictionResponseRule]
@@ -279,6 +324,10 @@ struct DefensivePatternDefinition: Codable, Equatable, Sendable, Identifiable {
 
     func isCompatible(with formationID: FormationID) -> Bool {
         compatibleFormationIDs.isEmpty || compatibleFormationIDs.contains(formationID)
+    }
+
+    func courtDiagram(for formationID: FormationID) -> DefensiveCourtDiagram? {
+        courtDiagrams.first(where: { $0.formationID == formationID })
     }
 }
 
@@ -331,10 +380,19 @@ struct SituationCardRule: Codable, Equatable, Sendable {
     }
 }
 
+/// The player-facing change in the next court state. A transition is not
+/// inferred from card rank because the defense response is authored data.
+enum SituationTransitionState: String, Codable, CaseIterable, Sendable {
+    case improved
+    case stalled
+    case worsened
+}
+
 enum TacticalResultKind: String, Codable, CaseIterable, Sendable {
     case cleanShot
     case forcedShot
     case advantage
+    case situationTransition
     case continuation
     case worsenedSituation
     case reset
@@ -349,6 +407,7 @@ struct TacticalResultDescriptor: Codable, Equatable, Sendable {
     let shotType: ShotType?
     let shotQuality: ShotQuality?
     let advantageLevel: AdvantageLevel?
+    let transitionState: SituationTransitionState?
     let nextSituationID: SituationID?
     let defensivePatternID: DefensivePatternID?
     let turnoverReason: TurnoverReason?
@@ -364,6 +423,11 @@ struct TacticalResultDescriptor: Codable, Equatable, Sendable {
         case .advantage:
             guard let advantageLevel, let nextSituationID else { throw TacticalResultDescriptorError.missingTransitionFields(kind) }
             return .advantage(advantageLevel, nextSituationID)
+        case .situationTransition:
+            guard let transitionState, let defensivePatternID, let nextSituationID else {
+                throw TacticalResultDescriptorError.missingTransitionFields(kind)
+            }
+            return .situationTransition(transitionState, defensivePatternID, nextSituationID)
         case .continuation:
             guard let nextSituationID else { throw TacticalResultDescriptorError.missingTransitionFields(kind) }
             return .continuation(nextSituationID)
@@ -396,6 +460,7 @@ enum TacticalResult: Codable, Equatable, Sendable {
     case cleanShot(ShotType, ShotQuality)
     case forcedShot(ShotType, ShotQuality)
     case advantage(AdvantageLevel, SituationID)
+    case situationTransition(SituationTransitionState, DefensivePatternID, SituationID)
     case continuation(SituationID)
     case worsenedSituation(DefensivePatternID, SituationID)
     case reset(SituationID)
@@ -409,6 +474,7 @@ enum TacticalResult: Codable, Equatable, Sendable {
         case shotType
         case shotQuality
         case advantageLevel
+        case transitionState
         case nextSituationID
         case defensivePatternID
         case turnoverReason
@@ -418,14 +484,14 @@ enum TacticalResult: Codable, Equatable, Sendable {
         switch self {
         case .cleanShot, .forcedShot, .catchDenied, .passStolen, .turnover, .shotClockViolation:
             true
-        case .advantage, .continuation, .worsenedSituation, .reset:
+        case .advantage, .situationTransition, .continuation, .worsenedSituation, .reset:
             false
         }
     }
 
     var nextSituationID: SituationID? {
         switch self {
-        case .advantage(_, let situationID), .continuation(let situationID), .worsenedSituation(_, let situationID), .reset(let situationID):
+        case .advantage(_, let situationID), .situationTransition(_, _, let situationID), .continuation(let situationID), .worsenedSituation(_, let situationID), .reset(let situationID):
             situationID
         case .cleanShot, .forcedShot, .catchDenied, .passStolen, .turnover, .shotClockViolation:
             nil
@@ -433,8 +499,29 @@ enum TacticalResult: Codable, Equatable, Sendable {
     }
 
     var isAdvantageousContinuation: Bool {
-        if case .advantage = self { return true }
-        return false
+        switch self {
+        case .advantage, .situationTransition(.improved, _, _): true
+        case .cleanShot, .forcedShot, .situationTransition, .continuation, .worsenedSituation, .reset, .catchDenied, .passStolen, .turnover, .shotClockViolation: false
+        }
+    }
+
+    /// Nonterminal results can explicitly prescribe the next defensive
+    /// diagram; legacy continuations keep using the situation default.
+    var nextDefensePatternID: DefensivePatternID? {
+        switch self {
+        case .situationTransition(_, let patternID, _), .worsenedSituation(let patternID, _): patternID
+        case .cleanShot, .forcedShot, .advantage, .continuation, .reset, .catchDenied, .passStolen, .turnover, .shotClockViolation: nil
+        }
+    }
+
+    var situationTransitionState: SituationTransitionState? {
+        switch self {
+        case .situationTransition(let state, _, _): state
+        case .advantage: .improved
+        case .reset: .stalled
+        case .worsenedSituation: .worsened
+        case .cleanShot, .forcedShot, .continuation, .catchDenied, .passStolen, .turnover, .shotClockViolation: nil
+        }
     }
 
     init(from decoder: Decoder) throws {
@@ -445,6 +532,7 @@ enum TacticalResult: Codable, Equatable, Sendable {
             shotType: try container.decodeIfPresent(ShotType.self, forKey: .shotType),
             shotQuality: try container.decodeIfPresent(ShotQuality.self, forKey: .shotQuality),
             advantageLevel: try container.decodeIfPresent(AdvantageLevel.self, forKey: .advantageLevel),
+            transitionState: try container.decodeIfPresent(SituationTransitionState.self, forKey: .transitionState),
             nextSituationID: try container.decodeIfPresent(SituationID.self, forKey: .nextSituationID),
             defensivePatternID: try container.decodeIfPresent(DefensivePatternID.self, forKey: .defensivePatternID),
             turnoverReason: try container.decodeIfPresent(TurnoverReason.self, forKey: .turnoverReason)
@@ -466,6 +554,11 @@ enum TacticalResult: Codable, Equatable, Sendable {
         case .advantage(let level, let situationID):
             try container.encode(TacticalResultKind.advantage, forKey: .kind)
             try container.encode(level, forKey: .advantageLevel)
+            try container.encode(situationID, forKey: .nextSituationID)
+        case .situationTransition(let state, let patternID, let situationID):
+            try container.encode(TacticalResultKind.situationTransition, forKey: .kind)
+            try container.encode(state, forKey: .transitionState)
+            try container.encode(patternID, forKey: .defensivePatternID)
             try container.encode(situationID, forKey: .nextSituationID)
         case .continuation(let situationID):
             try container.encode(TacticalResultKind.continuation, forKey: .kind)

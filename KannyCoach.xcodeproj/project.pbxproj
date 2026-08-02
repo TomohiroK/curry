@@ -8,16 +8,19 @@
 /* Begin PBXFileReference section */
 		A10000000000000000000001 /* KannyCoach.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KannyCoach.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000000000000000000002 /* KannyCoachTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = KannyCoachTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000003 /* KannyCoachUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = KannyCoachUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		A10000000000000000000010 /* KannyCoach */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (); explicitFileTypes = {}; explicitFolders = (); path = KannyCoach; sourceTree = "<group>"; };
 		A10000000000000000000011 /* KannyCoachTests */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (); explicitFileTypes = {}; explicitFolders = (); path = KannyCoachTests; sourceTree = "<group>"; };
+		A10000000000000000000012 /* KannyCoachUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (); explicitFileTypes = {}; explicitFolders = (); path = KannyCoachUITests; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		A10000000000000000000020 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 		A10000000000000000000021 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		A10000000000000000000022 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -26,6 +29,7 @@
 			children = (
 				A10000000000000000000010 /* KannyCoach */,
 				A10000000000000000000011 /* KannyCoachTests */,
+				A10000000000000000000012 /* KannyCoachUITests */,
 				A10000000000000000000031 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -35,6 +39,7 @@
 			children = (
 				A10000000000000000000001 /* KannyCoach.app */,
 				A10000000000000000000002 /* KannyCoachTests.xctest */,
+				A10000000000000000000003 /* KannyCoachUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -82,6 +87,25 @@
 			productReference = A10000000000000000000002 /* KannyCoachTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		A10000000000000000000042 /* KannyCoachUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A10000000000000000000053 /* Build configuration list for PBXNativeTarget "KannyCoachUITests" */;
+			buildPhases = (
+				A10000000000000000000064 /* Sources */,
+				A10000000000000000000022 /* Frameworks */,
+				A10000000000000000000065 /* Resources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			fileSystemSynchronizedGroups = (
+				A10000000000000000000012 /* KannyCoachUITests */,
+			);
+			name = KannyCoachUITests;
+			packageProductDependencies = ();
+			productName = KannyCoachUITests;
+			productReference = A10000000000000000000003 /* KannyCoachUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -94,6 +118,7 @@
 				TargetAttributes = {
 					A10000000000000000000040 = { CreatedOnToolsVersion = 26.3; };
 					A10000000000000000000041 = { CreatedOnToolsVersion = 26.3; TestTargetID = A10000000000000000000040; };
+					A10000000000000000000042 = { CreatedOnToolsVersion = 26.3; TestTargetID = A10000000000000000000040; };
 				};
 			};
 			buildConfigurationList = A10000000000000000000052 /* Build configuration list for PBXProject "KannyCoach" */;
@@ -110,6 +135,7 @@
 			targets = (
 				A10000000000000000000040 /* KannyCoach */,
 				A10000000000000000000041 /* KannyCoachTests */,
+				A10000000000000000000042 /* KannyCoachUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -117,11 +143,13 @@
 /* Begin PBXResourcesBuildPhase section */
 		A10000000000000000000061 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 		A10000000000000000000063 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		A10000000000000000000065 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		A10000000000000000000060 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 		A10000000000000000000062 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		A10000000000000000000064 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -166,6 +194,7 @@
 		A10000000000000000000092 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
@@ -192,6 +221,7 @@
 		A10000000000000000000093 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
@@ -248,12 +278,45 @@
 			};
 			name = Release;
 		};
+		A10000000000000000000096 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.tomohirok.kannycoach.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TEST_TARGET_NAME = KannyCoach;
+			};
+			name = Debug;
+		};
+		A10000000000000000000097 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.tomohirok.kannycoach.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TEST_TARGET_NAME = KannyCoach;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
 		A10000000000000000000050 /* Build configuration list for PBXNativeTarget "KannyCoach" */ = {isa = XCConfigurationList; buildConfigurations = (A10000000000000000000092 /* Debug */, A10000000000000000000093 /* Release */); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
 		A10000000000000000000051 /* Build configuration list for PBXNativeTarget "KannyCoachTests" */ = {isa = XCConfigurationList; buildConfigurations = (A10000000000000000000094 /* Debug */, A10000000000000000000095 /* Release */); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
 		A10000000000000000000052 /* Build configuration list for PBXProject "KannyCoach" */ = {isa = XCConfigurationList; buildConfigurations = (A10000000000000000000090 /* Debug */, A10000000000000000000091 /* Release */); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A10000000000000000000053 /* Build configuration list for PBXNativeTarget "KannyCoachUITests" */ = {isa = XCConfigurationList; buildConfigurations = (A10000000000000000000096 /* Debug */, A10000000000000000000097 /* Release */); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
 /* End XCConfigurationList section */
 	};
 	rootObject = A10000000000000000000080 /* Project object */;

@@ -299,7 +299,7 @@ private struct HomeActionColumn: View {
                         japaneseTitle: "攻撃を学ぶ",
                         englishTitle: "OFFENSE LAB",
                         detail: "戦術と動きを学び、\n攻撃の引き出しを増やそう",
-                        systemImage: "playbook.fill",
+                        systemImage: "rectangle.3.group.fill",
                         colors: [Color(red: 0.025, green: 0.20, blue: 0.39), Color(red: 0.040, green: 0.31, blue: 0.56)],
                         compact: layout.isCompact,
                         action: onOpenOffenseLab
@@ -516,6 +516,7 @@ private struct HomePlayCard: View {
         }
         .shadow(color: HomePalette.gold.opacity(0.28), radius: compact ? 8 : 16, y: 5)
         .accessibilityLabel("ゲームを始める")
+        .accessibilityIdentifier("home.play")
     }
 }
 

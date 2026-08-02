@@ -1,0 +1,391 @@
+import Foundation
+import XCTest
+
+final class GameLoopUITests: XCTestCase {
+    @MainActor
+    func testTacticalSelectionShowsShotClock() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launch()
+
+        startGame(in: app)
+
+        let situation = app.otherElements["game.situation.read"].firstMatch
+        XCTAssertTrue(situation.waitForExistence(timeout: 3))
+        let stoppedClock = app.staticTexts["game.situation.shot-clock"]
+        XCTAssertTrue(stoppedClock.waitForExistence(timeout: 1))
+
+        let continueFromSituation = app.buttons["配置を確認して戦術を選ぶ"]
+        XCTAssertTrue(continueFromSituation.waitForExistence(timeout: 2))
+        continueFromSituation.tap()
+
+        let popup = app.otherElements["game.tactical.popup"]
+        XCTAssertTrue(popup.waitForExistence(timeout: 2))
+        let shotClock = app.staticTexts["game.tactical.shot-clock"]
+        XCTAssertTrue(shotClock.waitForExistence(timeout: 1))
+        XCTAssertTrue(shotClock.frame.intersects(app.windows.element(boundBy: 0).frame))
+        record("clock-visible-during-tactical-selection")
+    }
+
+    @MainActor
+    func testShotClockExpiryShowsZeroBeforeReview() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launch()
+
+        startGame(in: app)
+
+        let situation = app.otherElements["game.situation.read"].firstMatch
+        XCTAssertTrue(situation.waitForExistence(timeout: 3))
+        app.buttons["配置を確認して戦術を選ぶ"].tap()
+
+        let tacticalClock = app.staticTexts["game.tactical.shot-clock"]
+        XCTAssertTrue(tacticalClock.waitForExistence(timeout: 3))
+
+        let outcomeClock = app.staticTexts["game.outcome.shot-clock"]
+        XCTAssertTrue(outcomeClock.waitForExistence(timeout: 17))
+        XCTAssertEqual(outcomeClock.label, "0.0")
+        record("shot-clock-zero-result")
+
+        let reviewClock = app.staticTexts["game.review.shot-clock"]
+        XCTAssertTrue(reviewClock.waitForExistence(timeout: 4))
+        XCTAssertEqual(reviewClock.label, "0.0")
+        Thread.sleep(forTimeInterval: 1)
+        let reviewPage = app.otherElements["game.review.page"]
+        XCTAssertTrue(reviewPage.exists)
+        XCTAssertFalse(app.scrollViews["game.review.scroll"].exists)
+        XCTAssertGreaterThanOrEqual(reviewPage.frame.height, app.windows.element(boundBy: 0).frame.height * 0.95)
+        record("shot-clock-zero-review")
+    }
+
+    @MainActor
+    func testPossessionReviewShowsEveryActionOnOnePage() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launch()
+
+        startGame(in: app)
+        selectCardThenAdvance("backdoor", in: app)
+        selectCardThenAdvance("re_screen", in: app)
+        selectCard("flare", in: app)
+
+        let reviewPage = app.otherElements["game.review.page"]
+        XCTAssertTrue(reviewPage.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.scrollViews["game.review.scroll"].exists)
+
+        let actions = app.otherElements["game.review.actions"]
+        XCTAssertTrue(actions.waitForExistence(timeout: 2))
+        XCTAssertTrue(app.staticTexts["全3アクション"].exists)
+
+        let window = app.windows.element(boundBy: 0).frame
+        for index in 0..<3 {
+            let action = app.otherElements["game.review.action.\(index)"]
+            XCTAssertTrue(action.waitForExistence(timeout: 1))
+            XCTAssertTrue(action.frame.intersects(window))
+        }
+
+        XCTAssertTrue(app.staticTexts["初期セット"].exists)
+        XCTAssertTrue(app.staticTexts["バックドア後"].exists)
+        XCTAssertTrue(app.staticTexts["リスクリーン後"].exists)
+        XCTAssertTrue(app.staticTexts["バックドア"].exists)
+        XCTAssertTrue(app.staticTexts["リスクリーン"].exists)
+        XCTAssertTrue(app.staticTexts["フレア"].exists)
+
+        let continueButton = app.buttons["game.review.continue"]
+        XCTAssertTrue(continueButton.waitForExistence(timeout: 2))
+        XCTAssertTrue(continueButton.frame.intersects(window))
+        record("08-review-all-actions-one-page")
+        continueButton.tap()
+
+        XCTAssertTrue(app.otherElements["game.situation.read"].firstMatch.waitForExistence(timeout: 3))
+    }
+
+    @MainActor
+    func testMadeThreeCelebrationShowsCourtBeforeOutcome() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-KannyUITestDifficulty", "easy"]
+        app.launch()
+
+        startGame(in: app)
+        selectCardThenAdvance("backdoor", in: app)
+        selectCardThenAdvance("relocate", in: app)
+        selectCard("flare", in: app)
+
+        let celebration = app.otherElements["game.made-three.celebration"]
+        XCTAssertTrue(celebration.waitForExistence(timeout: 3))
+        record("09-made-three-release")
+
+        let outcome = app.descendants(matching: .any)["game.outcome.hero"]
+        XCTAssertTrue(outcome.waitForExistence(timeout: 4))
+        record("10-made-three-outcome")
+    }
+
+    @MainActor
+    func testImprovedAndWorsenedInitialChoicesShowDifferentNextCourts() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launch()
+
+        startGame(in: app)
+        selectCard("backdoor", in: app)
+        let improvedOutcome = app.otherElements["game.outcome.hero"]
+        XCTAssertEqual(
+            improvedOutcome.value as? String,
+            "backdoor|backdoor_lane|backdoor_lane",
+            "バックドアの判定は、バックドア後へ遷移するよう解決されなければならない。"
+        )
+        XCTAssertTrue(
+            improvedOutcome.label.contains("局面: 好転"),
+            "バックドアを選んだ直後の結果は、次の局面と同じ好転状態でなければならない。"
+        )
+        let nextSituation = app.buttons["game.outcome.next-situation"]
+        XCTAssertTrue(nextSituation.waitForExistence(timeout: 4))
+        XCTAssertEqual(
+            improvedOutcome.value as? String,
+            "backdoor|backdoor_lane|backdoor_lane",
+            "次局面ボタンが出た時点で、ゲーム状態もバックドア後へ遷移済みでなければならない。"
+        )
+        XCTAssertTrue(nextSituation.isHittable)
+        nextSituation.tap()
+
+        let improvedCourt = app.descendants(matching: .any)["game.situation.court.backdoor_lane"]
+        XCTAssertTrue(improvedCourt.waitForExistence(timeout: 4))
+        XCTAssertTrue(
+            app.descendants(matching: .any)["game.situation.defense-change"].label.contains("局面は好転")
+        )
+        record("11-improved-next-court")
+
+        app.terminate()
+        app.launch()
+        startGame(in: app)
+        selectCardThenAdvance("straight_cut", in: app)
+
+        let worsenedCourt = app.descendants(matching: .any)["game.situation.court.ice_side"]
+        XCTAssertTrue(worsenedCourt.waitForExistence(timeout: 4))
+        XCTAssertTrue(
+            app.descendants(matching: .any)["game.situation.defense-change"].label.contains("局面は悪化")
+        )
+        XCTAssertNotEqual(improvedCourt.identifier, worsenedCourt.identifier)
+        record("12-worsened-next-court")
+    }
+
+    @MainActor
+    func testHomePlayRestartsAnInterruptedPossessionAtPreGameSpotlight() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launch()
+
+        startGame(in: app)
+        selectCardThenAdvance("curl", in: app)
+        XCTAssertTrue(
+            app.descendants(matching: .any)["game.situation.court.curl_denied"].waitForExistence(timeout: 4)
+        )
+
+        let home = app.buttons["game.situation.home"]
+        XCTAssertTrue(home.waitForExistence(timeout: 2))
+        home.tap()
+
+        let homePlay = app.buttons["home.play"]
+        XCTAssertTrue(homePlay.waitForExistence(timeout: 3))
+        homePlay.tap()
+
+        for _ in 0..<4 {
+            let next = app.buttons["game.pregame.next"]
+            XCTAssertTrue(next.waitForExistence(timeout: 3))
+            next.tap()
+        }
+        let start = app.buttons["game.pregame.start"]
+        XCTAssertTrue(start.waitForExistence(timeout: 3))
+        start.tap()
+
+        XCTAssertTrue(app.otherElements["game.situation.read"].firstMatch.waitForExistence(timeout: 3))
+        XCTAssertTrue(
+            app.descendants(matching: .any)["game.situation.court.wide_pin_down"].waitForExistence(timeout: 3)
+        )
+        XCTAssertFalse(app.alerts["エラー"].exists)
+        XCTAssertFalse(app.descendants(matching: .any)["game.situation.court.curl_denied"].exists)
+    }
+
+    @MainActor
+    func testHighlightToNextChoiceLoop() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launch()
+        let homePlay = app.buttons["home.play"]
+        XCTAssertTrue(homePlay.waitForExistence(timeout: 3))
+        record("01-home")
+        homePlay.tap()
+
+        for _ in 0..<4 {
+            let next = app.buttons["game.pregame.next"]
+            XCTAssertTrue(next.waitForExistence(timeout: 2))
+            next.tap()
+        }
+
+        let start = app.buttons["game.pregame.start"]
+        XCTAssertTrue(start.waitForExistence(timeout: 2))
+        record("02-pregame-highlight")
+        start.tap()
+
+        let situation = app.otherElements["game.situation.read"].firstMatch
+        XCTAssertTrue(situation.waitForExistence(timeout: 3))
+        XCTAssertFalse(app.otherElements["game.tactical.popup"].exists)
+        XCTAssertGreaterThanOrEqual(situation.frame.height, app.windows.element(boundBy: 0).frame.height * 0.75)
+        let stoppedClock = app.staticTexts["game.situation.shot-clock"]
+        XCTAssertTrue(stoppedClock.waitForExistence(timeout: 1))
+        XCTAssertTrue(stoppedClock.frame.intersects(app.windows.element(boundBy: 0).frame))
+        let defenseStart = app.descendants(matching: .any)["game.situation.defense-start"]
+        XCTAssertTrue(defenseStart.waitForExistence(timeout: 1))
+        XCTAssertTrue(defenseStart.label.contains("開始守備: チェイス"))
+        let hint = app.buttons["ヒント"]
+        XCTAssertTrue(hint.waitForExistence(timeout: 1))
+        record("03-initial-situation")
+
+        hint.tap()
+        XCTAssertTrue(app.staticTexts["初期セット"].waitForExistence(timeout: 1))
+        XCTAssertTrue(app.staticTexts["相手の守備: チェイス"].exists)
+        record("03a-initial-hint")
+        app.buttons["ヒントを閉じる"].tap()
+
+        let popup = app.otherElements["game.tactical.popup"]
+        Thread.sleep(forTimeInterval: 3)
+        XCTAssertTrue(situation.exists)
+        XCTAssertFalse(popup.exists)
+        record("03b-initial-situation-held")
+
+        let continueFromInitialSituation = app.buttons["配置を確認して戦術を選ぶ"]
+        XCTAssertTrue(continueFromInitialSituation.waitForExistence(timeout: 1))
+        continueFromInitialSituation.tap()
+
+        XCTAssertTrue(popup.waitForExistence(timeout: 2))
+        let window = app.windows.element(boundBy: 0).frame
+        XCTAssertGreaterThanOrEqual(popup.frame.width, window.width * 0.90)
+        XCTAssertGreaterThanOrEqual(popup.frame.height, window.height * 0.80)
+        let shotClock = app.staticTexts["game.tactical.shot-clock"]
+        XCTAssertTrue(shotClock.waitForExistence(timeout: 1))
+        XCTAssertTrue(shotClock.frame.intersects(window))
+        XCTAssertEqual(tacticalCardButtons(in: app).count, 5)
+        record("04-tactical-options")
+
+        let backdoor = app.buttons["game.tactical.card.backdoor"]
+        XCTAssertTrue(backdoor.exists)
+        backdoor.tap()
+
+        let outcome = app.descendants(matching: .any)["game.outcome.hero"]
+        XCTAssertTrue(outcome.waitForExistence(timeout: 2))
+        XCTAssertGreaterThanOrEqual(outcome.frame.width, window.width * 0.50)
+        XCTAssertTrue(app.staticTexts["絶妙！"].exists)
+        record("05-outcome")
+
+        let nextSituationAction = app.buttons["次のシチュエーションを確認"]
+        XCTAssertTrue(nextSituationAction.waitForExistence(timeout: 3))
+        XCTAssertTrue(outcome.exists)
+        Thread.sleep(forTimeInterval: 3)
+        XCTAssertTrue(nextSituationAction.exists)
+        XCTAssertFalse(situation.exists)
+        record("05b-next-situation-menu")
+        nextSituationAction.tap()
+
+        XCTAssertTrue(situation.waitForExistence(timeout: 4))
+        XCTAssertFalse(popup.exists)
+        let defenseChange = app.descendants(matching: .any)["game.situation.defense-change"]
+        XCTAssertTrue(defenseChange.waitForExistence(timeout: 1))
+        XCTAssertTrue(defenseChange.label.contains("局面は好転: チェイス から 遅れたリカバリー"))
+        record("06-next-situation")
+
+        let nextHint = app.buttons["ヒント"]
+        XCTAssertTrue(nextHint.waitForExistence(timeout: 1))
+        nextHint.tap()
+        XCTAssertTrue(app.staticTexts["バックドア後"].waitForExistence(timeout: 1))
+        XCTAssertTrue(app.staticTexts["相手の守備: 遅れたリカバリー"].exists)
+        record("06a-next-hint")
+        app.buttons["ヒントを閉じる"].tap()
+
+        Thread.sleep(forTimeInterval: 3)
+        XCTAssertTrue(situation.exists)
+        XCTAssertFalse(popup.exists)
+        record("06b-next-situation-held")
+
+        let continueFromNextSituation = app.buttons["配置を確認して戦術を選ぶ"]
+        XCTAssertTrue(continueFromNextSituation.waitForExistence(timeout: 1))
+        continueFromNextSituation.tap()
+
+        XCTAssertTrue(popup.waitForExistence(timeout: 2))
+        XCTAssertEqual(tacticalCardButtons(in: app).count, 5)
+        XCTAssertTrue(app.descendants(matching: .any)["game.next-action.prompt"].exists)
+        record("07-next-tactical-options")
+    }
+
+    @MainActor
+    private func tacticalCardButtons(in app: XCUIApplication) -> XCUIElementQuery {
+        app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "game.tactical.card."))
+    }
+
+    @MainActor
+    private func button(containing label: String, in app: XCUIApplication) -> XCUIElement {
+        app.buttons.matching(NSPredicate(format: "label CONTAINS %@", label)).firstMatch
+    }
+
+    @MainActor
+    private func startGame(in app: XCUIApplication) {
+        let homePlay = app.buttons["home.play"]
+        XCTAssertTrue(homePlay.waitForExistence(timeout: 3))
+        homePlay.tap()
+
+        for _ in 0..<4 {
+            let next = app.buttons["game.pregame.next"]
+            XCTAssertTrue(next.waitForExistence(timeout: 2))
+            next.tap()
+        }
+
+        let start = app.buttons["game.pregame.start"]
+        XCTAssertTrue(start.waitForExistence(timeout: 2))
+        start.tap()
+    }
+
+    @MainActor
+    private func selectCardThenAdvance(_ cardID: String, in app: XCUIApplication) {
+        selectCard(cardID, in: app)
+
+        let nextSituation = app.buttons["game.outcome.next-situation"]
+        XCTAssertTrue(nextSituation.waitForExistence(timeout: 4))
+        XCTAssertTrue(nextSituation.isHittable)
+        nextSituation.tap()
+    }
+
+    @MainActor
+    private func selectCard(_ cardID: String, in app: XCUIApplication) {
+        let situation = app.otherElements["game.situation.read"].firstMatch
+        XCTAssertTrue(situation.waitForExistence(timeout: 4))
+
+        let continueFromSituation = app.buttons["配置を確認して戦術を選ぶ"]
+        XCTAssertTrue(continueFromSituation.waitForExistence(timeout: 2))
+        continueFromSituation.tap()
+
+        let tacticalCard = app.buttons["game.tactical.card.\(cardID)"]
+        XCTAssertTrue(tacticalCard.waitForExistence(timeout: 3))
+        XCTAssertTrue(tacticalCard.isHittable, "Selected tactical card must own a hittable region: \(tacticalCard.debugDescription)")
+        tacticalCard.tap()
+
+        let outcome = app.otherElements["game.outcome.hero"]
+        XCTAssertTrue(outcome.waitForExistence(timeout: 3))
+        XCTAssertTrue(
+            (outcome.value as? String)?.hasPrefix("\(cardID)|") == true,
+            "The resolved card must match the tapped card."
+        )
+    }
+
+    @MainActor
+    private func isVisibleOnScreen(_ element: XCUIElement, in app: XCUIApplication) -> Bool {
+        element.exists && element.frame.intersects(app.windows.element(boundBy: 0).frame)
+    }
+
+    @MainActor
+    private func record(_ name: String) {
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+}

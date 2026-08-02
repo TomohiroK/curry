@@ -2,17 +2,20 @@ import SwiftUI
 
 struct DefenseLabView: View {
     let concepts: [LearningConcept]
+    let content: ScenarioContent?
     let onStartPractice: () -> Void
     let onBack: () -> Void
 
     @State private var selectedConceptID: String
 
     init(
-        concepts: [LearningConcept] = LearningCatalog.defense,
+        concepts: [LearningConcept] = LearningCatalog.defenseTemplates,
+        content: ScenarioContent? = nil,
         onStartPractice: @escaping () -> Void,
         onBack: @escaping () -> Void = {}
     ) {
         self.concepts = concepts
+        self.content = content
         self.onStartPractice = onStartPractice
         self.onBack = onBack
         let preferredConcept = concepts.first {
@@ -24,9 +27,10 @@ struct DefenseLabView: View {
     var body: some View {
         GeometryReader { geometry in
             if let selectedConcept {
-                DefenseTemplateLibrary(
-                    concepts: concepts,
-                    selectedConcept: selectedConcept,
+                    DefenseTemplateLibrary(
+                        concepts: concepts,
+                        content: content,
+                        selectedConcept: selectedConcept,
                     selectedIndex: selectedIndex,
                     size: geometry.size,
                     onSelect: { selectedConceptID = $0.id },
@@ -70,6 +74,7 @@ private enum DefenseLibraryPalette {
 
 private struct DefenseTemplateLibrary: View {
     let concepts: [LearningConcept]
+    let content: ScenarioContent?
     let selectedConcept: LearningConcept
     let selectedIndex: Int
     let size: CGSize
@@ -89,6 +94,7 @@ private struct DefenseTemplateLibrary: View {
                 HStack(spacing: layout.gap) {
                     DefenseVisualBrief(
                         concept: selectedConcept,
+                        content: content,
                         templateNumber: selectedIndex + 1,
                         compact: layout.compact
                     )
@@ -105,6 +111,7 @@ private struct DefenseTemplateLibrary: View {
 
             DefenseTemplateCarousel(
                 concepts: concepts,
+                content: content,
                 selectedConceptID: selectedConcept.id,
                 compact: layout.compact,
                 onSelect: onSelect
@@ -177,6 +184,7 @@ private struct DefenseLibraryHeader: View {
 
 private struct DefenseVisualBrief: View {
     let concept: LearningConcept
+    let content: ScenarioContent?
     let templateNumber: Int
     let compact: Bool
 
@@ -219,12 +227,16 @@ private struct DefenseVisualBrief: View {
             HStack(spacing: compact ? 6 : 10) {
                 DefenseDiagramCard(
                     title: "初期配置",
-                    candidates: ["defense-template-setup-v2", "defense-template-toplock-v1"],
+                    concept: concept,
+                    content: content,
+                    style: .setup,
                     compact: compact
                 )
                 DefenseDiagramCard(
                     title: "守備の狙い",
-                    candidates: ["defense-template-toplock-v1"],
+                    concept: concept,
+                    content: content,
+                    style: .pressure,
                     compact: compact
                 )
             }
@@ -240,7 +252,9 @@ private struct DefenseVisualBrief: View {
 
 private struct DefenseDiagramCard: View {
     let title: String
-    let candidates: [String]
+    let concept: LearningConcept
+    let content: ScenarioContent?
+    let style: DefenseDiagramStyle
     let compact: Bool
 
     var body: some View {
@@ -248,15 +262,180 @@ private struct DefenseDiagramCard: View {
             Text(title)
                 .font(.system(size: compact ? 11 : 15, weight: .black))
                 .foregroundStyle(DefenseLibraryPalette.ink)
-            DefenseArtworkImage(candidates: candidates, contentMode: .fill)
+            DefenseTemplateSchematic(
+                conceptID: concept.id,
+                content: content,
+                style: style
+            )
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .clipped()
                 .background(DefenseLibraryPalette.softWhite)
                 .clipShape(RoundedRectangle(cornerRadius: compact ? 5 : 8, style: .continuous))
         }
         .padding(compact ? 6 : 9)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(DefenseLibraryPalette.white, in: RoundedRectangle(cornerRadius: compact ? 7 : 10, style: .continuous))
+    }
+}
+
+private enum DefenseDiagramStyle {
+    case setup
+    case pressure
+}
+
+private struct DefenseTemplateSchematic: View {
+    let conceptID: String
+    let content: ScenarioContent?
+    let style: DefenseDiagramStyle
+
+    private var preview: DefenseTemplatePreview? {
+        guard let content,
+              let descriptor = DefenseTemplateCatalog.descriptor(for: conceptID),
+              let formation = content.formation(withID: descriptor.previewFormationID),
+              let pattern = content.defensivePattern(withID: DefensivePatternID(descriptor.conceptID)),
+              let diagram = pattern.courtDiagram(for: formation.id) else {
+            return nil
+        }
+        return DefenseTemplatePreview(formation: formation, diagram: diagram)
+    }
+
+    var body: some View {
+        GeometryReader { geometry in
+            if let preview {
+                DefenseMiniCourt(
+                    formation: preview.formation,
+                    diagram: preview.diagram,
+                    style: style,
+                    size: geometry.size
+                )
+            } else {
+                VStack(spacing: 4) {
+                    Image(systemName: "exclamationmark.triangle.fill")
+                    Text("配置図なし")
+                        .font(.system(size: 10, weight: .bold))
+                }
+                .foregroundStyle(DefenseLibraryPalette.ink.opacity(0.55))
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(conceptID) の守備配置図")
+        .accessibilityIdentifier("defense.template.preview.\(conceptID)")
+    }
+}
+
+private struct DefenseTemplatePreview {
+    let formation: FormationDefinition
+    let diagram: DefensiveCourtDiagram
+}
+
+private struct DefenseMiniCourt: View {
+    let formation: FormationDefinition
+    let diagram: DefensiveCourtDiagram
+    let style: DefenseDiagramStyle
+    let size: CGSize
+
+    var body: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .fill(
+                    LinearGradient(
+                        colors: [Color(red: 0.80, green: 0.49, blue: 0.18), Color(red: 0.94, green: 0.72, blue: 0.34)],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                )
+
+            DefenseMiniCourtLines()
+                .stroke(Color.white.opacity(0.82), lineWidth: max(1, min(size.width, size.height) * 0.011))
+                .padding(size.width * 0.06)
+
+            ForEach(formation.players) { player in
+                offenseMarker(for: player)
+            }
+
+            ForEach(diagram.placements) { placement in
+                defenderMarker(for: placement)
+            }
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+    }
+
+    @ViewBuilder
+    private func offenseMarker(for player: FormationPlayer) -> some View {
+        let point = position(for: CourtLayout.displayPoint(for: player.spot))
+        let isKanny = player.role == .kanny
+        Circle()
+            .fill(isKanny ? DefenseLibraryPalette.gold : Color.white)
+            .frame(width: markerSize, height: markerSize)
+            .overlay {
+                Circle().stroke(DefenseLibraryPalette.ink.opacity(0.72), lineWidth: 1)
+            }
+            .overlay {
+                if isKanny {
+                    Text("K")
+                        .font(.system(size: markerSize * 0.52, weight: .black, design: .rounded))
+                        .foregroundStyle(DefenseLibraryPalette.ink)
+                }
+            }
+            .position(point)
+    }
+
+    @ViewBuilder
+    private func defenderMarker(for placement: DefensiveCourtDiagramPlacement) -> some View {
+        let point = position(for: CourtLayout.displayPoint(from: placement.position))
+        let isPressure = placement.coverageKind == .doubleTeam
+            || (style == .pressure && placement.coverageKind == .help)
+        Circle()
+            .fill(placement.coverageKind == .help ? DefenseLibraryPalette.blue : DefenseLibraryPalette.red)
+            .frame(width: markerSize, height: markerSize)
+            .overlay {
+                Circle().stroke(Color.white.opacity(0.92), lineWidth: 1)
+            }
+            .overlay {
+                if isPressure {
+                    Circle()
+                        .stroke(DefenseLibraryPalette.gold, lineWidth: 2)
+                        .frame(width: markerSize + 7, height: markerSize + 7)
+                }
+            }
+            .position(point)
+    }
+
+    private var markerSize: CGFloat {
+        max(8, min(17, min(size.width, size.height) * 0.095))
+    }
+
+    private func position(for point: NormalizedCourtPoint) -> CGPoint {
+        CGPoint(x: point.x * size.width, y: (1 - point.y) * size.height)
+    }
+}
+
+private struct DefenseMiniCourtLines: Shape {
+    func path(in rect: CGRect) -> Path {
+        var path = Path()
+        path.addRoundedRect(in: rect, cornerSize: CGSize(width: rect.width * 0.08, height: rect.width * 0.08))
+        let paint = CGRect(
+            x: rect.midX - rect.width * 0.20,
+            y: rect.minY,
+            width: rect.width * 0.40,
+            height: rect.height * 0.36
+        )
+        path.addRect(paint)
+        path.addArc(
+            center: CGPoint(x: rect.midX, y: rect.minY + rect.height * 0.36),
+            radius: rect.width * 0.13,
+            startAngle: .degrees(0),
+            endAngle: .degrees(180),
+            clockwise: false
+        )
+        path.addArc(
+            center: CGPoint(x: rect.midX, y: rect.maxY - rect.height * 0.05),
+            radius: rect.width * 0.40,
+            startAngle: .degrees(205),
+            endAngle: .degrees(335),
+            clockwise: false
+        )
+        return path
     }
 }
 
@@ -394,6 +573,7 @@ private struct DefenseCounterCard: View {
 
 private struct DefenseTemplateCarousel: View {
     let concepts: [LearningConcept]
+    let content: ScenarioContent?
     let selectedConceptID: String
     let compact: Bool
     let onSelect: (LearningConcept) -> Void
@@ -417,6 +597,7 @@ private struct DefenseTemplateCarousel: View {
                             } label: {
                                 DefenseTemplateCard(
                                     concept: concept,
+                                    content: content,
                                     templateNumber: index + 1,
                                     isSelected: concept.id == selectedConceptID,
                                     compact: compact
@@ -440,6 +621,7 @@ private struct DefenseTemplateCarousel: View {
 
 private struct DefenseTemplateCard: View {
     let concept: LearningConcept
+    let content: ScenarioContent?
     let templateNumber: Int
     let isSelected: Bool
     let compact: Bool
@@ -457,10 +639,13 @@ private struct DefenseTemplateCard: View {
                     .minimumScaleFactor(0.58)
             }
             DefenseStars(compact: compact, highlightedCount: max(1, min(4, templateNumber)))
-            DefenseArtworkImage(candidates: ["defense-template-toplock-v1"], contentMode: .fill)
+            DefenseTemplateSchematic(
+                conceptID: concept.id,
+                content: content,
+                style: .setup
+            )
                 .frame(maxWidth: .infinity)
                 .frame(height: compact ? 28 : 68)
-                .clipped()
                 .clipShape(RoundedRectangle(cornerRadius: compact ? 4 : 6, style: .continuous))
             Text("対策: \(concept.followUpsJP.first ?? "状況を読む")")
                 .font(.system(size: compact ? 8 : 10, weight: .bold))
